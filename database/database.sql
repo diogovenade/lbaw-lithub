@@ -24,6 +24,40 @@ CREATE TABLE users (
    unblock_appeal TEXT
 );
 
+CREATE TABLE category (
+   id SERIAL PRIMARY KEY,
+   name TEXT NOT NULL CONSTRAINT category_name_uk UNIQUE
+);
+
+CREATE TABLE publisher (
+   id SERIAL PRIMARY KEY,
+   name TEXT NOT NULL CONSTRAINT publisher_name_uk UNIQUE
+);
+
+CREATE TABLE author (
+   id SERIAL PRIMARY KEY,
+   name TEXT NOT NULL,
+   biography TEXT,
+   profile_picture TEXT DEFAULT 'defaultPP'
+);
+
+CREATE TABLE discount (
+   id SERIAL PRIMARY KEY,
+   start_date DATE NOT NULL,
+   end_date DATE NOT NULL,
+   percentage NUMERIC NOT NULL CHECK (percentage > 0 AND percentage < 100)
+);
+
+CREATE TABLE country (
+   id SERIAL PRIMARY KEY,
+   name TEXT NOT NULL,
+   phone_prefix TEXT NOT NULL
+);
+
+CREATE TABLE payment (
+   id SERIAL PRIMARY KEY
+);
+
 CREATE TABLE book (
    id SERIAL PRIMARY KEY,
    isbn BIGINT NOT NULL CONSTRAINT book_isbn_uk UNIQUE,
@@ -56,38 +90,6 @@ CREATE TABLE cart_item (
    id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
-CREATE TABLE category (
-   id SERIAL PRIMARY KEY,
-   name TEXT NOT NULL CONSTRAINT category_name_uk UNIQUE
-);
-
-CREATE TABLE publisher (
-   id SERIAL PRIMARY KEY,
-   name TEXT NOT NULL CONSTRAINT publisher_name_uk UNIQUE
-);
-
-CREATE TABLE author (
-   id SERIAL PRIMARY KEY,
-   name TEXT NOT NULL,
-   biography TEXT,
-   profile_picture TEXT DEFAULT 'defaultPP'
-);
-
-CREATE TABLE discount (
-   id SERIAL PRIMARY KEY,
-   start DATE NOT NULL,
-   end DATE NOT NULL,
-   percentage NUMERIC NOT NULL CHECK (percentage > 0 AND percentage < 100)
-);
-
-CREATE TABLE package (
-   id SERIAL PRIMARY KEY,
-   quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
-   book_price NUMERIC NOT NULL,
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE
-);
-
 CREATE TABLE "order" (
    id SERIAL PRIMARY KEY,
    status status NOT NULL DEFAULT 'Pending',
@@ -105,15 +107,14 @@ CREATE TABLE "order" (
    id_payment INTEGER REFERENCES payment(id) ON UPDATE CASCADE
 );
 
-CREATE TABLE country (
+CREATE TABLE package (
    id SERIAL PRIMARY KEY,
-   name TEXT NOT NULL,
-   phone_prefix TEXT NOT NULL
+   quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
+   book_price NUMERIC NOT NULL,
+   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
-CREATE TABLE payment (
-   id SERIAL PRIMARY KEY
-);
 
 CREATE TABLE payment_transfer (
    id SERIAL PRIMARY KEY REFERENCES payment(id) ON UPDATE CASCADE ON DELETE CASCADE,
