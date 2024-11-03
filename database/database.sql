@@ -8,6 +8,7 @@ CREATE TYPE language AS ENUM ('English', 'Portuguese', 'French', 'Spanish', 'Ger
 
 CREATE TYPE binding AS ENUM ('Hard cover', 'Soft cover', 'Saddle stitching', 'Spiral binding', 'Wire binding');
 
+CREATE TYPE payment_type AS ENUM ('Transfer', 'Card', 'MBWay');
 -----------------------------------------
 -- Tables
 -----------------------------------------
@@ -56,6 +57,12 @@ CREATE TABLE country (
 
 CREATE TABLE payment (
    id SERIAL PRIMARY KEY
+   payment_type payment_type NOT NULL,
+   iban TEXT,
+   account_id TEXT,
+   swift TEXT,
+   card_number TEXT,
+   phone TEXT
 );
 
 CREATE TABLE book (
@@ -107,30 +114,21 @@ CREATE TABLE "order" (
    id_payment INTEGER REFERENCES payment(id) ON UPDATE CASCADE
 );
 
+CREATE TABLE notification (
+   id SERIAL PRIMARY KEY,
+   is_order_notification BOOLEAN NOT NULL,
+   date TIMESTAMP WITH TIME ZONE NOT NULL,
+   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
 CREATE TABLE package (
    id SERIAL PRIMARY KEY,
    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
    book_price NUMERIC NOT NULL,
    id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
    id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE
-);
-
-
-CREATE TABLE payment_transfer (
-   id SERIAL PRIMARY KEY REFERENCES payment(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   iban TEXT NOT NULL,
-   account_id TEXT NOT NULL,
-   swift TEXT NOT NULL
-);
-
-CREATE TABLE payment_card (
-   id SERIAL PRIMARY KEY REFERENCES payment(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   card_number TEXT NOT NULL
-);
-
-CREATE TABLE payment_mbway (
-   id SERIAL PRIMARY KEY REFERENCES payment(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   phone TEXT NOT NULL
 );
 
 CREATE TABLE wish_list (
