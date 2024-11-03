@@ -56,7 +56,7 @@ CREATE TABLE country (
 );
 
 CREATE TABLE payment (
-   id SERIAL PRIMARY KEY
+   id SERIAL PRIMARY KEY,
    payment_type payment_type NOT NULL,
    iban TEXT,
    account_id TEXT,
