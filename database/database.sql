@@ -1,4 +1,30 @@
 -----------------------------------------
+-- Drop old schema
+-----------------------------------------
+
+DROP TABLE IF EXISTS authorship CASCADE;
+DROP TABLE IF EXISTS categorization CASCADE;
+DROP TABLE IF EXISTS wish_list CASCADE;
+DROP TABLE IF EXISTS package CASCADE;
+DROP TABLE IF EXISTS notification CASCADE;
+DROP TABLE IF EXISTS orders CASCADE;
+DROP TABLE IF EXISTS cart_item CASCADE;
+DROP TABLE IF EXISTS review CASCADE;
+DROP TABLE IF EXISTS book CASCADE;
+DROP TABLE IF EXISTS payment CASCADE;
+DROP TABLE IF EXISTS country CASCADE;
+DROP TABLE IF EXISTS discount CASCADE;
+DROP TABLE IF EXISTS author CASCADE;
+DROP TABLE IF EXISTS publisher CASCADE;
+DROP TABLE IF EXISTS category CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+
+DROP TYPE IF EXISTS status;
+DROP TYPE IF EXISTS language;
+DROP TYPE IF EXISTS binding;
+DROP TYPE IF EXISTS payment_type;
+
+-----------------------------------------
 -- Enums
 -----------------------------------------
 
@@ -97,7 +123,7 @@ CREATE TABLE cart_item (
    id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
-CREATE TABLE "order" (
+CREATE TABLE orders (
    id SERIAL PRIMARY KEY,
    status status NOT NULL DEFAULT 'Pending',
    ordered_date TIMESTAMP WITH TIME ZONE NOT NULL,
@@ -119,7 +145,7 @@ CREATE TABLE notification (
    is_order_notification BOOLEAN NOT NULL,
    date TIMESTAMP WITH TIME ZONE NOT NULL,
    id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   id_order INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
    id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
@@ -128,7 +154,7 @@ CREATE TABLE package (
    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
    book_price NUMERIC NOT NULL,
    id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_order INTEGER REFERENCES "order"(id) ON UPDATE CASCADE ON DELETE CASCADE
+   id_order INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE wish_list (
@@ -148,3 +174,23 @@ CREATE TABLE authorship (
    id_author INTEGER REFERENCES author(id) ON UPDATE CASCADE ON DELETE CASCADE,
    PRIMARY KEY (id_book, id_author)
 );
+
+-----------------------------------------
+-- Transactions
+-----------------------------------------
+
+CREATE OR REPLACE FUNCTION delete_user(user_id INT) RETURNS VOID AS
+$BODY$
+BEGIN
+   SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+   UPDATE review
+   SET id_user = NULL
+   WHERE id_user = user_id;
+
+   DELETE FROM users
+   WHERE id = user_id;
+
+END;
+$BODY$
+LANGUAGE plpgsql;
