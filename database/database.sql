@@ -2,14 +2,19 @@
 -- Drop old schema
 -----------------------------------------
 
+DROP TRIGGER IF EXISTS trg_create_order_notification ON orders;
+DROP TRIGGER IF EXISTS trg_prevent_duplicate_reviews ON review;
+DROP TRIGGER IF EXISTS trg_check_stock_for_cart_item ON cart_item;
+DROP TRIGGER IF EXISTS trg_check_user_has_received_book ON review;
+
+DROP TABLE IF EXISTS order_book CASCADE;
+DROP TABLE IF EXISTS cart_item CASCADE;
+DROP TABLE IF EXISTS notification CASCADE;
+DROP TABLE IF EXISTS review CASCADE;
+DROP TABLE IF EXISTS orders CASCADE;
 DROP TABLE IF EXISTS authorship CASCADE;
 DROP TABLE IF EXISTS categorization CASCADE;
 DROP TABLE IF EXISTS wish_list CASCADE;
-DROP TABLE IF EXISTS order_book CASCADE;
-DROP TABLE IF EXISTS notification CASCADE;
-DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS cart_item CASCADE;
-DROP TABLE IF EXISTS review CASCADE;
 DROP TABLE IF EXISTS book CASCADE;
 DROP TABLE IF EXISTS payment CASCADE;
 DROP TABLE IF EXISTS country CASCADE;
@@ -19,10 +24,10 @@ DROP TABLE IF EXISTS publisher CASCADE;
 DROP TABLE IF EXISTS category CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 
-DROP TYPE IF EXISTS status;
 DROP TYPE IF EXISTS language;
 DROP TYPE IF EXISTS binding;
 DROP TYPE IF EXISTS payment_type;
+DROP TYPE IF EXISTS status;
 
 -----------------------------------------
 -- Enums
@@ -174,6 +179,92 @@ CREATE TABLE authorship (
    id_author INTEGER REFERENCES author(id) ON UPDATE CASCADE ON DELETE CASCADE,
    PRIMARY KEY (id_book, id_author)
 );
+
+
+-----------------------------------------
+-- Triggers
+-----------------------------------------
+
+CREATE OR REPLACE FUNCTION check_user_has_received_book()
+RETURNS TRIGGER AS $$
+BEGIN
+   IF NOT EXISTS (
+      SELECT 1 
+      FROM orders o
+      JOIN order_book ob ON o.id = ob.id_order
+      WHERE o.id_user = NEW.id_user
+      AND ob.id_book = NEW.id_book
+      AND o.status = 'Delivered'
+   ) THEN
+      RAISE EXCEPTION 'User can only review books they have purchased and received';
+   END IF;
+   RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_check_user_has_received_book
+BEFORE INSERT ON review
+FOR EACH ROW
+EXECUTE FUNCTION check_user_has_received_book();
+
+
+CREATE OR REPLACE FUNCTION check_stock_for_cart_item()
+RETURNS TRIGGER AS $$
+BEGIN
+   IF EXISTS (
+      SELECT 1 FROM book
+      WHERE id = NEW.id_book AND stock <= 0
+   ) THEN
+      RAISE EXCEPTION 'Book must have stock greater than 0 to be added to cart';
+   END IF;
+   RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_check_stock_for_cart_item
+BEFORE INSERT ON cart_item
+FOR EACH ROW
+EXECUTE FUNCTION check_stock_for_cart_item();
+
+
+
+CREATE OR REPLACE FUNCTION prevent_duplicate_reviews()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM review
+        WHERE id_user = NEW.id_user AND id_book = NEW.id_book
+    ) THEN
+        RAISE EXCEPTION 'User has already reviewed this book.';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_prevent_duplicate_reviews
+BEFORE INSERT ON review
+FOR EACH ROW
+EXECUTE FUNCTION prevent_duplicate_reviews();
+
+
+
+
+CREATE OR REPLACE FUNCTION create_order_notification()
+RETURNS TRIGGER AS $$
+BEGIN
+   INSERT INTO notification (is_order_notification, date, id_user, id_order)
+   VALUES (TRUE, NOW(), NEW.id_user, NEW.id);
+   RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_create_order_notification
+AFTER UPDATE OF status ON orders
+FOR EACH ROW
+WHEN (OLD.status IS DISTINCT FROM NEW.status)
+EXECUTE FUNCTION create_order_notification();
+
+
 
 -----------------------------------------
 -- Transactions
