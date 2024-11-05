@@ -134,7 +134,6 @@ CREATE TABLE orders (
    nif TEXT,
    phone TEXT NOT NULL,
    amount NUMERIC NOT NULL CHECK (amount > 0),
-   card_number TEXT NOT NULL,
    id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
    id_country INTEGER REFERENCES country(id) ON UPDATE CASCADE,
    id_payment INTEGER REFERENCES payment(id) ON UPDATE CASCADE
