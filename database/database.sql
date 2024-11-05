@@ -348,3 +348,25 @@ BEGIN
 END;
 $BODY$
 LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION get_purchase_history(user_id INT)
+RETURNS TABLE (
+    order_id INT,
+    ordered_date TIMESTAMPTZ,
+    status TEXT,
+    amount NUMERIC,
+    book_title TEXT,
+    quantity INT,
+    book_price NUMERIC
+) AS
+$$
+BEGIN
+    RETURN QUERY
+    SELECT o.id AS order_id, o.ordered_date, o.status::TEXT, o.amount, b.title AS book_title, ob.quantity, ob.book_price
+    FROM orders o
+    JOIN order_book ob ON o.id = ob.id_order
+    JOIN book b ON ob.id_book = b.id
+    WHERE o.id_user = user_id
+    ORDER BY o.ordered_date DESC;
+END;
+$$ LANGUAGE plpgsql;
