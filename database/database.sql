@@ -2,11 +2,6 @@
 -- Drop old schema
 -----------------------------------------
 
-DROP TRIGGER IF EXISTS trg_create_order_notification ON orders;
-DROP TRIGGER IF EXISTS trg_prevent_duplicate_reviews ON review;
-DROP TRIGGER IF EXISTS trg_check_stock_for_cart_item ON cart_item;
-DROP TRIGGER IF EXISTS trg_check_user_has_received_book ON review;
-
 DROP TABLE IF EXISTS order_book CASCADE;
 DROP TABLE IF EXISTS cart_item CASCADE;
 DROP TABLE IF EXISTS notification CASCADE;
@@ -359,7 +354,7 @@ RETURNS TABLE (
     quantity INT,
     book_price NUMERIC
 ) AS
-$$
+$BODY$
 BEGIN
     RETURN QUERY
     SELECT o.id AS order_id, o.ordered_date, o.status::TEXT, o.amount, b.title AS book_title, ob.quantity, ob.book_price
@@ -369,4 +364,5 @@ BEGIN
     WHERE o.id_user = user_id
     ORDER BY o.ordered_date DESC;
 END;
-$$ LANGUAGE plpgsql;
+$BODY$
+LANGUAGE plpgsql;
