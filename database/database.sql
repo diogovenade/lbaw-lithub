@@ -191,12 +191,12 @@ CREATE FUNCTION book_search_update()
 RETURNS TRIGGER AS $$ 
 BEGIN 
    IF TG_OP = 'INSERT' THEN 
-      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A')); 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C')); 
    END IF; 
    
    IF TG_OP = 'UPDATE' THEN 
-      IF (NEW.title <> OLD.title) THEN 
-         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A')); 
+      IF (NEW.title <> OLD.title OR NEW.synopsis <> OLD.synopsis) THEN 
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C'));
       END IF; 
    END IF; 
    RETURN NEW; 
