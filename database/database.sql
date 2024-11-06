@@ -176,6 +176,69 @@ CREATE TABLE authorship (
 
 
 -----------------------------------------
+-- Indices
+-----------------------------------------
+
+CREATE INDEX user_order ON orders USING hash (id_user);
+CREATE INDEX user_notification ON notification USING hash (id_user);
+
+-- Add column to book to store computed ts_vector. 
+ALTER TABLE book 
+ADD COLUMN tsvector TSVECTOR; 
+--Create a function to automatically update ts_vector. 
+CREATE FUNCTION book_search_update() 
+RETURNS TRIGGER AS $$ 
+BEGIN 
+   IF TG_OP = 'INSERT' THEN 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A')); 
+   END IF; 
+   
+   IF TG_OP = 'UPDATE' THEN 
+      IF (NEW.title <> OLD.title) THEN 
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A')); 
+      END IF; 
+   END IF; 
+   RETURN NEW; 
+END 
+$$ LANGUAGE plpgsql; 
+
+-- Create a trigger before insert or update on book. 
+CREATE TRIGGER book_search_update 
+BEFORE INSERT OR UPDATE ON book 
+FOR EACH ROW 
+EXECUTE PROCEDURE book_search_update();
+
+
+
+-- Add column to author to store computed ts_vector. 
+ALTER TABLE author 
+ADD COLUMN tsvector TSVECTOR; 
+--Create a function to automatically update ts_vector. 
+CREATE FUNCTION author_search_update() 
+RETURNS TRIGGER AS $$ 
+BEGIN 
+   IF TG_OP = 'INSERT' THEN 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.name), 'A')); 
+   END IF; 
+   
+   IF TG_OP = 'UPDATE' THEN 
+      IF (NEW.name <> OLD.name) THEN 
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.name), 'A')); 
+      END IF; 
+   END IF; 
+   RETURN NEW; 
+END; 
+$$ LANGUAGE plpgsql; 
+
+-- Create a trigger before insert or update on book. 
+CREATE TRIGGER author_search_update
+BEFORE INSERT OR UPDATE ON author 
+FOR EACH ROW 
+EXECUTE PROCEDURE author_search_update();
+
+
+
+-----------------------------------------
 -- Triggers
 -----------------------------------------
 
