@@ -95,6 +95,7 @@ CREATE TABLE book (
    id SERIAL PRIMARY KEY,
    isbn BIGINT NOT NULL CONSTRAINT book_isbn_uk UNIQUE,
    title TEXT NOT NULL,
+   synopsis TEXT NOT NULL DEFAULT '',
    price NUMERIC NOT NULL CHECK (price > 0),
    stock INTEGER NOT NULL CHECK (stock >= 0),
    pub_date DATE NOT NULL,
