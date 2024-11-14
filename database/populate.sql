@@ -1,3 +1,4 @@
+SET search_path TO lbaw2446;
 
 -----------------------------------------
 -- Insert sample data for users (20 entries)
