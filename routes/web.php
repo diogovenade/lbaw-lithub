@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MainPageController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
@@ -20,7 +21,7 @@ use App\Http\Controllers\Auth\RegisterController;
 */
 
 // Home
-Route::redirect('/', '/login');
+//Route::redirect('/', '/mainpage');
 
 // Cards
 Route::controller(CardController::class)->group(function () {
@@ -28,6 +29,11 @@ Route::controller(CardController::class)->group(function () {
     Route::get('/cards/{id}', 'show');
 });
 
+// Mainpage
+Route::controller(MainPageController::class)->group(function () {
+    Route::get('/mainpage', 'view')->name('mainpage');
+    Route::get('/','view')->name('mainpage');
+});
 
 // API
 Route::controller(CardController::class)->group(function () {
