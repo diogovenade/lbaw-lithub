@@ -7,9 +7,9 @@ use App\Models\Book;
 
 class BookController extends Controller
 {
-    public function main()
+    public function show($id)
     {
-        $books = Book::all();
-        return view('books.main', compact('books'));
+        $book = Book::findOrFail($id);
+        return view('pages.book', compact('book'));
     }
 }

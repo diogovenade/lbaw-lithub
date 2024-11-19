@@ -1,0 +1,31 @@
+#bookdetails {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto auto; 
+    gap: 20px; 
+    padding: 20px;
+}
+
+.top-section {
+    grid-column: 1 / 3; 
+    display: flex;
+    gap: 20px;
+}
+
+.bottom-section {
+    grid-column: 1 / 3;
+    display: flex;
+}
+
+.bottom-left, .top-left {
+    flex: 1; 
+}
+
+.bottom-right, .top-right {
+    flex: 2;
+}
+
+.reviews {
+    grid-column: 1 / 3; 
+    border-top: 1px solid #ccc;
+}
