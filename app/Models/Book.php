@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Book extends Model
+{
+    use HasFactory;
+    protected $table = 'book';
+    public $timestamps  = false;
+
+    protected $fillable = [
+        'isbn',
+        'title',
+        'synopsis',
+        'price',
+        'stock',
+        'pub_date',
+        'width',
+        'height',
+        'thickness',
+        'binding',
+        'language',
+    ];
+
+    public function wishUsers() // users who wish this book
+    {
+        return $this
+            ->belongsToMany(User::class)
+            ->withPivot('wish_list');
+    }
+
+    public function cartItems() // cart items that contain this book
+    {
+        return $this->hasMany(CartItem::class);
+    }
+
+    public function categories() // categories of the book
+    {
+        return $this
+            ->belongsToMany(Category::class)
+            ->withPivot('categorization');
+    }
+
+    public function publisher() // publisher of the book
+    {
+        return $this->belongsTo(Publisher::class);
+    }
+
+    public function authors() // authors of the book
+    {
+        return $this
+            ->belongsToMany(Author::class)
+            ->withPivot('authorship');
+    }
+
+    public function orderBooks() // order books that contain this book
+    {
+        return $this->hasMany(OrderBook::class);
+    }
+}

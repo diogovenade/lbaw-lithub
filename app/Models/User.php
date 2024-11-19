@@ -2,14 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-
-// Added to define Eloquent relationships.
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -24,9 +20,14 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
         'email',
+        'name',
         'password',
+        'profile_picture',
+        'address',
+        'is_admin',
+        'is_blocked',
+        'unblock_appeal'
     ];
 
     /**
@@ -45,15 +46,23 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
 
-    /**
-     * Get the cards for a user.
-     */
-    public function cards(): HasMany
+    public function wishBooks() // books in wish list
     {
-        return $this->hasMany(Card::class);
+        return $this
+            ->belongsToMany(Book::class)
+            ->withPivot('wish_list');
+    }
+
+    public function cartItems() // items in cart
+    {
+        return $this->hasMany(CartItem::class);
+    }
+
+    public function orders() // orders made by user
+    {
+        return $this->hasMany(Order::class);
     }
 }
