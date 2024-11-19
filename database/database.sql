@@ -26,11 +26,12 @@ CREATE TABLE users (
    email TEXT NOT NULL CONSTRAINT user_email_uk UNIQUE,
    name TEXT NOT NULL,
    password TEXT NOT NULL,
-   profile_picture TEXT DEFAULT 'default_pp', -- change to actual picture
+   profile_picture TEXT,
    address TEXT,
    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
    is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
-   unblock_appeal TEXT
+   unblock_appeal TEXT,
+   remember_token VARCHAR
 );
 
 CREATE TABLE category (
@@ -47,7 +48,7 @@ CREATE TABLE author (
    id SERIAL PRIMARY KEY,
    name TEXT NOT NULL,
    biography TEXT,
-   profile_picture TEXT DEFAULT 'defaultPP'
+   picture TEXT DEFAULT 'defaultPP'
 );
 
 CREATE TABLE discount (
@@ -86,8 +87,8 @@ CREATE TABLE book (
    thickness NUMERIC NOT NULL CHECK (thickness > 0),
    binding binding NOT NULL,
    language language NOT NULL,
-   id_publisher INTEGER REFERENCES publisher(id) ON UPDATE CASCADE,
-   id_discount INTEGER REFERENCES discount(id) ON UPDATE CASCADE
+   publisher_id INTEGER REFERENCES publisher(id) ON UPDATE CASCADE,
+   discount_id INTEGER REFERENCES discount(id) ON UPDATE CASCADE
 );
 
 CREATE TABLE review (
@@ -95,66 +96,67 @@ CREATE TABLE review (
    comment TEXT,
    date TIMESTAMP WITH TIME ZONE NOT NULL,
    rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE cart_item (
    id SERIAL PRIMARY KEY,
    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
-   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
+   user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE orders (
    id SERIAL PRIMARY KEY,
    status status NOT NULL DEFAULT 'Pending',
-   ordered_date TIMESTAMP WITH TIME ZONE NOT NULL,
-   shipping_date TIMESTAMP WITH TIME ZONE CHECK (shipping_date > ordered_date),
+   created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+   updated_at TIMESTAMP WITH TIME ZONE,
+   shipping_date TIMESTAMP WITH TIME ZONE CHECK (shipping_date > created_at),
    delivery_date TIMESTAMP WITH TIME ZONE CHECK (delivery_date > shipping_date),
    address TEXT NOT NULL,
    zip_code TEXT NOT NULL,
    nif TEXT,
    phone TEXT NOT NULL,
    amount NUMERIC NOT NULL CHECK (amount > 0),
-   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_country INTEGER REFERENCES country(id) ON UPDATE CASCADE,
-   id_payment INTEGER REFERENCES payment(id) ON UPDATE CASCADE
+   user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   country_id INTEGER REFERENCES country(id) ON UPDATE CASCADE,
+   payment_id INTEGER REFERENCES payment(id) ON UPDATE CASCADE
 );
 
 CREATE TABLE notification (
    id SERIAL PRIMARY KEY,
    is_order_notification BOOLEAN NOT NULL,
    date TIMESTAMP WITH TIME ZONE NOT NULL,
-   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_order INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
+   user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   order_id INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE order_book (
    id SERIAL PRIMARY KEY,
    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
    book_price NUMERIC NOT NULL,
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_order INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   order_id INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE wish_list (
-   id_user INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   PRIMARY KEY (id_user, id_book)
+   user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   PRIMARY KEY (user_id, book_id)
 );
 
 CREATE TABLE categorization (
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_category INTEGER REFERENCES category(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   PRIMARY KEY (id_book, id_category)
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   category_id INTEGER REFERENCES category(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   PRIMARY KEY (book_id, category_id)
 );
 
 CREATE TABLE authorship (
-   id_book INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   id_author INTEGER REFERENCES author(id) ON UPDATE CASCADE ON DELETE CASCADE,
-   PRIMARY KEY (id_book, id_author)
+   book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   author_id INTEGER REFERENCES author(id) ON UPDATE CASCADE ON DELETE CASCADE,
+   PRIMARY KEY (book_id, author_id)
 );
 
 
@@ -162,8 +164,8 @@ CREATE TABLE authorship (
 -- Indices
 -----------------------------------------
 
-CREATE INDEX user_order ON orders USING hash (id_user);
-CREATE INDEX user_notification ON notification USING hash (id_user);
+CREATE INDEX user_order ON orders USING hash (user_id);
+CREATE INDEX user_notification ON notification USING hash (user_id);
 
 -- Add column to book to store computed ts_vector. 
 ALTER TABLE book 
@@ -231,9 +233,9 @@ BEGIN
    IF NOT EXISTS (
       SELECT 1 
       FROM orders o
-      JOIN order_book ob ON o.id = ob.id_order
-      WHERE o.id_user = NEW.id_user
-      AND ob.id_book = NEW.id_book
+      JOIN order_book ob ON o.id = ob.order_id
+      WHERE o.user_id = NEW.user_id
+      AND ob.book_id = NEW.book_id
       AND o.status = 'Delivered'
    ) THEN
       RAISE EXCEPTION 'User can only review books they have purchased and received';
@@ -253,7 +255,7 @@ RETURNS TRIGGER AS $$
 BEGIN
    IF EXISTS (
       SELECT 1 FROM book
-      WHERE id = NEW.id_book AND stock <= 0
+      WHERE id = NEW.book_id AND stock <= 0
    ) THEN
       RAISE EXCEPTION 'Book must have stock greater than 0 to be added to cart';
    END IF;
@@ -273,7 +275,7 @@ RETURNS TRIGGER AS $$
 BEGIN
     IF EXISTS (
         SELECT 1 FROM review
-        WHERE id_user = NEW.id_user AND id_book = NEW.id_book
+        WHERE user_id = NEW.user_id AND book_id = NEW.book_id
     ) THEN
         RAISE EXCEPTION 'User has already reviewed this book.';
     END IF;
@@ -292,8 +294,8 @@ EXECUTE FUNCTION prevent_duplicate_reviews();
 CREATE OR REPLACE FUNCTION create_order_notification()
 RETURNS TRIGGER AS $$
 BEGIN
-   INSERT INTO notification (is_order_notification, date, id_user, id_order)
-   VALUES (TRUE, NOW(), NEW.id_user, NEW.id);
+   INSERT INTO notification (is_order_notification, date, user_id, order_id)
+   VALUES (TRUE, NOW(), NEW.user_id, NEW.id);
    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -307,20 +309,20 @@ EXECUTE FUNCTION create_order_notification();
 CREATE OR REPLACE FUNCTION create_discount_notification()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.id_discount IS NOT NULL AND (OLD.id_discount IS DISTINCT FROM NEW.id_discount) THEN
-        INSERT INTO notification (id_user, is_order_notification, date, id_book)
-        SELECT id_user, FALSE, NOW(), NEW.id 
+    IF NEW.discount_id IS NOT NULL AND (OLD.discount_id IS DISTINCT FROM NEW.discount_id) THEN
+        INSERT INTO notification (user_id, is_order_notification, date, book_id)
+        SELECT user_id, FALSE, NOW(), NEW.id 
         FROM wish_list
-        WHERE id_book = NEW.id;
+        WHERE book_id = NEW.id;
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trg_create_discount_notification
-AFTER UPDATE OF id_discount ON book
+AFTER UPDATE OF discount_id ON book
 FOR EACH ROW
-WHEN (OLD.id_discount IS DISTINCT FROM NEW.id_discount AND NEW.id_discount IS NOT NULL)
+WHEN (OLD.discount_id IS DISTINCT FROM NEW.discount_id AND NEW.discount_id IS NOT NULL)
 EXECUTE FUNCTION create_discount_notification();
 
 
@@ -335,8 +337,8 @@ BEGIN
    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
    UPDATE review
-   SET id_user = NULL
-   WHERE id_user = user_id;
+   SET user_id = NULL
+   WHERE user_id = user_id;
 
    DELETE FROM users
    WHERE id = user_id;
@@ -364,12 +366,12 @@ BEGIN
     SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
     FOR book_id, quantity, book_price IN 
-        SELECT ci.id_book, ci.quantity, 
+        SELECT ci.book_id, ci.quantity, 
                COALESCE(b.price * (1 - d.percentage / 100), b.price) AS price_with_discount
         FROM cart_item ci 
-        JOIN book b ON ci.id_book = b.id 
-        LEFT JOIN discount d ON b.id_discount = d.id
-        WHERE ci.id_user = user_id
+        JOIN book b ON ci.book_id = b.id 
+        LEFT JOIN discount d ON b.discount_id = d.id
+        WHERE ci.user_id = user_id
     LOOP
         SELECT b.title INTO book_name
         FROM book b
@@ -382,27 +384,27 @@ BEGIN
         total_amount := total_amount + (book_price * quantity);
     END LOOP;
 
-    INSERT INTO orders (status, ordered_date, address, zip_code, phone, amount, id_user, id_payment)
-    VALUES ('Pending', NOW(), address, zip_code, phone, total_amount, user_id, payment_id)
+    INSERT INTO orders (status, created_at, updated_at, address, zip_code, phone, amount, user_id, payment_id)
+    VALUES ('Pending', NOW(), NULL, address, zip_code, phone, total_amount, user_id, payment_id)
     RETURNING id INTO order_id;
 
     FOR book_id, quantity IN 
-        SELECT ci.id_book, ci.quantity 
+        SELECT ci.book_id, ci.quantity 
         FROM cart_item ci 
-        WHERE ci.id_user = user_id
+        WHERE ci.user_id = user_id
     LOOP
         book_price := (SELECT COALESCE(b.price * (1 - d.percentage / 100), b.price)
                        FROM book b 
-                       LEFT JOIN discount d ON b.id_discount = d.id
+                       LEFT JOIN discount d ON b.discount_id = d.id
                        WHERE b.id = book_id);
 
-        INSERT INTO order_book (id_order, id_book, quantity, book_price)
+        INSERT INTO order_book (order_id, book_id, quantity, book_price)
         VALUES (order_id, book_id, quantity, book_price);
 
         UPDATE book SET stock = stock - quantity WHERE id = book_id;
     END LOOP;
 
-    DELETE FROM cart_item WHERE id_user = user_id;
+    DELETE FROM cart_item WHERE user_id = user_id;
     
 END;
 $BODY$
@@ -411,7 +413,7 @@ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION get_purchase_history(user_id INT)
 RETURNS TABLE (
     order_id INT,
-    ordered_date TIMESTAMPTZ,
+    created_at TIMESTAMPTZ,
     status TEXT,
     amount NUMERIC,
     book_title TEXT,
@@ -421,12 +423,12 @@ RETURNS TABLE (
 $BODY$
 BEGIN
     RETURN QUERY
-    SELECT o.id AS order_id, o.ordered_date, o.status::TEXT, o.amount, b.title AS book_title, ob.quantity, ob.book_price
+    SELECT o.id AS order_id, o.created_at, o.status::TEXT, o.amount, b.title AS book_title, ob.quantity, ob.book_price
     FROM orders o
-    JOIN order_book ob ON o.id = ob.id_order
-    JOIN book b ON ob.id_book = b.id
-    WHERE o.id_user = user_id
-    ORDER BY o.ordered_date DESC;
+    JOIN order_book ob ON o.id = ob.order_id
+    JOIN book b ON ob.book_id = b.id
+    WHERE o.user_id = user_id
+    ORDER BY o.created_at DESC;
 END;
 $BODY$
 LANGUAGE plpgsql;
@@ -487,7 +489,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for author (20 entries)
 -----------------------------------------
-INSERT INTO author (name, biography, profile_picture)
+INSERT INTO author (name, biography, picture)
 VALUES 
 ('Isaac Asimov', 'Famous science fiction author, known for works like Foundation.', 'asimov.jpg'),
 ('J.K. Rowling', 'Author of the Harry Potter series.', 'rowling.jpg'),
@@ -529,7 +531,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for book (50 entries)
 -----------------------------------------
-INSERT INTO book (isbn, title, price, stock, pub_date, width, height, thickness, binding, language, id_publisher, id_discount, synopsis)
+INSERT INTO book (isbn, title, price, stock, pub_date, width, height, thickness, binding, language, publisher_id, discount_id, synopsis)
 VALUES 
 (9780451524935, '1984', 10.99, 100, '1949-06-08', 5.5, 8.0, 1.1, 'Hard cover', 'English', 1, NULL, 'A dystopian novel about a totalitarian regime that uses surveillance and propaganda to control its citizens.'),
 (9780747532743, 'Harry Potter and the Philosophers Stone', 15.99, 200, '1997-06-26', 6.0, 9.0, 1.5, 'Soft cover', 'English', 2, NULL, 'A young boy discovers he is a wizard and attends Hogwarts School of Witchcraft and Wizardry to uncover the mystery of his past.'),
@@ -615,57 +617,57 @@ VALUES
 -- Insert sample data for orders (20 entries)
 -----------------------------------------
 INSERT INTO orders (
-    status, ordered_date, shipping_date, delivery_date, 
+    status, created_at, updated_at, shipping_date, delivery_date, 
     address, zip_code, nif, phone, amount, 
-    id_user, id_country, id_payment
+    user_id, country_id, payment_id
 )
 VALUES
-('Delivered', '2023-10-01 10:30:00', NULL, NULL, '123 Elm St', '12345', '123456789', '555-1234', 50.99, 1, 1, 1),
-('Delivered', '2023-10-02 09:15:00', '2023-10-03 14:00:00', NULL, '456 Maple St', '54321', NULL, '555-5678', 120.00, 2, 2, 2),
-('Delivered', '2023-10-03 11:00:00', '2023-10-04 16:00:00', NULL, '789 Oak St', '67890', '987654321', '555-8765', 75.45, 3, 3, 3),
-('Delivered', '2023-10-05 13:30:00', '2023-10-06 18:00:00', '2023-10-07 10:00:00', '101 Pine St', '11223', NULL, '555-4321', 55.80, 4, 4, 4),
-('Delivered', '2023-10-06 15:45:00', NULL, NULL, '202 Birch St', '33445', '223344556', '555-6789', 34.20, 5, 5, 5),
-('Delivered', '2023-10-07 12:00:00', NULL, NULL, '303 Cedar St', '55667', NULL, '555-9876', 99.95, 6, 6, 6),
-('Delivered', '2023-10-08 09:45:00', '2023-10-09 12:30:00', NULL, '404 Aspen St', '77889', '556677889', '555-8764', 88.40, 7, 7, 7),
-('Delivered', '2023-10-10 11:15:00', '2023-10-11 15:45:00', '2023-10-12 08:30:00', '505 Willow St', '99101', NULL, '555-6543', 64.30,  8, 8, 8),
-('Delivered', '2023-10-11 13:50:00', '2023-10-12 17:20:00', NULL, '606 Spruce St', '11223', '334455667', '555-4321', 43.50,9, 9, 9),
-('Delivered', '2023-10-13 10:00:00', '2023-10-14 14:30:00', '2023-10-15 11:45:00', '707 Fir St', '33455', NULL, '555-3210', 110.70, 10, 10, 10),
-('Delivered', '2023-10-14 12:25:00', NULL, NULL, '808 Beech St', '55677', '445566778', '555-1230', 60.75, 11, 1, 11),
-('Delivered', '2023-10-15 09:30:00', '2023-10-16 13:15:00', NULL, '909 Hickory St', '77899', NULL, '555-8765', 150.90, 12, 2, 12),
-('Delivered', '2023-10-16 14:00:00', '2023-10-17 18:20:00', '2023-10-18 09:45:00', '1010 Walnut St', '99001', '667788990', '555-6789', 95.40,  13, 3, 13),
-('Delivered', '2023-10-17 11:00:00', NULL, NULL, '1111 Magnolia St', '22112', NULL, '555-9876', 35.70,14, 4, 14),
-('Delivered', '2023-10-18 16:30:00', NULL, NULL, '1212 Redwood St', '33445', '778899001', '555-6543', 125.65, 15, 5, 15),
-('Delivered', '2023-10-19 08:45:00', '2023-10-20 11:20:00', NULL, '1313 Cypress St', '55667', NULL, '555-4321', 87.00, 16, 6, 16),
-('Delivered', '2023-10-20 09:00:00', '2023-10-21 13:00:00', NULL, '1414 Maple St', '77899', '889900112', '555-3210', 56.45,17, 7, 17),
-('Delivered', '2023-10-21 12:20:00', '2023-10-22 16:00:00', '2023-10-23 10:10:00', '1515 Oak St', '99001', NULL, '555-8764', 140.30, 18, 8, 18),
-('Delivered', '2023-10-22 15:15:00', NULL, NULL, '1616 Elm St', '22334', '991122334', '555-6543', 65.50,19, 9, 19),
-('Delivered', '2023-10-23 11:30:00', '2023-10-24 15:30:00', '2023-10-25 09:20:00', '1717 Pine St', '44556', NULL, '555-1234', 145.75, 20, 10, 20),
-('Pending', '2023-10-24 10:00:00', NULL, NULL, '1818 Cedar St', '55667', NULL, '555-4321', 75.50, 1, 1, 1),
-('Shipped', '2023-10-25 14:00:00', '2023-10-26 09:00:00', NULL, '1919 Birch St', '33445', '223344556', '555-5678', 44.90,  2, 2, 2),
-('Confirmed', '2023-10-26 12:30:00', '2023-10-27 13:15:00', NULL, '2020 Walnut St', '22334', NULL, '555-8765', 102.00,  3, 3, 3),
-('Confirmed', '2023-10-27 16:00:00', '2023-10-28 10:00:00', '2023-10-29 11:30:00', '2121 Spruce St', '55667', '556677889', '555-4321', 68.70,  4, 4, 4),
-('Cancelled', '2023-10-28 08:15:00', NULL, NULL, '2222 Oak St', '11223', NULL, '555-6789', 27.40, 5, 5, 5),
-('Pending', '2023-10-29 11:45:00', NULL, NULL, '2323 Maple St', '33445', '667788990', '555-9876', 89.60, 6, 6, 6),
-('Shipped', '2023-10-30 09:30:00', '2023-10-31 12:15:00', NULL, '2424 Cedar St', '55667', NULL, '555-8764', 33.80,7, 7, 7),
-('Confirmed', '2023-10-31 13:00:00', '2023-11-01 16:20:00', '2023-11-02 09:10:00', '2525 Pine St', '11223', NULL, '555-3210', 101.20, 8, 8, 8),
-('Confirmed', '2023-11-01 14:30:00', NULL, NULL, '2626 Fir St', '33445', '778899001', '555-6543', 76.25, 9, 9, 9),
-('Pending', '2023-11-02 10:45:00', NULL, NULL, '2727 Spruce St', '55667', NULL, '555-4321', 54.80, 10, 10, 10),
-('Shipped', '2023-11-03 09:20:00', '2023-11-04 13:30:00', NULL, '2828 Oak St', '11223', '889900112', '555-5678', 92.50,11, 1, 11),
-('Delivered', '2023-11-04 15:10:00', '2023-11-05 17:00:00', '2023-11-06 08:30:00', '2929 Maple St', '33445', NULL, '555-8765', 44.15,  12, 2, 12),
-('Delivered', '2023-11-05 11:00:00', NULL, NULL, '3030 Walnut St', '55667', '556677889', '555-9876', 58.00, 13, 3, 13),
-('Cancelled', '2023-11-06 12:45:00', NULL, NULL, '3131 Elm St', '11223', NULL, '555-3210', 18.99, 14, 4, 14),
-('Shipped', '2023-11-07 14:30:00', '2023-11-08 15:00:00', NULL, '3232 Cedar St', '33445', '667788990', '555-4321', 99.95,15, 5, 15),
-('Delivered', '2023-11-08 10:15:00', '2023-11-09 12:45:00', '2023-11-10 10:00:00', '3333 Pine St', '55667', NULL, '555-6789', 85.60,16, 6, 16),
-('Confirmed', '2023-11-09 09:45:00', '2023-11-10 11:20:00', NULL, '3434 Oak St', '11223', '889900112', '555-3210', 123.80, 17, 7, 17),
-('Pending', '2023-11-10 14:00:00', NULL, NULL, '3535 Birch St', '33445', NULL, '555-8764', 32.30, 18, 8, 18),
-('Cancelled', '2023-11-11 12:30:00', NULL, NULL, '3636 Spruce St', '55667', '991122334', '555-6543', 15.45, 19, 9, 19),
-('Delivered', '2023-11-12 11:00:00', '2023-11-13 14:15:00', '2023-11-14 09:30:00', '3737 Maple St', '33445', NULL, '555-4321', 55.75,  20, 10, 20);
+('Delivered', '2023-10-01 10:30:00', NULL, NULL, NULL, '123 Elm St', '12345', '123456789', '555-1234', 50.99, 1, 1, 1),
+('Delivered', '2023-10-02 09:15:00', '2023-10-03 14:00:00', NULL, NULL, '456 Maple St', '54321', NULL, '555-5678', 120.00, 2, 2, 2),
+('Delivered', '2023-10-03 11:00:00', '2023-10-04 16:00:00', NULL, NULL, '789 Oak St', '67890', '987654321', '555-8765', 75.45, 3, 3, 3),
+('Delivered', '2023-10-05 13:30:00', '2023-10-06 18:00:00', '2023-10-07 10:00:00', NULL, '101 Pine St', '11223', NULL, '555-4321', 55.80, 4, 4, 4),
+('Delivered', '2023-10-06 15:45:00', NULL, NULL, NULL, '202 Birch St', '33445', '223344556', '555-6789', 34.20, 5, 5, 5),
+('Delivered', '2023-10-07 12:00:00', NULL, NULL, NULL, '303 Cedar St', '55667', NULL, '555-9876', 99.95, 6, 6, 6),
+('Delivered', '2023-10-08 09:45:00', '2023-10-09 12:30:00', NULL, NULL, '404 Aspen St', '77889', '556677889', '555-8764', 88.40, 7, 7, 7),
+('Delivered', '2023-10-10 11:15:00', '2023-10-11 15:45:00', '2023-10-12 08:30:00', NULL, '505 Willow St', '99101', NULL, '555-6543', 64.30,  8, 8, 8),
+('Delivered', '2023-10-11 13:50:00', '2023-10-12 17:20:00', NULL, NULL, '606 Spruce St', '11223', '334455667', '555-4321', 43.50,9, 9, 9),
+('Delivered', '2023-10-13 10:00:00', '2023-10-14 14:30:00', '2023-10-15 11:45:00', NULL, '707 Fir St', '33455', NULL, '555-3210', 110.70, 10, 10, 10),
+('Delivered', '2023-10-14 12:25:00', NULL, NULL, NULL, '808 Beech St', '55677', '445566778', '555-1230', 60.75, 11, 1, 11),
+('Delivered', '2023-10-15 09:30:00', '2023-10-16 13:15:00', NULL, NULL, '909 Hickory St', '77899', NULL, '555-8765', 150.90, 12, 2, 12),
+('Delivered', '2023-10-16 14:00:00', '2023-10-17 18:20:00', '2023-10-18 09:45:00', NULL, '1010 Walnut St', '99001', '667788990', '555-6789', 95.40,  13, 3, 13),
+('Delivered', '2023-10-17 11:00:00', NULL, NULL, NULL, '1111 Magnolia St', '22112', NULL, '555-9876', 35.70,14, 4, 14),
+('Delivered', '2023-10-18 16:30:00', NULL, NULL, NULL, '1212 Redwood St', '33445', '778899001', '555-6543', 125.65, 15, 5, 15),
+('Delivered', '2023-10-19 08:45:00', '2023-10-20 11:20:00', NULL, NULL, '1313 Cypress St', '55667', NULL, '555-4321', 87.00, 16, 6, 16),
+('Delivered', '2023-10-20 09:00:00', '2023-10-21 13:00:00', NULL, NULL, '1414 Maple St', '77899', '889900112', '555-3210', 56.45,17, 7, 17),
+('Delivered', '2023-10-21 12:20:00', '2023-10-22 16:00:00', '2023-10-23 10:10:00', NULL, '1515 Oak St', '99001', NULL, '555-8764', 140.30, 18, 8, 18),
+('Delivered', '2023-10-22 15:15:00', NULL, NULL, NULL, '1616 Elm St', '22334', '991122334', '555-6543', 65.50,19, 9, 19),
+('Delivered', '2023-10-23 11:30:00', '2023-10-24 15:30:00', '2023-10-25 09:20:00', NULL, '1717 Pine St', '44556', NULL, '555-1234', 145.75, 20, 10, 20),
+('Pending', '2023-10-24 10:00:00', NULL, NULL, NULL, '1818 Cedar St', '55667', NULL, '555-4321', 75.50, 1, 1, 1),
+('Shipped', '2023-10-25 14:00:00', '2023-10-26 09:00:00', NULL, NULL, '1919 Birch St', '33445', '223344556', '555-5678', 44.90,  2, 2, 2),
+('Confirmed', '2023-10-26 12:30:00', '2023-10-27 13:15:00', NULL, NULL, '2020 Walnut St', '22334', NULL, '555-8765', 102.00,  3, 3, 3),
+('Confirmed', '2023-10-27 16:00:00', '2023-10-28 10:00:00', '2023-10-29 11:30:00', NULL, '2121 Spruce St', '55667', '556677889', '555-4321', 68.70,  4, 4, 4),
+('Cancelled', '2023-10-28 08:15:00', NULL, NULL, NULL, '2222 Oak St', '11223', NULL, '555-6789', 27.40, 5, 5, 5),
+('Pending', '2023-10-29 11:45:00', NULL, NULL, NULL, '2323 Maple St', '33445', '667788990', '555-9876', 89.60, 6, 6, 6),
+('Shipped', '2023-10-30 09:30:00', '2023-10-31 12:15:00', NULL, NULL, '2424 Cedar St', '55667', NULL, '555-8764', 33.80,7, 7, 7),
+('Confirmed', '2023-10-31 13:00:00', '2023-11-01 16:20:00', '2023-11-02 09:10:00', NULL, '2525 Pine St', '11223', NULL, '555-3210', 101.20, 8, 8, 8),
+('Confirmed', '2023-11-01 14:30:00', NULL, NULL, NULL, '2626 Fir St', '33445', '778899001', '555-6543', 76.25, 9, 9, 9),
+('Pending', '2023-11-02 10:45:00', NULL, NULL, NULL, '2727 Spruce St', '55667', NULL, '555-4321', 54.80, 10, 10, 10),
+('Shipped', '2023-11-03 09:20:00', '2023-11-04 13:30:00', NULL, NULL, '2828 Oak St', '11223', '889900112', '555-5678', 92.50,11, 1, 11),
+('Delivered', '2023-11-04 15:10:00', '2023-11-05 17:00:00', '2023-11-06 08:30:00', NULL, '2929 Maple St', '33445', NULL, '555-8765', 44.15,  12, 2, 12),
+('Delivered', '2023-11-05 11:00:00', NULL, NULL, NULL, '3030 Walnut St', '55667', '556677889', '555-9876', 58.00, 13, 3, 13),
+('Cancelled', '2023-11-06 12:45:00', NULL, NULL, NULL, '3131 Elm St', '11223', NULL, '555-3210', 18.99, 14, 4, 14),
+('Shipped', '2023-11-07 14:30:00', '2023-11-08 15:00:00', NULL, NULL, '3232 Cedar St', '33445', '667788990', '555-4321', 99.95,15, 5, 15),
+('Delivered', '2023-11-08 10:15:00', '2023-11-09 12:45:00', '2023-11-10 10:00:00', NULL, '3333 Pine St', '55667', NULL, '555-6789', 85.60,16, 6, 16),
+('Confirmed', '2023-11-09 09:45:00', '2023-11-10 11:20:00', NULL, NULL, '3434 Oak St', '11223', '889900112', '555-3210', 123.80, 17, 7, 17),
+('Pending', '2023-11-10 14:00:00', NULL, NULL, NULL, '3535 Birch St', '33445', NULL, '555-8764', 32.30, 18, 8, 18),
+('Cancelled', '2023-11-11 12:30:00', NULL, NULL, NULL, '3636 Spruce St', '55667', '991122334', '555-6543', 15.45, 19, 9, 19),
+('Delivered', '2023-11-12 11:00:00', '2023-11-13 14:15:00', '2023-11-14 09:30:00', NULL, '3737 Maple St', '33445', NULL, '555-4321', 55.75,  20, 10, 20);
 
 
 -----------------------------------------
 -- Insert sample data for order_book (20 entries)
 -----------------------------------------
-INSERT INTO order_book (quantity, book_price, id_book, id_order)
+INSERT INTO order_book (quantity, book_price, book_id, order_id)
 VALUES
 (2, 19.99, 1, 1),
 (1, 25.50, 2, 2),
@@ -691,7 +693,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for review (20 entries)
 -----------------------------------------
-INSERT INTO review (comment, date, rating, id_book, id_user)
+INSERT INTO review (comment, date, rating, book_id, user_id)
 VALUES 
 ('A masterpiece that captures the human condition.', '2023-08-12 14:23:00+00', 5, 1, 1),
 ('A thrilling and immersive read!', '2023-09-02 10:11:00+00', 4, 2, 2),
@@ -717,7 +719,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for authorship (50 entries)
 -----------------------------------------
-INSERT INTO authorship (id_book, id_author)
+INSERT INTO authorship (book_id, author_id)
 VALUES
 (1, 1),
 (1, 2),
@@ -808,7 +810,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for cart_item (15 entries)
 -----------------------------------------
-INSERT INTO cart_item (quantity, id_user, id_book)
+INSERT INTO cart_item (quantity, user_id, book_id)
 VALUES
 (2, 1, 1),  -- User 1 has 2 copies of Book 1
 (1, 2, 2),  -- User 2 has 1 copy of Book 2
@@ -841,7 +843,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for wish_list (60 entries)
 -----------------------------------------
-INSERT INTO wish_list (id_user, id_book)
+INSERT INTO wish_list (user_id, book_id)
 VALUES
 (1, 1),
 (1, 2),
@@ -907,7 +909,7 @@ VALUES
 -----------------------------------------
 -- Insert sample data for wish_list (100 entries)
 -----------------------------------------
-INSERT INTO categorization (id_book, id_category)
+INSERT INTO categorization (book_id, category_id)
 VALUES
 (1, 1),
 (1, 2),
