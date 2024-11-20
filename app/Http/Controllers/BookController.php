@@ -10,6 +10,7 @@ class BookController extends Controller
     public function show($id)
     {
         $book = Book::findOrFail($id);
-        return view('pages.book', compact('book'));
+        $avgRating = $book->averageRating();
+        return view('pages.book', compact('book', 'avgRating'));
     }
 }

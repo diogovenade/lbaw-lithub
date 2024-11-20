@@ -24,7 +24,7 @@
                     {{ $author->name }} @if(!$loop->last), @endif
                 @endforeach
             </h2>
-            <!-- TODO: Review average-->
+            <p>Average Rating: {{ $avgRating ? number_format($avgRating, 2) : 'No ratings yet' }} ({{ $book->reviews->count() }})</p>
             <button>Add to cart</button>
         </div>
     </div>
@@ -53,7 +53,9 @@
 
     <div class="reviews">
         <h3>Reviews:</h3>
-        <!-- TODO -->
+        @foreach ($book->reviews as $review)
+            <p>{{ $review->date}} {{ $review->rating}} starts: {{ $review->comment }}</p>
+        @endforeach
     </div>
 
 </article>
