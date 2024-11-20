@@ -1,0 +1,43 @@
+.autoMargin{
+    margin: auto;
+}
+
+.sidebarPage {
+    display: grid;
+    grid-template-columns: 10em 1fr;
+    grid-template-rows: auto;
+}
+
+footer{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background-color: black;
+    color: white;
+}
+
+footer *{
+    margin: auto;
+    color: white;
+}
+
+.bookGrid{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: repeat(6,1fr);
+}
+  
+.appPage{
+    display: grid;
+    grid-template-rows: auto auto 6em;
+}
+
+.bookCard{
+    min-width: 10em;
+    display: grid;
+    grid-template-rows: 1fr 3em 2em;
+}
+
+.bookInfo{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}

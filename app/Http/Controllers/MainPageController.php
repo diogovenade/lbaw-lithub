@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Book;
 
 class MainPageController extends Controller
 {
     public function view() {
-        return view('pages/mainpage');
+
+        $books = Book::mainPageBooks();
+        return view('pages.mainpage', ['books' => $books]);
     }
 }

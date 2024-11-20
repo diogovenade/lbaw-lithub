@@ -2,7 +2,7 @@ body {
     background-color: #ffffff;
     color: #000000;
     margin: 0;
-    height: 100vh;
+    height: 100%;
   }
 
   .fullHeight{
@@ -15,12 +15,12 @@ body {
     align-items: center;
     background-color: #000000;
     padding: 1em;
+    width: 100%;
   }
   main > header h1 {
     margin: 0;
   }
   main > header a.button {
-    margin: 1em;
     justify-self: center;
   }
   main > header span {
@@ -97,7 +97,7 @@ body {
    button:hover,
    a.button:hover,
    a.button.button-outline:hover {
-     background-color: #606c76;
+     background-color: #606060;
      border-color: #606c76;
      color: #ffffff;
    }
@@ -130,14 +130,8 @@ body {
     align-self: left;
     margin: auto 0;
   }
-  
-  .sidebarPage {
-    display: grid;
-    grid-template-columns: 10em 1fr;
-    grid-template-rows: auto;
-  }
 
-  .lateral-menu {
+  .lateral-menu{
     background-color: gray;
     height: 100%;
     padding-top: 1em;
@@ -148,7 +142,8 @@ body {
    height: 2em;
   }
 
-  footer{
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
+  .bookGrid{
+    padding-left: 2em;
+    padding-top: 1em;
+    margin-bottom: 1em;
   }

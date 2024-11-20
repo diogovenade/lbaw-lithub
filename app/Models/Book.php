@@ -60,4 +60,10 @@ class Book extends Model
     {
         return $this->hasMany(OrderBook::class);
     }
+
+    public static function mainPageBooks()
+    {
+        return Book::all()->where('stock','>',0)->take(30);
+    }
+
 }

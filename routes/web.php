@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\AboutPageController;
+
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -20,33 +22,15 @@ use App\Http\Controllers\Auth\RegisterController;
 |
 */
 
-// Home
-//Route::redirect('/', '/mainpage');
-
-// Cards
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
 // Mainpage
 Route::controller(MainPageController::class)->group(function () {
-    Route::get('/mainpage', 'view')->name('mainpage');
     Route::get('/','view')->name('mainpage');
 });
 
-// API
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
+// ABOUT
+Route::controller(AboutPageController::class)->group(function () {
+    Route::get('/about', 'view')->name('aboutpage');
 });
-
-Route::controller(ItemController::class)->group(function () {
-    Route::put('/api/cards/{card_id}', 'create');
-    Route::post('/api/item/{id}', 'update');
-    Route::delete('/api/item/{id}', 'delete');
-});
-
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -58,4 +42,9 @@ Route::controller(LoginController::class)->group(function () {
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
+});
+
+// Search
+Route::controller(SearchController::class)->group(function () {
+    Route::get('/search', 'search')->name('search');
 });

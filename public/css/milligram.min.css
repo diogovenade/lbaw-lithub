@@ -328,6 +328,7 @@ input[type='checkbox'],input[type='radio']{
 
 a {
     text-decoration: none;
+    color: black;
 }
 
 a:focus,
@@ -378,17 +379,28 @@ li {
 
 fieldset,
 input,
-select,
 textarea {
     margin-bottom: 1.5rem;
+}
+
+select{
+    width: 8em;
+    color: white;
+    background-color: black;
+}
+
+#searchType{
+    margin-left: 1em;
+}
+
+#searchIcon{
+    margin-right: 1em;
 }
 
 blockquote,
 dl,
 figure,
-form,
 ol,
-p,
 pre,
 table,
 ul {
@@ -500,6 +512,38 @@ img {
 
 .float-right {
     float: right;
-}   
+}
+
+.iconButton {
+    display: grid;
+    grid-template-rows: auto auto;
+    margin: auto;
+}
+
+.bookCard{
+    padding: 0.5em;
+    overflow: hidden;
+}
+
+.bookCardInfo{
+    overflow:hidden;
+}
+
+.staticParagraph{
+    padding: 0 1.5em;
+}
+
+.staticParagraph h2{
+    margin-top: 1em;
+}
+
+#aboutIMG{
+    width: 100%;
+    max-height: 20em;
+}
+
+.txC-orange{
+    color:chocolate;
+}
 
 /*# sourceMappingURL=milligram.min.css.map */
