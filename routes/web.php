@@ -2,12 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
-use App\Http\Controllers\UserController;
-
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+
+use App\Http\Controllers\MainController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,8 +21,9 @@ use App\Http\Controllers\Auth\RegisterController;
 */
 
 // Home
-Route::redirect('/', '/login');
+Route::redirect('/', '/main');
 
+/*
 // Cards
 Route::controller(CardController::class)->group(function () {
     Route::get('/cards', 'list')->name('cards');
@@ -31,6 +32,7 @@ Route::controller(CardController::class)->group(function () {
 
 
 // API
+
 Route::controller(CardController::class)->group(function () {
     Route::put('/api/cards', 'create');
     Route::delete('/api/cards/{card_id}', 'delete');
@@ -41,7 +43,7 @@ Route::controller(ItemController::class)->group(function () {
     Route::post('/api/item/{id}', 'update');
     Route::delete('/api/item/{id}', 'delete');
 });
-
+*/
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -60,3 +62,9 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{user}', 'show')->name('user.profile');
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
 });
+
+Route::get('/main', [MainController::class, 'view']);
+
+Route::controller(BookController::class)->group(function () {
+    Route::get('/books/{id}', 'show');
+}); 

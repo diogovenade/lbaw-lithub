@@ -39,9 +39,7 @@ class Book extends Model
 
     public function categories() // categories of the book
     {
-        return $this
-            ->belongsToMany(Category::class)
-            ->withPivot('categorization');
+        return $this->belongsToMany(Category::class, 'categorization');
     }
 
     public function publisher() // publisher of the book
@@ -51,13 +49,21 @@ class Book extends Model
 
     public function authors() // authors of the book
     {
-        return $this
-            ->belongsToMany(Author::class)
-            ->withPivot('authorship');
+        return $this->belongsToMany(Author::class, 'authorship');
     }
 
     public function orderBooks() // order books that contain this book
     {
         return $this->hasMany(OrderBook::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function averageRating()
+    {
+        return $this->reviews()->avg('rating');
     }
 }
