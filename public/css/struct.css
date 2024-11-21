@@ -28,6 +28,7 @@ footer *{
     height: 100vh;
     overflow-x:hidden;
     overflow-y: auto;
+    width: 100%;
 }
 
 aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
@@ -48,6 +49,10 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     min-width: 10em;
     display: grid;
     grid-template-rows: 1fr 3em 2em;
+}
+
+.bookCardInfo {
+    height: 100%;
 }
 
 .bookInfo{

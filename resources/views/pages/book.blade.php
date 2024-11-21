@@ -12,9 +12,7 @@
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-            <div style="width: 150px; height: 200px; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
-                <span>Image Placeholder</span>
-            </div>
+            <img src="{{ asset('images/book' . $book->id . '.jpeg') }}" width="250" height="400">
         </div>
 
         <div class="top-right">
