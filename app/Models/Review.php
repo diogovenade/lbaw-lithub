@@ -19,11 +19,11 @@ class Review extends Model
 
     public function books()
     {
-        return $this->hasOne(Book::class);
+        return $this->belongsTo(Book::class);
     }
 
-    public function users()
+    public function user()
     {
-        return $this->hasOne(User::class);
+        return $this->BelongsTo(User::class);
     }
 }

@@ -24,7 +24,18 @@
                     {{ $author->name }} @if(!$loop->last), @endif
                 @endforeach
             </h2>
-            <p>Average Rating: {{ $avgRating ? number_format($avgRating, 2) : 'No ratings yet' }} ({{ $book->reviews->count() }})</p>
+            <p>
+                <span class="star-rating">
+                    @for ($i = 1; $i <= 5; $i++)
+                        @if ($i <= floor($avgRating))
+                            <span class="star-filled">&#9733;</span>
+                        @else
+                            <span class="star">&#9733;</span>
+                        @endif
+                    @endfor
+                </span>
+                 ({{ $book->reviews->count() }})
+            </p>
             <button>Add to cart</button>
         </div>
     </div>
@@ -54,7 +65,23 @@
     <div class="reviews">
         <h3>Reviews:</h3>
         @foreach ($book->reviews as $review)
-            <p>{{ $review->date}} {{ $review->rating}} starts: {{ $review->comment }}</p>
+        <div class ="single_review">
+            <div class="review_info">
+                <p>
+                    <span class="star-rating">
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= floor($review->rating))
+                                <span class="star-filled">&#9733;</span>
+                            @else
+                                <span class="star">&#9733;</span>
+                            @endif
+                        @endfor
+                    </span>
+                </p>
+                <p> {{ $review->user->name }} | {{ $review->date }}</p>
+            </div>
+            <p>{{ $review->comment }}</p>
+        </div>
         @endforeach
     </div>
 

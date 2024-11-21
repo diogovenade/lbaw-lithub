@@ -29,3 +29,26 @@
     grid-column: 1 / 3; 
     border-top: 1px solid #ccc;
 }
+
+.star-rating {
+    display: inline-block;
+    font-size: 1.5em;
+    color: #ffd700; 
+}
+
+.star-rating .star {
+    color: #ccc; 
+}
+
+.star-rating .star-filled {
+    color: #ffd700; 
+}
+
+.single_review {
+    display:flex;
+}
+
+.single_review p {
+    align-self:center;
+    margin: 0 1em;
+}
