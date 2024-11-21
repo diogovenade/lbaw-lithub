@@ -47,7 +47,7 @@
                             <i class="fa-solid fa-user fa-lg"></i>
                             <span>Profile</span>
                         </a>
-                        <a class="button iconButton" href="#">
+                        <a class="button iconButton" href="{{url('cart')}}">
                             <i class="fa-solid fa-cart-shopping fa-lg"></i>
                             <span>Cart</span>
                         </a>
