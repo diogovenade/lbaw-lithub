@@ -1,9 +1,18 @@
 <aside class="lateral-menu">
-        <ul>
-            <li><a href="#">In English</a></li>
-            <a href="#"><li>In French</li></a>
-            <a href="#"><li>In German</li></a>
-            <a href="#"><li>In Portuguese</li></a>
-            <a href="#"><li>In Spanish</li></a>
-        </ul>
+    <section>
+        <h3 class="sideBarHeader"><ins>Languages</ins></h3>
+        <h4><a href="">In English</a></h4>
+        <h4><a href="#">In French</li></a></h4>
+        <h4><a href="#">In German</a></h4>
+        <h4><a href="#">In Portuguese</a></h4>
+        <h4><a href="#">In Spanish</a></h4>
+    </section>
+    <section>
+        <h3 class="sideBarHeader"><ins>Languages</ins></h3>
+        <h4><a href="">In English</a></h4>
+        <h4><a href="#">In French</li></a></h4>
+        <h4><a href="#">In German</a></h4>
+        <h4><a href="#">In Portuguese</a></h4>
+        <h4><a href="#">In Spanish</a></h4>
+    </section>
 </aside>

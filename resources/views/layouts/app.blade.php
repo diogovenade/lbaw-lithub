@@ -32,7 +32,7 @@
                 <form method="GET" action="{{url('search')}}">
                     <div id="searchContainer" class="disp-flex">
                         <input type="text" id="searchbar" placeholder="Search..." name="q">
-                        <i id="searchIcon" class="fa-solid fa-magnifying-glass fa-lg"></i>
+                        <button id='searchIcon' type="submit"> <i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
                         <select id="searchType" name="searchType">
                             <option value="Books">Books</option>
                             <option value="Authors">Authors</option>
@@ -50,10 +50,10 @@
                             <span>Cart</span>
                         </a>
                         <a class="button iconButton" href="#">
-                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-heart fa-lg"></i>
                             <span>Wish</span>
                         </a>
-                        <a class="button iconButton" href="#">
+                        <a class="button iconButton" href="{{url('logout')}}">
                             <i class="fa-solid fa-circle-xmark fa-lg"></i>
                             <span>Logout</span>
                         </a>

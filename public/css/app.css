@@ -23,10 +23,7 @@ body {
   main > header a.button {
     justify-self: center;
   }
-  main > header span {
-    margin: 1em;
-    justify-self: center;
-  }
+
   #content label {
     font-weight: normal;
   }
@@ -133,17 +130,22 @@ body {
 
   .lateral-menu{
     background-color: gray;
-    height: 100%;
+    width: 22em;
+    height: 100vh;
     padding-top: 1em;
     padding-left: 1em;
-  }
-
-  .lateral-menu li{
-   height: 2em;
+    overflow-y:auto;
+    overflow-x: hidden;
   }
 
   .bookGrid{
-    padding-left: 2em;
-    padding-top: 1em;
-    margin-bottom: 1em;
+    padding: 1em 0.5em 1em 2em;
+  }
+
+  #searchIcon{
+    background-color: transparent;
+    border-color: transparent;
+    margin: auto;
+    padding: 0 1em 0 0;
+    height: max-content; 
   }

@@ -3,9 +3,7 @@
 }
 
 .sidebarPage {
-    display: grid;
-    grid-template-columns: 10em 1fr;
-    grid-template-rows: auto;
+    display: flex;
 }
 
 footer{
@@ -25,6 +23,21 @@ footer *{
     grid-template-columns: repeat(5,1fr);
     grid-template-rows: repeat(6,1fr);
 }
+
+.wrapperBookGrid{
+    height: 100vh;
+    overflow-x:hidden;
+    overflow-y: auto;
+}
+
+aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
+    display: none;
+}
+
+.authorGrid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
   
 .appPage{
     display: grid;
@@ -40,4 +53,33 @@ footer *{
 .bookInfo{
     display: grid;
     grid-template-rows: 1fr 1fr;
+}
+
+.authorCard{
+    display: grid;
+    grid-template-columns: 10em 1fr;
+    grid-template-rows: 3em 1fr;
+    height: 15em;
+    min-width: 20em;
+}
+
+.authorCard img{
+    padding: 1em;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    margin: auto;
+}
+
+#authorCardBiography{
+    grid-column-start: 2;
+    grid-column-end: 2;
+}
+
+.authorCardname{
+    margin-top: 0.5em;
+    margin-bottom: 0;
+}
+
+.overflow-hidden{
+    overflow: hidden;
 }

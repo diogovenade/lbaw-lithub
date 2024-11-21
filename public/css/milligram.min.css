@@ -333,7 +333,7 @@ a {
 
 a:focus,
 a:hover {
-    color: #606c76;
+    color: #404c56;
 }
 
 dl,
@@ -512,12 +512,6 @@ img {
 
 .float-right {
     float: right;
-}
-
-.iconButton {
-    display: grid;
-    grid-template-rows: auto auto;
-    margin: auto;
 }
 
 .bookCard{
