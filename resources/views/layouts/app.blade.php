@@ -8,12 +8,17 @@
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
+        <!-- Icons -->
+        <script src="https://kit.fontawesome.com/46b58e602f.js" crossorigin="anonymous"></script>
+        
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         @stack('styles')
+        <link href="{{ url('css/struct.css') }}" rel="stylesheet">
+
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -22,16 +27,53 @@
         </script>
     </head>
     <body>
-        <main>
+        <main class="fullHeight appPage">
             <header>
-                <h1><a href="{{ url('/login') }}">LitHub</a></h1>
+
+                <h1><a href="{{ url('/') }}">LitHub</a></h1>
+                <form method="GET" action="{{url('search')}}">
+                    <div id="searchContainer" class="disp-flex">
+                        <input type="text" id="searchbar" placeholder="Search..." name="q">
+                        <button id='searchIcon' type="submit"> <i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
+                        <select id="searchType" name="searchType">
+                            <option value="Books">Books</option>
+                            <option value="Authors">Authors</option>
+                        </select>
+                    </div>
+                </form>
                 @if (Auth::check())
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
+                    <div id="userHeader" class="disp-flex">
+                        <a class="button iconButton" href="#">
+                            <i class="fa-solid fa-user fa-lg"></i>
+                            <span>Profile</span>
+                        </a>
+                        <a class="button iconButton" href="#">
+                            <i class="fa-solid fa-cart-shopping fa-lg"></i>
+                            <span>Cart</span>
+                        </a>
+                        <a class="button iconButton" href="#">
+                            <i class="fa-solid fa-heart fa-lg"></i>
+                            <span>Wish</span>
+                        </a>
+                        <a class="button iconButton" href="{{url('logout')}}">
+                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
+                            <span>Logout</span>
+                        </a>
+
+                    </div>
+                @else
+                    <div id="guestHeader" class="disp-flex">
+                        <a class="button" href="{{ url('/login') }}"> Login </a>
+                        <a class="button" href="{{ url('/register') }}"> Register </a>
+                    </div>
                 @endif
             </header>
-            <section id="content">
                 @yield('content')
-            </section>
+            <footer>
+                <nav><a href="{{ url('/about') }}">ABOUT</a></nav>
+                <nav>HELP</nav>
+                <nav>OTHER</nav>
+            </footer>
         </main>
     </body>
 </html>

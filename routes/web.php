@@ -1,6 +1,11 @@
 <?php
-
+use App\Http\Controllers\MainPageController;
 use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\CardController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\AboutPageController;
+use App\Http\Controllers\SearchController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -22,28 +27,6 @@ use App\Http\Controllers\UserController;
 
 // Home
 Route::redirect('/', '/main');
-
-/*
-// Cards
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
-
-// API
-
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
-});
-
-Route::controller(ItemController::class)->group(function () {
-    Route::put('/api/cards/{card_id}', 'create');
-    Route::post('/api/item/{id}', 'update');
-    Route::delete('/api/item/{id}', 'delete');
-});
-*/
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -68,3 +51,18 @@ Route::get('/main', [MainController::class, 'view']);
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
+
+// Mainpage
+Route::controller(MainPageController::class)->group(function () {
+    Route::get('/','view')->name('mainpage');
+});
+
+// ABOUT
+Route::controller(AboutPageController::class)->group(function () {
+    Route::get('/about', 'view')->name('aboutpage');
+});
+
+// Search
+Route::controller(SearchController::class)->group(function () {
+    Route::get('/search', 'search')->name('search');
+});

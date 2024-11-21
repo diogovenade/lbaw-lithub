@@ -43,7 +43,7 @@ class RegisterController extends Controller
         Auth::attempt($credentials);
         $request->session()->regenerate();
         
-        return redirect()->route('user.profile', ['user' => $user->id])
+        return redirect()->route(route: 'mainpage')
             ->withSuccess('You have successfully registered & logged in!');
     }
 }

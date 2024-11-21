@@ -66,4 +66,16 @@ class Book extends Model
     {
         return $this->reviews()->avg('rating');
     }
+    public static function mainPageBooks()
+    {
+        return Book::all()->where('stock','>',0)->take(30);
+    }
+
+    
+    public static function searchBooks($query)
+    {
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
+            ->get();
+    }
 }

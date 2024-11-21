@@ -23,4 +23,11 @@ class Author extends Model
             ->hasMany(Book::class)
             ->withPivot('authorship');
     }
+
+    public static function searchAuthors($query)
+    {
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+        ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
+        ->get();
+    }
 }

@@ -1,84 +1,29 @@
 body {
     background-color: #ffffff;
     color: #000000;
+    margin: 0;
+    height: 100%;
   }
+
+  .fullHeight{
+    height: 100%;
+  }
+
   main > header {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     background-color: #000000;
     padding: 1em;
-    margin: 1em;
+    width: 100%;
   }
   main > header h1 {
     margin: 0;
   }
   main > header a.button {
-    margin: 1em;
     justify-self: center;
   }
-  main > header span {
-    margin: 1em;
-    justify-self: center;
-  }
-  #cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  #cards article.card {
-    display: flex;
-    flex-direction: column;
-    background-color: #d3edc3;
-    padding: 1em;
-    margin: 1em;
-  }
-  #cards article.card header {
-    display: flex;
-    align-items: center;
-  }
-  #cards article.card header h2 {
-    flex-grow: 1;
-  }
-  #cards article.card header a.delete {
-    display: none;
-    font-size: 2.6rem;
-    margin-top: .5rem;
-    margin-bottom: 2.5rem;
-    line-height: 1.25;
-  }
-  #cards article.card header:hover a.delete {
-    display: inline;
-  }
-  #cards article.card li {
-    list-style-type: none;
-  }
-  #cards article.card li label {
-    display: flex;
-    align-items: baseline;
-  }
-  #cards article.card li label span {
-    margin-left: .5em;
-    flex-grow: 1;
-  }
-  #cards article.card li label a {
-    display: none;
-  }
-  #cards article.card li label:hover a {
-    display: inline;
-  }
-  #cards article.card input:checked + span {
-    text-decoration: var(--primary-color) solid line-through;
-  }
-  #cards article.card ul {
-    margin: 0;
-  }
-  #cards article.card form {
-    margin: 0;
-  }
-  #cards article.card input[type=text] {
-    background-color: white;
-    margin: 0;
-  }
+
   #content label {
     font-weight: normal;
   }
@@ -101,11 +46,11 @@ body {
   }
   @media (max-width: 70em) {
     #cards {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: auto repeat(2, 1fr);
     }
     main > header {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: auto 1fr auto;
     }
     main > header h1 {
       grid-row-end: span 2;
@@ -149,7 +94,7 @@ body {
    button:hover,
    a.button:hover,
    a.button.button-outline:hover {
-     background-color: #606c76;
+     background-color: #606060;
      border-color: #606c76;
      color: #ffffff;
    }
@@ -159,9 +104,6 @@ body {
      color: #ffffff;
    }
   
-  a {
-    color: #ffffff;
-  }
   input[type=text]:focus,
   input[type=email]:focus,
   input[type=password]:focus {
@@ -210,3 +152,43 @@ body {
   margin-bottom: 20px;
   text-align: center;
 }
+
+  .disp-flex {
+    display: flex;
+  }
+
+  #searchbar {
+    margin: 0 1em;
+    width: 90%;
+    color: white;
+    border-color: white;
+    max-width: 50em;
+  }
+
+  .fa-magnifying-glass {
+    color: white;
+    align-self: left;
+    margin: auto 0;
+  }
+
+  .lateral-menu{
+    background-color: gray;
+    width: 22em;
+    height: 100vh;
+    padding-top: 1em;
+    padding-left: 1em;
+    overflow-y:auto;
+    overflow-x: hidden;
+  }
+
+  .bookGrid{
+    padding: 1em 0.5em 1em 2em;
+  }
+
+  #searchIcon{
+    background-color: transparent;
+    border-color: transparent;
+    margin: auto;
+    padding: 0 1em 0 0;
+    height: max-content; 
+  }
