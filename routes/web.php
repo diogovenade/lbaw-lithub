@@ -14,6 +14,10 @@ use App\Http\Controllers\MainController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
 
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\AuthorListController;
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -46,8 +50,10 @@ Route::controller(UserController::class)->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
 });
 
+//Main
 Route::get('/main', [MainController::class, 'view']);
 
+//Book
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
@@ -66,3 +72,10 @@ Route::controller(AboutPageController::class)->group(function () {
 Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
 });
+
+// AuthorList
+Route::get('/authorlist', [AuthorListController::class, 'view']);
+
+// Author
+//Route::get('/authors', [AuthorController::class, 'index']); // List authors
+Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual autho
