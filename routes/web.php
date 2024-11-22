@@ -67,4 +67,5 @@ Route::controller(CartItemController::class)->group(function () {
     Route::get('/cart', 'view')->name('cart.view');
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
+    Route::post('/cart/add', 'add')->name('cart.add');
 });

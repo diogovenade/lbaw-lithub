@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Book Details')
-
-<!--  Adicionar o footer e o navbar-->
-
 @push('styles')
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
+@endpush
+
+@push('scripts')
+<script src="{{ asset('js/book.js') }}"></script>
 @endpush
 
 @section('content')
@@ -34,7 +34,7 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
-            <button>Add to cart</button>
+            <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
         </div>
     </div>
 
