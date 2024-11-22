@@ -8,8 +8,9 @@ use App\Models\Author;
 class AuthorController extends Controller
 {
     public function show($id)
-    {
-        $author = Author::findOrFail($id);
-        return view('pages.author', compact('author'));
-    }
+{
+    $author = Author::with('books')->findOrFail($id);
+    return view('pages.author', compact('author'));
 }
+
+} 

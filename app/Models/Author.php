@@ -24,9 +24,10 @@ class Author extends Model
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function books()
-    {
-        return $this->hasMany(Book::class);
-    }
+{
+    return $this->belongsToMany(Book::class, 'authorship', 'author_id', 'book_id');
+}
+
 
     /**
      * Search for authors by a given query.

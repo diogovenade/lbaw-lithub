@@ -57,6 +57,7 @@ Route::get('/main', [MainController::class, 'view']);
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
+Route::get('/book/{id}', [BookController::class, 'show'])->name('book.show');
 
 // Mainpage
 Route::controller(MainPageController::class)->group(function () {
@@ -75,7 +76,9 @@ Route::controller(SearchController::class)->group(function () {
 
 // AuthorList
 Route::get('/authorlist', [AuthorListController::class, 'view']);
+Route::get('/authorlist/filter/{letter}', [AuthorListController::class, 'filterByLetter'])->name('authorlist.filter');
 
 // Author
 //Route::get('/authors', [AuthorController::class, 'index']); // List authors
 Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual autho
+
