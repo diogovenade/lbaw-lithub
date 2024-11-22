@@ -1,6 +1,13 @@
-<div class="cart-item">
+<div class="cart-item" data-id="{{ $item->id }}">
     <div>
-        <img src="{{ asset('images/book' . $item->book->id . '.jpeg') }}" alt="{{ $item->book->title }}">
+        @php
+            $imagePath = public_path('images/book' . $item->book->id . '.jpeg');
+        @endphp
+        @if (file_exists($imagePath))
+            <img src="{{ asset('images/book' . $item->book->id . '.jpeg') }}" alt="{{ $item->book->title }}">
+        @else
+            <img src="{{ asset('noBookCover.jpg') }}" alt="No Cover">
+        @endif
     </div>
     <div class="cart-item-details">
         <p><strong>{{ $item->book->title }}</strong></p>
@@ -16,5 +23,8 @@
         <button>-</button>
         <span>{{ $item->quantity }}</span>
         <button>+</button>
+    </div>
+    <div class="cart-item-remove">
+        <button class="remove-button"><i class="fas fa-trash-alt"></i></button>
     </div>
 </div>

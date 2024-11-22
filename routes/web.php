@@ -64,5 +64,7 @@ Route::controller(SearchController::class)->group(function () {
 
 // Cart
 Route::controller(CartItemController::class)->group(function () {
-    Route::get('/cart', [CartItemController::class, 'view'])->name('cart.view');
+    Route::get('/cart', 'view')->name('cart.view');
+    Route::post('/cart/update/{id}', 'update')->name('cart.update');
+    Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
 });

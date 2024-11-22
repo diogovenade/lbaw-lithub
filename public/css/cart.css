@@ -30,3 +30,16 @@
     display: inline-block;
     margin: 0 5px;
 }
+
+.cart-item-remove {
+    flex: 0;
+    padding-left: 20px;
+}
+
+.remove-button {
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+    font-size: 1.5em;
+}
