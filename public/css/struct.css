@@ -3,7 +3,9 @@
 }
 
 .sidebarPage {
-    display: flex;
+    display:grid;
+    grid-template-columns: 10em 1fr;
+
 }
 
 footer{
@@ -21,16 +23,16 @@ footer *{
 .bookGrid{
     display: grid;
     grid-template-columns: repeat(5,1fr);
-    grid-template-rows: repeat(6,1fr);
 }
 
 .wrapperBookGrid{
     height: 100vh;
     overflow-x:hidden;
     overflow-y: auto;
+    width: auto;
 }
 
-aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
+aside::-webkit-scrollbar, body::-webkit-scrollbar{
     display: none;
 }
 
@@ -41,11 +43,12 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
   
 .appPage{
     display: grid;
-    grid-template-rows: auto auto 6em;
+    grid-template-rows: auto auto;
 }
 
 .bookCard{
     min-width: 10em;
+    max-height: 30em;
     display: grid;
     grid-template-rows: 1fr 3em 2em;
 }
@@ -82,4 +85,21 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 
 .overflow-hidden{
     overflow: hidden;
+}
+
+footer {
+    height: 3em;
+}
+
+main > header {
+    position:fixed;
+}
+
+#headerMargin{
+    width: 100%;
+    margin-top: 5em;
+}
+
+#loginForm, #registerForm{
+    margin: auto;
 }

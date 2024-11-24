@@ -2,8 +2,7 @@
 
 @section('content')
 
-<section class="sidebarPage fullHeight">
-    @include ('partials.sidebar')
+<section class="fullHeight">
     <div id="aboutPageWrapper" class="fullHeight">
         <div id="imgContainer">
             <img id="aboutIMG" class="autoMargin" src="{{url('aboutIMG.jpg')}}">

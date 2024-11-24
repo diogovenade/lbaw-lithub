@@ -29,16 +29,15 @@
     <body>
         <main class="fullHeight appPage">
             <header>
-
                 <h1><a href="{{ url('/') }}">LitHub</a></h1>
                 <form method="GET" action="{{url('search')}}">
                     <div id="searchContainer" class="disp-flex">
-                        <input type="text" id="searchbar" placeholder="Search..." name="q">
-                        <button id='searchIcon' type="submit"> <i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
                         <select id="searchType" name="searchType">
                             <option value="Books">Books</option>
                             <option value="Authors">Authors</option>
                         </select>
+                        <input type="text" id="searchbar" placeholder="Search..." name="q">
+                        <button id='searchIcon' type="submit"> <i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
                     </div>
                 </form>
                 @if (Auth::check())
@@ -59,6 +58,12 @@
                             <i class="fa-solid fa-circle-xmark fa-lg"></i>
                             <span>Logout</span>
                         </a>
+                        @if (Auth::user()->is_admin)
+                            <a class="button iconButton" href="{{url('admin')}}">
+                                <i class="fa-solid fa-globe fa-lg"></i></i>
+                                <span>Admin</span>
+                            </a>
+                        @endif
 
                     </div>
                 @else
@@ -68,12 +73,8 @@
                     </div>
                 @endif
             </header>
+            <div id="headerMargin"></div>
                 @yield('content')
-            <footer>
-                <nav><a href="{{ url('/about') }}">ABOUT</a></nav>
-                <nav>HELP</nav>
-                <nav>OTHER</nav>
-            </footer>
         </main>
     </body>
 </html>

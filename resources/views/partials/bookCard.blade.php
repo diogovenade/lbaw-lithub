@@ -1,9 +1,13 @@
-<a href="{{url('books/' . $book->id)}}">
 <article data-id="{{ $book->id }}" class="bookCard">
-    <img class="bookCardInfo" src="{{ url('noBookCover.jpg') }}">
-    <p class="bookCardInfo"><strong>{{ $book->title }}</strong></p>
-    <div id="bookPriceWrapper" >
-        <p class="bookCardInfo">{{$book->price}}€</p>
-    </div>
+    <a href="{{url('books/' . $book->id)}}">
+        <img class="bookCardInfo" src="{{ url('noBookCover.jpg') }}">
+    </a>
+    <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">
+        <p class="bookCardInfo"><strong>{{ $book->title }}</strong></p>
+    </a>
+    <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">
+        <div id="bookPriceWrapper" >
+            <p class="bookCardInfo">{{$book->price}}€</p>
+        </div>
+    </a>
 </article>
-</a>

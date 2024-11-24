@@ -394,10 +394,6 @@ select{
     margin-left: 1em;
 }
 
-#searchIcon{
-    margin-right: 1em;
-}
-
 blockquote,
 dl,
 figure,
@@ -520,9 +516,7 @@ img {
     overflow: hidden;
 }
 
-.bookCardInfo{
-    overflow:hidden;
-}
+
 
 .staticParagraph{
     padding: 0 1.5em;
@@ -540,4 +534,8 @@ img {
 .txC-orange{
     color:chocolate;
 }
-/*# sourceMappingURL=milligram.min.css.map */
+
+main > header a.iconButton{
+    margin-top: auto;
+    margin-bottom: auto;
+}
