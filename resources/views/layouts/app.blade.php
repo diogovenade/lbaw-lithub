@@ -43,7 +43,7 @@
                 </form>
                 @if (Auth::check())
                     <div id="userHeader" class="disp-flex">
-                        <a class="button iconButton" href="#">
+                        <a class="button iconButton" href="{{url('user/'.  Auth::user()->id)}}">
                             <i class="fa-solid fa-user fa-lg"></i>
                             <span>Profile</span>
                         </a>
