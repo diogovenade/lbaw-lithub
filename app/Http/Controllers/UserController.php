@@ -37,7 +37,8 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        return view('user.profile', ['user' => $user]);
+        $purchaseHistory = $user->orders()->with('orderBooks.book')->get();
+        return view('user.profile', ['user' => $user, 'purchaseHistory' => $purchaseHistory]);
     }
 
     /**

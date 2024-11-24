@@ -49,5 +49,31 @@
         <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
     </div>
 
+    <div class="purchase-history">
+        <h2>Purchase History</h2>
+        @if($purchaseHistory->isEmpty())
+            <p>No purchase history available.</p>
+        @else
+            <ul class="order-list">
+                @foreach($purchaseHistory as $order)
+                    <li class="order-item">
+                        <div class="order-header">
+                            <strong>Date:</strong> {{ $order->created_at }}<br>
+                            <strong>Status:</strong> {{ $order->status }}<br>
+                        </div>
+                        <div class="order-books">
+                            <strong>Books:</strong>
+                            <ul>
+                                @foreach($order->orderBooks as $orderBook)
+                                    <li>{{ $orderBook->book->title }} (Quantity: {{ $orderBook->quantity }})</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
+
     <script src="{{ asset('js/profile.js') }}"></script>
 @endsection

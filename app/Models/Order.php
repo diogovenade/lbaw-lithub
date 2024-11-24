@@ -31,7 +31,7 @@ class Order extends Model
 
     public function orderBooks() // books in the order
     {
-        return $this->belongsToMany(Book::class);
+        return $this->hasMany(OrderBook::class);
     }
 
     public function payment() // payment information of the order
