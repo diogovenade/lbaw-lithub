@@ -44,9 +44,8 @@ Route::controller(RegisterController::class)->group(function () {
 Route::controller(UserController::class)->group(function () {
     Route::get('/user/{user}', 'show')->name('user.profile');
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::get('/admin','showAdmin')->name('Admin Page');
 });
-
-Route::get('/main', [MainController::class, 'view']);
 
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');

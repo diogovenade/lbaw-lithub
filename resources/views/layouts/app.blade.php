@@ -54,16 +54,16 @@
                             <i class="fa-solid fa-heart fa-lg"></i>
                             <span>Wish</span>
                         </a>
-                        <a class="button iconButton" href="{{url('logout')}}">
-                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
-                            <span>Logout</span>
-                        </a>
                         @if (Auth::user()->is_admin)
                             <a class="button iconButton" href="{{url('admin')}}">
                                 <i class="fa-solid fa-globe fa-lg"></i></i>
                                 <span>Admin</span>
                             </a>
                         @endif
+                        <a class="button iconButton" href="{{url('logout')}}">
+                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
+                            <span>Logout</span>
+                        </a>
 
                     </div>
                 @else

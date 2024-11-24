@@ -193,3 +193,14 @@ body {
     padding: 0 1em 0 0;
     height: max-content; 
   }
+
+  .bigbutton{
+    width: 20em;
+    height: 5em;
+    align-content: center;
+    text-align: center;
+    background-color: #000000;
+    color: white;
+    margin: 1em;
+    border-radius: 10px;
+  }
