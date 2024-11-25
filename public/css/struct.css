@@ -58,6 +58,10 @@ aside::-webkit-scrollbar, body::-webkit-scrollbar{
     text-align: right;
 }
 
+.bookCardInfo {
+    height: 100%;
+}
+
 .bookInfo{
     display: grid;
     grid-template-rows: 1fr 1fr;

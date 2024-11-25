@@ -18,6 +18,7 @@
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         @stack('styles')
         <link href="{{ url('css/struct.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
@@ -25,6 +26,7 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        @stack('scripts')
     </head>
     <body>
         <main class="fullHeight appPage">
@@ -45,8 +47,7 @@
                         <a class="button iconButton" href="{{url('user/'.  Auth::user()->id)}}">
                             <i class="fa-solid fa-user fa-lg"></i>
                             <span>Profile</span>
-                        </a>
-                        
+                        </a>                        
                         @if (Auth::user()->is_admin)
                             <a class="button iconButton" href="{{url('admin')}}">
                                 <i class="fa-solid fa-globe fa-lg"></i></i>

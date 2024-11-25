@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Book Details')
-
-<!--  Adicionar o footer e o navbar-->
-
 @push('styles')
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
+@endpush
+
+@push('scripts')
+<script src="{{ asset('js/book.js') }}"></script>
 @endpush
 
 @section('content')
@@ -15,8 +15,9 @@
             <div style="width: 150px; height: 200px; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
                 <img class="bookCardInfo" src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
                                              ? url('images/covers/' . $book->isbn . '.jpg') 
-                                             : url('images/covers/noBookCover.jpg') }}">
+                                             : url('images/covers/noBookCover.jpg') }}" width="250" height="400">
             </div>
+
         </div>
 
         <div class="top-right">
@@ -38,19 +39,7 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
-            @if (!Auth::check())
-                <a><button>Add to cart</button></a>
-            @elseif (Auth::user()->is_admin)
-                <a><button>Edit book</button></a>
-                <a><button>Remove Book</button></a>
-                <div class="confirmationPop-up" hidden>
-                    <span>Are you sure you want to remove this book?</span>
-                    <a><button>YES</button></a>
-                    <a><button>NO</button></a>
-                </div>
-            @else
-                <a><button>Add to cart</button></a>
-            @endif
+            <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
         </div>
     </div>
 
