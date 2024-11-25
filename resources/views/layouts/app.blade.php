@@ -69,11 +69,6 @@
                 @endif
             </header>
                 @yield('content')
-            <footer>
-                <nav><a href="{{ url('/about') }}">ABOUT</a></nav>
-                <nav>HELP</nav>
-                <nav>OTHER</nav>
-            </footer>
         </main>
     </body>
 </html>

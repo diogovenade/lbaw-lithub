@@ -4,6 +4,10 @@
 
 @section('content')
     <div class="profile-container">
+        <div class="profile-picture">
+            <img src="{{ $user->profile_picture }}" alt="Profile Picture">
+        </div>
+        
         <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}">
             @csrf
             @method('PUT')
