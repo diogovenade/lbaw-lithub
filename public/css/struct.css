@@ -117,3 +117,14 @@ main > header {
     margin: auto;
     text-align: center;
 }
+
+.userCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em;
+    margin: 0 1.5em 2em 1.5em;
+    border-color: blue;
+    border-style: solid;
+    border-radius: 10px;
+}

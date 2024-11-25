@@ -222,6 +222,33 @@ FOR EACH ROW
 EXECUTE PROCEDURE author_search_update();
 
 
+-- Add column to users to store computed ts_vector. 
+ALTER TABLE users 
+ADD COLUMN tsvector TSVECTOR; 
+--Create a function to automatically update ts_vector. 
+CREATE FUNCTION users_search_update()
+RETURNS TRIGGER AS $$ 
+BEGIN 
+   IF TG_OP = 'INSERT' THEN 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.name), 'A') || setweight(to_tsvector('english',NEW.email), 'B')); 
+   END IF; 
+   
+   IF TG_OP = 'UPDATE' THEN 
+      IF (NEW.name <> OLD.name OR NEW.email <> OLD.email) THEN 
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.name), 'A') || setweight(to_tsvector('english',NEW.email), 'B'));
+      END IF; 
+   END IF; 
+   RETURN NEW; 
+END 
+$$ LANGUAGE plpgsql; 
+
+-- Create a trigger before insert or update on book. 
+CREATE TRIGGER users_search_update 
+BEFORE INSERT OR UPDATE ON users 
+FOR EACH ROW 
+EXECUTE PROCEDURE users_search_update();
+
+
 
 -----------------------------------------
 -- Triggers

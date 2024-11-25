@@ -12,7 +12,7 @@
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-            <div style="width: 150px; height: 200px; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
+            <div style="background-color: #ccc; display: flex; align-items: center; justify-content: center;">
                 <img class="bookCardInfo" src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
                                              ? url('images/covers/' . $book->isbn . '.jpg') 
                                              : url('images/covers/noBookCover.jpg') }}" width="250" height="400">

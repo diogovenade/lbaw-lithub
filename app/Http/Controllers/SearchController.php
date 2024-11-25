@@ -4,8 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Author;
+use App\Models\User;
+
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+ 
 
 
 class SearchController extends Controller
@@ -32,5 +36,16 @@ class SearchController extends Controller
         {
             redirect('/');
         }
+    }
+
+    public function searchUsers(Request $request) {
+        $query  = trim($request->input('query'));
+        if (!Auth::check() || !Auth::user()->is_admin)
+        {
+            redirect('/');
+        }
+        $users = User::searchUsers($query);
+        return view('pages.searchUsersPage', ['users' => $users]);
+
     }
 }

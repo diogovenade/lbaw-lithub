@@ -17,4 +17,9 @@ class UserPolicy
         return $user->is_admin;
     }
 
+    public function searchU(User $user): bool
+    {
+        return $user->is_admin;
+    }
+
 }

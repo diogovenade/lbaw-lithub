@@ -5,7 +5,7 @@
 @section('content')
     <div class="centerMenu">
         <div><h2>HELLO ADMIN</h2></div>
-        <a><div class="bigbutton">Search Users</div></a>
+        <a href="{{route('searchUsers')}}"><div class="bigbutton">Search Users</div></a>
         <a href="{{url(route('AddBookForm'))}}"><div class="bigbutton">Add Book</div></a>
         <a><div class="bigbutton">Add Author</div></a>
     </div>

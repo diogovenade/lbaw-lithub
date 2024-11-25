@@ -70,4 +70,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Review::class);
     }
+
+    public static function searchUsers($query)
+    {
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
+            ->get();
+    }
 }
