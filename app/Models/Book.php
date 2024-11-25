@@ -74,7 +74,7 @@ class Book extends Model
     
     public static function searchBooks($query)
     {
-        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?) AND stock > 0", [trim($query)])
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
             ->get();
     }

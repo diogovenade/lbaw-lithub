@@ -19,4 +19,9 @@ class Publisher extends Model
     {
         return $this->hasMany(Book::class);
     }
+
+    public static function publishers()
+    {
+        return Publisher::all()->pluck('name');
+    }
 }

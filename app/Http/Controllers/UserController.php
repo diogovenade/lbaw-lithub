@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Publisher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-
+use App\Helpers\EnumHelper;
 
 
 class UserController extends Controller
@@ -100,5 +101,15 @@ class UserController extends Controller
             }
             return view('user.admin');   
         }
+    }
+
+    public function showAddBookForm()
+    {
+        $this->authorize('addBook', Auth::user());
+
+        $editorOptions   = Publisher::publishers();
+        $bindingOptions  = EnumHelper::getBinding();
+        $languageOptions = EnumHelper::getLanguge();
+        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions'));
     }
 }

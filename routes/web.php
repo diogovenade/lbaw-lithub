@@ -65,3 +65,8 @@ Route::controller(AboutPageController::class)->group(function () {
 Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
 });
+
+// Admin
+Route::controller(UserController::class)->group(function () {
+    Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
+});

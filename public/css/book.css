@@ -1,4 +1,4 @@
-#bookdetails {
+#bookdetails, #addBookForm {
     display: grid;
     grid-template-columns: 1fr 2fr;
     grid-template-rows: auto auto auto; 
@@ -51,4 +51,18 @@
 .single_review p {
     align-self:center;
     margin: 0 1em;
+}
+
+#addBookForm input{
+    width: 80%;
+}
+
+#sizes input{
+    margin-right: 1em;
+}
+
+.formDropdown, .formSelect {
+    background-color: white;
+    color: black;
+    width: auto;
 }

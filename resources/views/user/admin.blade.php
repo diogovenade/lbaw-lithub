@@ -5,9 +5,9 @@
 @section('content')
     <div class="centerMenu">
         <div><h2>HELLO ADMIN</h2></div>
-        <div class="bigbutton"><a>Search Users</a></div>
-        <div class="bigbutton"><a>Add Book</a></div>
-        <div class="bigbutton"><a>Add Author</a></div>
+        <a><div class="bigbutton">Search Users</div></a>
+        <a href="{{url(route('AddBookForm'))}}"><div class="bigbutton">Add Book</div></a>
+        <a><div class="bigbutton">Add Author</div></a>
     </div>
     
 @endsection
