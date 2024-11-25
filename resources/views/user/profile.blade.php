@@ -4,13 +4,19 @@
 
 @section('content')
     <div class="profile-container">
-        <div class="profile-picture">
-            <img src="{{ $user->profile_picture }}" alt="Profile Picture">
-        </div>
         
-        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}">
+        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
+
+            <div class="profile-picture">
+            <img src="{{ $user->profile_picture ? asset('storage/' . $user->profile_picture) : asset('images/profile.jpg') }}" alt="Profile Picture">
+                <input type="file" id="profile-picture-input" name="profile_picture" style="display: none;">
+                <div class="profile-picture-actions">
+                    <button type="button" id="change-profile-picture">Change Picture</button>
+                    <button type="submit" name="remove_profile_picture" value="true">Remove Picture</button>
+                </div>
+            </div>
 
             <div class="profile-section">
                 <label for="name">Name</label>
