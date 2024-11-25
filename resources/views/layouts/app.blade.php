@@ -46,24 +46,26 @@
                             <i class="fa-solid fa-user fa-lg"></i>
                             <span>Profile</span>
                         </a>
-                        <a class="button iconButton" href="#">
-                            <i class="fa-solid fa-cart-shopping fa-lg"></i>
-                            <span>Cart</span>
-                        </a>
-                        <a class="button iconButton" href="#">
-                            <i class="fa-solid fa-heart fa-lg"></i>
-                            <span>Wish</span>
-                        </a>
+                        
                         @if (Auth::user()->is_admin)
                             <a class="button iconButton" href="{{url('admin')}}">
                                 <i class="fa-solid fa-globe fa-lg"></i></i>
                                 <span>Admin</span>
                             </a>
+                        @else
+                            <a class="button iconButton" href="#">
+                                <i class="fa-solid fa-cart-shopping fa-lg"></i>
+                                <span>Cart</span>
+                            </a>
+                            <a class="button iconButton" href="#">
+                                <i class="fa-solid fa-heart fa-lg"></i>
+                                <span>Wish</span>
+                            </a>
                         @endif
-                        <a class="button iconButton" href="{{url('logout')}}">
-                            <i class="fa-solid fa-circle-xmark fa-lg"></i>
-                            <span>Logout</span>
-                        </a>
+                            <a class="button iconButton" href="{{url('logout')}}">
+                                <i class="fa-solid fa-circle-xmark fa-lg"></i>
+                                <span>Logout</span>
+                            </a>
 
                     </div>
                 @else

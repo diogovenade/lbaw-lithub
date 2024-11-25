@@ -20,11 +20,6 @@ footer *{
     color: white;
 }
 
-.bookGrid{
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-}
-
 .wrapperBookGrid{
     height: 100vh;
     overflow-x:hidden;
@@ -46,11 +41,21 @@ aside::-webkit-scrollbar, body::-webkit-scrollbar{
     grid-template-rows: auto auto;
 }
 
+.bookGrid{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: min-content;
+}
+
 .bookCard{
     min-width: 10em;
-    max-height: 30em;
+    height: auto;
     display: grid;
-    grid-template-rows: 1fr 3em 2em;
+    grid-template-rows: 1fr 2em 2em;
+}
+
+.bookCard #bookPriceWrapper{
+    text-align: right;
 }
 
 .bookInfo{
@@ -107,8 +112,4 @@ main > header {
 .centerMenu{
     margin: auto;
     text-align: center;
-}
-
-.centerMenu > h2{
-    
 }

@@ -1,6 +1,8 @@
 <article data-id="{{ $book->id }}" class="bookCard">
     <a href="{{url('books/' . $book->id)}}">
-        <img class="bookCardInfo" src="{{ url('noBookCover.jpg') }}">
+        <img class="bookCardInfo" src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
+                                             ? url('images/covers/' . $book->isbn . '.jpg') 
+                                             : url('images/covers/noBookCover.jpg') }}">
     </a>
     <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">
         <p class="bookCardInfo"><strong>{{ $book->title }}</strong></p>

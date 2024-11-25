@@ -13,7 +13,9 @@
     <div class="top-section">
         <div class="top-left">
             <div style="width: 150px; height: 200px; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
-                <span>Image Placeholder</span>
+                <img class="bookCardInfo" src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
+                                             ? url('images/covers/' . $book->isbn . '.jpg') 
+                                             : url('images/covers/noBookCover.jpg') }}">
             </div>
         </div>
 

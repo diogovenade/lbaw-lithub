@@ -55,11 +55,8 @@ class BookController extends Controller
 
         //TODO add check isbn already exists.
         $coverFile = $request->file('cover');
-    
-        $fileName = $book->isbn . '.' . $coverFile->getClientOriginalExtension(); // Using the book isbn as the filename
-    
-        $coverFile->storeAs('covers', $fileName, 'public');
-
+        $coverFile->move(public_path().'/images/covers/',$request->isbn.'.jpg');
+        
         return redirect()->route('mainpage')
                 ->with('success', 'You have successfully added a new book!');
         
