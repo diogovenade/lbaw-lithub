@@ -1,16 +1,14 @@
 <?php
+use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\MainPageController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AboutPageController;
 use App\Http\Controllers\SearchController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
-use App\Http\Controllers\MainController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
 
@@ -25,8 +23,6 @@ use App\Http\Controllers\UserController;
 |
 */
 
-// Home
-Route::redirect('/', '/main');
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -46,8 +42,6 @@ Route::controller(UserController::class)->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
 });
 
-Route::get('/main', [MainController::class, 'view']);
-
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
@@ -65,4 +59,13 @@ Route::controller(AboutPageController::class)->group(function () {
 // Search
 Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
+});
+
+
+// Cart
+Route::controller(CartItemController::class)->group(function () {
+    Route::get('/cart', 'view')->name('cart.view');
+    Route::post('/cart/update/{id}', 'update')->name('cart.update');
+    Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
+    Route::post('/cart/add', 'add')->name('cart.add');
 });
