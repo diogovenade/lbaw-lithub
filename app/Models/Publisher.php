@@ -22,6 +22,6 @@ class Publisher extends Model
 
     public static function publishers()
     {
-        return Publisher::all()->pluck('name');
+        return Publisher::all();
     }
 }

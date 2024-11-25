@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Publisher;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -110,6 +111,7 @@ class UserController extends Controller
         $editorOptions   = Publisher::publishers();
         $bindingOptions  = EnumHelper::getBinding();
         $languageOptions = EnumHelper::getLanguge();
-        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions'));
+        $genresOptions   = Category::genres();
+        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions'));
     }
 }

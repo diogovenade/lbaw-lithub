@@ -5,11 +5,11 @@
 <script src="{{ url('js/liveSearch.js') }}" defer></script>
 
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
-<form id="addBookForm" method="POST">
+<form id="addBookForm" method="POST" action="{{ route('AddBook') }}" enctype="multipart/form-data">
     {{ csrf_field() }}
 <section id="mainBookInformation" class="top-section">
     <label id="coverUpload" class="top-left">
-        <input type="file" id="coverImg" name="imageUpload" accept=".jpg" required>
+        <input type="file" id="coverImg" name="cover" accept=".jpg" required>
     </label>
     <section class="top-right">
         <h3>Title:</h3>
@@ -25,7 +25,7 @@
     </section>
 </section>
 <section id="extraBookInformation" class="bottom-section">
-    <section id="BookDetailt" class="bottom-left">
+    <section id="BookDetails" class="bottom-left">
         <h3>Book Details</h3>
 
     <!-- TODO Include jQuery and Select2 CSS/JS files -->
@@ -34,12 +34,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
     <label for="genres">Genre(s):</label>
     <select id="genres" name="genres[]" multiple>
-        <option value="fiction">Fiction</option>
-        <option value="non-fiction">Non-fiction</option>
-        <option value="mystery">Mystery</option>
-        <option value="fantasy">Fantasy</option>
-        <option value="romance">Romance</option>
-        <option value="sci-fi">Sci-Fi</option>
+        @foreach ($genresOptions as $genre)
+                <option value="{{ $genre->id }}">{{ ucfirst($genre->name) }}</option>
+        @endforeach
     </select>
 
     <script>
@@ -65,7 +62,7 @@
         <label for="Editor">Editor:</label>
         <select name="editor" id="editor" class="formDropdown" required>
             @foreach ($editorOptions as $editor)
-                <option value="{{ $editor }}">{{ ucfirst($editor) }}</option>
+                <option value="{{ $editor->id }}">{{ $editor->name }}</option>
             @endforeach
         </select>
 
@@ -76,8 +73,8 @@
             <label>Width x Height x Thickness: (In cm)</label>
             <div class="disp-flex">
                 <input type="number" id="width" name="width" step="0.01" min="0" required>
-                <input type="number" id="height" name="width" step="0.01" min="0" required>
-                <input type="number" id="thickness" name="width" step="0.01" min="0" required>
+                <input type="number" id="height" name="height" step="0.01" min="0" required>
+                <input type="number" id="thickness" name="thickness" step="0.01" min="0" required>
             </div>
         </div>
 
@@ -88,11 +85,18 @@
             @endforeach
         </select>
 
+        <label>Price:</label>
+        <input type="number" id="price" name="price" step="0.01" min="0.01" required>
+
+        <label>Stock</label>
+        <input type="number" id="stock" name="stock" step="1" min="1" required>
+
     </section>
     <section class="bottom-right">
         <h3>Overview:</h3>
         <textarea name="synopsis" id="synopsisForm" required></textarea>
     </section>
+
 </section>
 
 <button type="submit">Add Book</button>

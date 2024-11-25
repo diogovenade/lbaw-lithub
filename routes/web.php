@@ -69,4 +69,8 @@ Route::controller(SearchController::class)->group(function () {
 // Admin
 Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
+    Route::post('/addBook', 'addBook')->name('AddBook');
+});
+Route::controller(BookController::class)->group(function () {
+    Route::post('/addBook', 'addBook')->name('AddBook');
 });

@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
             data.forEach(author => {
                 const option = document.createElement('option');
                 option.id = author.id; //TODO put image
+                option.value=author.id;
                 option.textContent = author.name;
 
                 if (selectedOptionsIds.includes(author.id.toString())) {

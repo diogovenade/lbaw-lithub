@@ -21,4 +21,8 @@ class Category extends Model
             ->belongsToMany(Book::class)
             ->withPivot('categorization');
     }
+
+    public static function genres() {
+        return Category::all();
+    }
 }

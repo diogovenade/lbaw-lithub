@@ -66,3 +66,7 @@
     color: black;
     width: auto;
 }
+
+#BookDetails .select2{
+    position:static;
+}
