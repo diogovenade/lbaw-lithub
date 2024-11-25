@@ -38,7 +38,19 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
-            <button>Add to cart</button>
+            @if (!Auth::check())
+                <a><button>Add to cart</button></a>
+            @elseif (Auth::user()->is_admin)
+                <a><button>Edit book</button></a>
+                <a><button>Remove Book</button></a>
+                <div class="confirmationPop-up" hidden>
+                    <span>Are you sure you want to remove this book?</span>
+                    <a><button>YES</button></a>
+                    <a><button>NO</button></a>
+                </div>
+            @else
+                <a><button>Add to cart</button></a>
+            @endif
         </div>
     </div>
 
