@@ -37,7 +37,8 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        return view('user.profile', ['user' => $user]);
+        $purchaseHistory = $user->orders()->with('orderBooks.book')->get();
+        return view('user.profile', ['user' => $user, 'purchaseHistory' => $purchaseHistory]);
     }
 
     /**
@@ -51,27 +52,38 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, $id)
     {
+        $user = User::findOrFail($id);
+
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|string|email|max:255',
             'address' => 'nullable|string|max:255',
-            'new_password' => 'nullable|min:8|confirmed',
+            'new_password' => 'nullable|string|min:8|confirmed',
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        if ($request->has('remove_profile_picture')) {
+            $user->profile_picture = null;
+        } elseif ($request->hasFile('profile_picture')) {
+            $profilePicturePath = $request->file('profile_picture')->store('profile_pictures', 'public');
+            $user->profile_picture = $profilePicturePath;
+        }
+
+        
 
         $user->name = $request->input('name');
         $user->email = $request->input('email');
         $user->address = $request->input('address');
 
         if ($request->filled('new_password')) {
-            $user->password = Hash::make($request->input('new_password'));
+            $user->password = bcrypt($request->input('new_password'));
         }
 
         $user->save();
 
-        return redirect()->route('user.profile', ['user' => $user->id])
-            ->with('success', 'Profile updated successfully.');
+        return redirect()->route('user.profile', $user->id)->with('success', 'Profile updated successfully.');
     }
 
     /**
