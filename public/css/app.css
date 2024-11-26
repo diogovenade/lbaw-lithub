@@ -195,6 +195,7 @@ body {
 
   .purchase-history {
     margin-top: 30px;
+    padding-left: 20px;
 }
 
 .order-list {
@@ -203,40 +204,96 @@ body {
     gap: 20px;
     list-style: none;
     padding: 0;
+    justify-content: left;
 }
 
 .order-item {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 15px;
-    background-color: #f9f9f9;
-    width: 200px;
-    height: 200px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffffff, #f3f4f6);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    width: 320px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
+.order-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.2);
+}
+
 .order-header {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: #333;
+    line-height: 1.8;
+}
+
+.order-header strong {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.order-books {
+    margin-top: 10px;
+}
+
+.order-books strong {
+    font-size: 1.5rem;
+    color: #2c3e50;
 }
 
 .order-books ul {
     list-style: none;
     padding: 0;
+    margin-top: 10px;
+}
+
+.order-books li a {
+  color: blue;
 }
 
 .order-books li {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    background: #f9f9f9;
+    border-radius: 5px;
 }
 
 .order-books li::before {
-    content: "•";
-    color: #000;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
+    content: "📚";
+    font-size: 1.4rem;
+    margin-right: 10px;
+    color: #2196F3;
 }
+
+.order-footer {
+    margin-top: 20px;
+    text-align: right;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+@media (max-width: 768px) {
+    .order-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .order-item {
+        width: 90%;
+    }
+}
+
+
 
 .profile-picture {
   text-align: center;
