@@ -68,11 +68,13 @@ Route::controller(SearchController::class)->group(function () {
 // Admin
 Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
-    Route::post('/addBook', 'addBook')->name('AddBook');
+    Route::get('/editBook/{id}', 'showEditBookForm')->name('EditBookForm');
+
     
 });
 Route::controller(BookController::class)->group(function () {
     Route::post('/addBook', 'addBook')->name('AddBook');
+    Route::post('/editBook', 'editBook')->name('EditBook');
 });
 
 // Cart

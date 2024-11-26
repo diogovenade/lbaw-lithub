@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Book;
+use Illuminate\Support\Facades\Auth;
+ 
 
 class BookController extends Controller
 {
@@ -17,16 +19,15 @@ class BookController extends Controller
         }
         else
         {
-            return view('pages.admin.book',compact('book'));
+            return redirect(route('EditBookForm',['id' => $id]));
+            
         }
     }
 
-    public function addBook(Request $request)
+    public function editBook(Request $request)
     {
-        try {
-
         $request->validate([
-            'cover' => 'required|image|mimes:jpg|',
+            'cover' => 'nullable|image|mimes:jpg|',
             'title' => 'required|string|max:250',
             'authors' => 'required|array|min:1',
             'isbn' => 'required|regex:/^\d{13}$/',
@@ -42,6 +43,101 @@ class BookController extends Controller
             'stock'     => 'required|numeric|min:1',
             'price'     => 'required|numeric|min:0.01',
         ]);
+
+        $existingBook = Book::where('isbn', $request->isbn)
+                            ->where('id', '!=', $request->book_id)
+                            ->first();
+
+        if ($existingBook) {
+            return redirect()->route('mainpage')
+                ->with('error', 'A book with the same ISBN already exists.');
+        }
+
+        DB::beginTransaction();
+        try{
+
+        $book = Book::findOrFail($request->book_id);
+        
+        //Delete previous image isbn
+        if ($book->isbn != $request->isbn)
+        {
+            $oldCoverPath = public_path() . '/images/covers/' . $book->isbn . '.jpg';
+            if (file_exists($oldCoverPath)) {
+                unlink($oldCoverPath);
+            }
+        }
+
+        $book->update([
+            'title'     => e($request->title),
+            'isbn'      => $request->isbn,
+            'language'  => e($request->language),
+            'pub_date'  => $request->pubdate,
+            'width'     => $request->width,
+            'height'    => $request->height,
+            'thickness' => $request->thickness,
+            'binding'   => e($request->binding),
+            'synopsis'  => e($request->synopsis),
+            'price'     => $request->price,
+            'stock'     => $request->stock,
+        ]);
+        $book->publisher_id = $request->editor;
+        $book->save();
+        $book->authors()->sync($request->authors);
+        $book->categories()->sync($request->genres);
+
+        if ($request->hasFile('cover')) {
+            $coverPath = public_path() . '/images/covers/' . $request->isbn . '.jpg';
+    
+            if (file_exists($coverPath)) {
+            unlink($coverPath); // Deletes the old file
+            }
+    
+            $coverFile = $request->file('cover');
+            $coverFile->move(public_path() . '/images/covers/', $request->isbn . '.jpg');
+        }
+
+        return redirect('/')
+                ->with('success', 'You have successfully added a new book!');
+    }catch(\Exception $e) {
+        DB::rollBack();
+        \Log::error('Error updating book: ', ['message' => $e->getMessage()]);
+
+        return redirect('/')
+            ->with('error', 'An error occurred while updating the book.');
+    }
+    }
+
+    public function addBook(Request $request)
+    {
+
+        $request->validate([
+            'cover' => 'required|image|mimes:jpg|',
+            'title' => 'required|string|max:250',
+            'authors' => 'required|array|min:1',
+            'isbn' => 'required|regex:/^\d{13}$/',
+            'language' => 'required|string',
+            'editor' => 'required|string',
+            'pubdate' => 'required|date',
+            'genres' => 'required|array|min:1',
+            'width' => 'required|numeric|min:1', 
+            'height' => 'required|numeric|min:1',
+            'thickness' => 'required|numeric|min:1', 
+            'binding' => 'required|string',
+            'synopsis' => 'required|string',
+            'stock'     => 'required|numeric|min:0',
+            'price'     => 'required|numeric|min:0.01',
+        ]);
+
+        $existingBook = Book::where('isbn', $request->isbn)
+                            ->first();
+
+        if ($existingBook) {
+            return redirect()->route('mainpage')
+                ->with('error', 'A book with the same ISBN already exists.');
+        }
+
+        DB::beginTransaction();
+        try{
         $book = Book::create([
             'title'     => e($request->title),
             'isbn'      => $request->isbn,
@@ -64,10 +160,13 @@ class BookController extends Controller
         $coverFile = $request->file('cover');
         $coverFile->move(public_path().'/images/covers/',$request->isbn.'.jpg');
         
+        DB::commit();
+
         return redirect()->route('mainpage')
                 ->with('success', 'You have successfully added a new book!');
         
         } catch (\Exception $e) {
+                DB::rollBack();
                 \Log::error('Error adding book: ', ['message' => $e->getMessage()]);
                 return redirect()->route('mainpage')
                     ->with('error', 'An error occurred while adding the book.');

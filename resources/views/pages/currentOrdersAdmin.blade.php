@@ -8,7 +8,7 @@
         <section>
             @foreach ($orders as $order)
             <form method='POST' action="{{route('order.active.update')}}">
-                @csrf
+                
                 <input type="hidden" name='orderId' value='{{$order->id}}'>
                 @include('partials.orderTable',['order'=>$order])
                 <div class="disp-flex">

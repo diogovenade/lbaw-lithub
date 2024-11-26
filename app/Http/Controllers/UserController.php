@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Book;
 use App\Models\Publisher;
 use App\Models\Category;
 use Illuminate\Http\Request;
@@ -113,5 +114,21 @@ class UserController extends Controller
         $languageOptions = EnumHelper::getLanguge();
         $genresOptions   = Category::genres();
         return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions'));
+    }
+
+    public function showEditBookForm(Request $request, $id)
+    {
+        
+
+        if (!Auth::check() || !Auth::user()->is_admin || !Book::where('id', $id)->exists()){
+            return redirect('/');
+        }
+
+        $book = Book::findOrFail($id);
+        $editorOptions   = Publisher::publishers();
+        $bindingOptions  = EnumHelper::getBinding();
+        $languageOptions = EnumHelper::getLanguge();
+        $genresOptions   = Category::genres();
+        return view('admin.editBook', compact('book','bindingOptions','editorOptions','languageOptions','genresOptions'));
     }
 }

@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
             // Populate select with the search results
             data.forEach(author => {
                 const option = document.createElement('option');
-                option.id = author.id; //TODO put image
                 option.value=author.id;
                 option.textContent = author.name;
 
@@ -50,13 +49,11 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(response => response.json())
         .then(data => {
-            console.log(data);
             genresSelect.innerHTML = '';
 
             // Populate select with the search results
             data.forEach(genre => {
                 const option = document.createElement('option');
-                option.id = genre.id; //TODO put image
                 option.value=genre.id;
                 option.textContent = genre.name;
 
@@ -92,17 +89,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const options = authorSelect.selectedOptions;
 
         for (let i = 0; i < options.length; i++) {
-            selectedOptions.push(options[i].id.toString());
+            selectedOptions.push(options[i].value.toString());
         }
         return selectedOptions;
     }
 
     function getSelectedGenres() {
         const selectedOptions = [];
-        const options = genresSelect.selectedOptions;
-
+        const options = genresSelect.selectedOptions;     
         for (let i = 0; i < options.length; i++) {
-            selectedOptions.push(options[i].id.toString());
+
+            selectedOptions.push(options[i].value.toString());
         }
         return selectedOptions;
     }
