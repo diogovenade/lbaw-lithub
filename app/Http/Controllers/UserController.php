@@ -14,45 +14,18 @@ use App\Helpers\EnumHelper;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
 
     /**
      * Display the specified resource.
      */
     public function show(User $user)
     {
+        if (Auth::id() !== $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $purchaseHistory = $user->orders()->with('orderBooks.book')->get();
         return view('user.profile', ['user' => $user, 'purchaseHistory' => $purchaseHistory]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
     }
 
     /**
@@ -61,6 +34,10 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
+
+        if (Auth::id() !== $user->id) {
+            abort(403, 'Unauthorized action.');
+        }
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -90,14 +67,6 @@ class UserController extends Controller
         $user->save();
 
         return redirect()->route('user.profile', $user->id)->with('success', 'Profile updated successfully.');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User $user)
-    {
-        //
     }
 
     public function showAdmin()
