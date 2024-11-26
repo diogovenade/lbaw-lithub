@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Author extends Model
 {
     use HasFactory;
-    protected $table = 'author';
-    public $timestamps  = false;
+
+    protected $table = 'author'; // Explicitly define table name
+    public $timestamps = false; // Disable default timestamps
 
     protected $fillable = [
         'name',
@@ -17,17 +18,39 @@ class Author extends Model
         'picture',
     ];
 
-    public function books() // books written by this author
-    {
-        return $this
-            ->hasMany(Book::class)
-            ->withPivot('authorship');
-    }
+    /**
+     * Define the relationship between an author and their books.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function books()
+{
+    return $this->belongsToMany(Book::class, 'authorship', 'author_id', 'book_id');
+}
 
+
+    /**
+     * Search for authors by a given query.
+     *
+     * @param string $query
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
     public static function searchAuthors($query)
     {
-        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
-        ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
-        ->get();
+        $query = trim($query);
+
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query])
+            ->get();
+    }
+
+    /**
+     * Get the author's picture or return a default if not set.
+     *
+     * @return string
+     */
+    public function getPicture()
+    {
+        return $this->picture ?? url('images/default_author.png');
     }
 }
