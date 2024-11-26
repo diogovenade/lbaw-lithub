@@ -11,7 +11,14 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
-        return view('pages.book', compact('book', 'avgRating'));
+
+        if (!Auth::check() || !Auth::user()->is_admin ){ //Not authenticated or an average user
+            return view('pages.book', compact('book', 'avgRating'));
+        }
+        else
+        {
+            return view('pages.admin.book',compact('book'));
+        }
     }
 
     public function addBook(Request $request)
