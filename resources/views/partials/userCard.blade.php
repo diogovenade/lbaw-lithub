@@ -4,7 +4,7 @@
         <p>{{$user->email}}</p>
     </div>
     <section>
-        <a><button>Active Orders</button></a>
+        <a href="{{route('activeOrders.list', ['id' => $user->id])}}"><button>Active Orders</button></a>
         <a><button>Block User</button></a>
         <a><button>Ban User</button></a>
     </section>

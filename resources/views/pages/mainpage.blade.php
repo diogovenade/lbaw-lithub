@@ -10,6 +10,5 @@
         </section>
         @include ('partials.footer')
     </div>
-    
 </section>
 @endsection

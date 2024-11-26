@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use App\Models\OrderBook;
+
+
 
 class Order extends Model
 {
@@ -31,11 +35,18 @@ class Order extends Model
 
     public function orderBooks() // books in the order
     {
-        return $this->belongsToMany(Book::class);
+        return $this->hasMany(OrderBook::class);
     }
 
     public function payment() // payment information of the order
     {
         return $this->belongsTo(Payment::class);
+    }
+
+    public static function activeOrders($id)
+    {
+        return Order::where('user_id','=',$id)
+            ->where('status','!=','Delivered')
+            ->get();
     }
 }

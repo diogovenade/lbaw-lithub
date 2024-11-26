@@ -11,6 +11,8 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\OrderController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -79,4 +81,10 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
+});
+
+//Order
+Route::controller(OrderController::class)->group(function () {
+    Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
+
 });
