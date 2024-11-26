@@ -464,27 +464,28 @@ LANGUAGE plpgsql;
 -- Insert sample data for users (20 entries)
 -----------------------------------------
 INSERT INTO users (email, name, password, profile_picture, address, is_admin, is_blocked, unblock_appeal)
-VALUES
-('john.doe@example.com', 'John Doe', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile1.jpg', '123 Main St, Anytown', TRUE, FALSE, NULL),
-('jane.smith@example.com', 'Jane Smith', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile2.jpg', '456 Elm St, Somewhere', TRUE, FALSE, NULL),
-('alice.jones@example.com', 'Alice Jones', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile3.jpg', '789 Maple Ave, Hometown', FALSE, TRUE, 'Request to unblock'),
-('michael.brown@example.com', 'Michael Brown', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile4.jpg', '101 Pine Rd, Citytown', FALSE, FALSE, NULL),
-('susan.williams@example.com', 'Susan Williams', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile5.jpg', '202 Birch St, Villagetown', FALSE, FALSE, NULL),
-('david.martin@example.com', 'David Martin', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile6.jpg', '789 Oak St, Smalltown', TRUE, FALSE, NULL),
-('julia.white@example.com', 'Julia White', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile7.jpg', '654 Ash St, Middletown', FALSE, FALSE, NULL),
-('thomas.miller@example.com', 'Thomas Miller', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile8.jpg', '210 Poplar St, Oldtown', FALSE, TRUE, 'Appealing unblock'),
-('emma.garcia@example.com', 'Emma Garcia', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile9.jpg', '333 Maple Rd, Newcity', FALSE, FALSE, NULL),
-('robert.jones@example.com', 'Robert Jones', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile10.jpg', '100 Spruce Ave, Newtown', FALSE, FALSE, NULL),
-('linda.moore@example.com', 'Linda Moore', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile11.jpg', '101 Elm St, Citytown', FALSE, FALSE, NULL),
-('james.johnson@example.com', 'James Johnson', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile12.jpg', '505 Pine St, Capital City', FALSE, FALSE, NULL),
-('patricia.brown@example.com', 'Patricia Brown', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile13.jpg', '234 Cedar Ave, Smalltown', TRUE, FALSE, NULL),
-('william.lee@example.com', 'William Lee', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile14.jpg', '789 Walnut St, Anytown', FALSE, TRUE, 'Request to review account'),
-('jessica.davis@example.com', 'Jessica Davis', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile15.jpg', '567 Chestnut Rd, Bigcity', FALSE, FALSE, NULL),
-('brian.wilson@example.com', 'Brian Wilson', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile16.jpg', '88 Oak St, Somecity', FALSE, FALSE, NULL),
-('nancy.smith@example.com', 'Nancy Smith', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile17.jpg', '777 Birch Ave, Villagetown', FALSE, TRUE, 'Error unblock appeal'),
-('laura.evans@example.com', 'Laura Evans', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile18.jpg', '456 Maple St, Citycenter', FALSE, FALSE, NULL),
-('ryan.hall@example.com', 'Ryan Hall', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile19.jpg', '33 Elm Rd, Urbantown', FALSE, FALSE, NULL),
-('george.harris@example.com', 'George Harris', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', 'profile20.jpg', '303 Cedar St, Bigcity', FALSE, FALSE, NULL);
+
+VALUES 
+('john.doe@example.com', 'John Doe', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '123 Main St, Anytown', FALSE, FALSE, NULL),
+('jane.smith@example.com', 'Jane Smith', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '456 Elm St, Somewhere', TRUE, FALSE, NULL),
+('alice.jones@example.com', 'Alice Jones', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '789 Maple Ave, Hometown', FALSE, TRUE, 'Request to unblock'),
+('michael.brown@example.com', 'Michael Brown', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '101 Pine Rd, Citytown', FALSE, FALSE, NULL),
+('susan.williams@example.com', 'Susan Williams', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '202 Birch St, Villagetown', FALSE, FALSE, NULL),
+('david.martin@example.com', 'David Martin', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '789 Oak St, Smalltown', TRUE, FALSE, NULL),
+('julia.white@example.com', 'Julia White', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '654 Ash St, Middletown', FALSE, FALSE, NULL),
+('thomas.miller@example.com', 'Thomas Miller', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '210 Poplar St, Oldtown', FALSE, TRUE, 'Appealing unblock'),
+('emma.garcia@example.com', 'Emma Garcia', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '333 Maple Rd, Newcity', FALSE, FALSE, NULL),
+('robert.jones@example.com', 'Robert Jones', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '100 Spruce Ave, Newtown', FALSE, FALSE, NULL),
+('linda.moore@example.com', 'Linda Moore', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '101 Elm St, Citytown', FALSE, FALSE, NULL),
+('james.johnson@example.com', 'James Johnson', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '505 Pine St, Capital City', FALSE, FALSE, NULL),
+('patricia.brown@example.com', 'Patricia Brown', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '234 Cedar Ave, Smalltown', TRUE, FALSE, NULL),
+('william.lee@example.com', 'William Lee', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '789 Walnut St, Anytown', FALSE, TRUE, 'Request to review account'),
+('jessica.davis@example.com', 'Jessica Davis', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '567 Chestnut Rd, Bigcity', FALSE, FALSE, NULL),
+('brian.wilson@example.com', 'Brian Wilson', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '88 Oak St, Somecity', FALSE, FALSE, NULL),
+('nancy.smith@example.com', 'Nancy Smith', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '777 Birch Ave, Villagetown', FALSE, TRUE, 'Error unblock appeal'),
+('laura.evans@example.com', 'Laura Evans', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '456 Maple St, Citycenter', FALSE, FALSE, NULL),
+('ryan.hall@example.com', 'Ryan Hall', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '33 Elm Rd, Urbantown', FALSE, FALSE, NULL),
+('george.harris@example.com', 'George Harris', '$2y$10$DTmMQ6Zjtp.cJZktyGkls.79zRPblMJT7PUv61Or1mJwivsu2mGqu', '/profile.jpg', '303 Cedar St, Bigcity', FALSE, FALSE, NULL);
 
 -----------------------------------------
 -- Insert sample data for category (10 entries)
@@ -691,6 +692,7 @@ VALUES
 ('Delivered', '2023-11-12 11:00:00', '2023-11-13 14:15:00', '2023-11-14 09:30:00', NULL, '3737 Maple St', '33445', NULL, '555-4321', 55.75,  20, 10, 20);
 
 
+
 -----------------------------------------
 -- Insert sample data for order_book (20 entries)
 -----------------------------------------
@@ -716,12 +718,7 @@ VALUES
 (2, 11.50, 18, 18),
 (1, 23.75, 19, 19),
 (3, 14.25, 20, 20),
-(3, 14.25, 20, 22),
-(2, 14, 19, 22),
-(1, 14, 18, 22);
-
-
-
+(1, 12.99, 4, 21);
 
 -----------------------------------------
 -- Insert sample data for review (20 entries)

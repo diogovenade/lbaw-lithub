@@ -103,12 +103,12 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
+    Route::post('/cart/checkout', 'checkout')->name('cart.checkout'); // New route for checkout
+
 });
 
 //Order
 Route::controller(OrderController::class)->group(function () {
     Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
-
-    Route::post('/cart/checkout', 'checkout')->name('cart.checkout'); // New route for checkout
 });

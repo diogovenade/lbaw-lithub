@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
@@ -40,14 +41,12 @@ class BookController extends Controller
             'thickness' => 'required|numeric|min:1', 
             'binding' => 'required|string',
             'synopsis' => 'required|string',
-            'stock'     => 'required|numeric|min:1',
+            'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
         ]);
-
         $existingBook = Book::where('isbn', $request->isbn)
-                            ->where('id', '!=', $request->book_id)
+                            ->where('id', '!=', intval($request->book_id))
                             ->first();
-
         if ($existingBook) {
             return redirect()->route('mainpage')
                 ->with('error', 'A book with the same ISBN already exists.');
@@ -57,7 +56,7 @@ class BookController extends Controller
         try{
 
         $book = Book::findOrFail($request->book_id);
-        
+
         //Delete previous image isbn
         if ($book->isbn != $request->isbn)
         {
@@ -84,7 +83,7 @@ class BookController extends Controller
         $book->save();
         $book->authors()->sync($request->authors);
         $book->categories()->sync($request->genres);
-
+        DB::commit();
         if ($request->hasFile('cover')) {
             $coverPath = public_path() . '/images/covers/' . $request->isbn . '.jpg';
     
@@ -95,7 +94,6 @@ class BookController extends Controller
             $coverFile = $request->file('cover');
             $coverFile->move(public_path() . '/images/covers/', $request->isbn . '.jpg');
         }
-
         return redirect('/')
                 ->with('success', 'You have successfully added a new book!');
     }catch(\Exception $e) {

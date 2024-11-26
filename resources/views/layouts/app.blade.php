@@ -54,7 +54,7 @@
                                 <span>Admin</span>
                             </a>
                         @else
-                            <a class="button iconButton" href="#">
+                            <a class="button iconButton" href="{{route('cart.view')}}">
                                 <i class="fa-solid fa-cart-shopping fa-lg"></i>
                                 <span>Cart</span>
                             </a>
@@ -78,13 +78,6 @@
             </header>
             <div id="headerMargin"></div>
                 @yield('content')
-
-            <footer>
-                <nav><a href="{{ url('/about') }}">ABOUT</a></nav>
-                <nav><a href="{{ url('/authorlist') }}">AUTHORS</a></nav>
-                <nav>HELP</nav>
-                <nav>OTHER</nav>
-            </footer>
         </main>
     </body>
 </html>

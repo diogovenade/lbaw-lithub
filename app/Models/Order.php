@@ -38,14 +38,18 @@ class Order extends Model
         return $this->belongsTo(Country::class);
     }
 
+    public function order_Books()
+    {
+        return $this->hasMany(OrderBook::class);
+
+    }
+
     public function orderBooks()
     {
-<<<<<<< HEAD
-        return $this->hasMany(OrderBook::class);
-=======
-    return $this->hasMany(OrderBook::class, 'order_id');
->>>>>>> 2c20e9cd98e6693a22de04ff205e45d0a54bc41b
+        return $this->hasMany(OrderBook::class, 'order_id');
+
     }
+
 
     public function payment() // payment information of the order
     {

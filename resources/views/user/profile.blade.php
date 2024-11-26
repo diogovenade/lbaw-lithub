@@ -4,9 +4,19 @@
 
 @section('content')
     <div class="profile-container">
-        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}">
+        
+        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
+
+            <div class="profile-picture">
+            <img src="{{ $user->profile_picture ? asset('storage/' . $user->profile_picture) : asset('images/profile.jpg') }}" alt="Profile Picture">
+                <input type="file" id="profile-picture-input" name="profile_picture" style="display: none;">
+                <div class="profile-picture-actions">
+                    <button type="button" id="change-profile-picture">Change Picture</button>
+                    <button type="submit" name="remove_profile_picture" value="true">Remove Picture</button>
+                </div>
+            </div>
 
             <div class="profile-section">
                 <label for="name">Name</label>
@@ -47,6 +57,35 @@
         @endif
 
         <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
+    </div>
+
+    <div class="purchase-history">
+        <h2>Purchase History</h2>
+        @if($purchaseHistory->isEmpty())
+            <p>No purchase history available.</p>
+        @else
+            <ul class="order-list">
+                @foreach($purchaseHistory as $order)
+                    <li class="order-item">
+                        <div class="order-header">
+                            <strong>Date:</strong> {{ $order->created_at }}<br>
+                            <strong>Status:</strong> {{ $order->status }}<br>
+                            <strong>Price:</strong> ${{ number_format($order->amount, 2) }}<br>
+                        </div>
+                        <div class="order-books">
+                            <strong>Books:</strong>
+                            <ul>
+                                @foreach($order->order_Books as $orderBook)
+                                <li>
+                                    <a href="{{ url('books/' . $orderBook->book->id) }}">{{ $orderBook->book->title }}</a>&nbsp;(Quantity: {{ $orderBook->quantity }})
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
     </div>
 
     <script src="{{ asset('js/profile.js') }}"></script>
