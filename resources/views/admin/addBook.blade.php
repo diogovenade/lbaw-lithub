@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- TODO check if can use-->
 <script src="{{ url('js/liveSearch.js') }}" defer></script>
 
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
@@ -28,26 +27,13 @@
     <section id="BookDetails" class="bottom-left">
         <h3>Book Details</h3>
 
-    <!-- TODO Include jQuery and Select2 CSS/JS files -->background-color: #ccc;display: flex;align-items: center;justify-content: center;
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-    <label for="genres">Genre(s):</label>
-    <select id="genres" name="genres[]" multiple>
-        @foreach ($genresOptions as $genre)
-                <option value="{{ $genre->id }}">{{ ucfirst($genre->name) }}</option>
-        @endforeach
-    </select>
-
-    <script>
-        $(document).ready(function() {
-            $('#genres').select2({
-                placeholder: "Select genres",
-                allowClear: true
-            });
-        });
-    </script>
-
+        <label for="genres">Genre(s):</label>
+        <div>
+            <input type="text" id="genresSearchInput">
+                <select id="genresSelect" class="formSelect" name="genres[]" multiple>
+                    <!-- Options will be populated dynamically by AJAX -->
+                </select>
+        </div>
 
         <label for="isbn">ISBN:</label>
         <input type="text" id="isbn" name="isbn" pattern="^\d{13}?$" required>

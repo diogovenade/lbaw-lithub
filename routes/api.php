@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\CategoryController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -22,4 +24,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::controller(AuthorController::class)->group(function () {
     Route::get('/api-search-authors','api_search')->name('api.search.authors');
+});
+
+Route::controller(CategoryController::class)->group(function () {
+    Route::get('/api-search-genres','api_search')->name('api.search.genres');
 });

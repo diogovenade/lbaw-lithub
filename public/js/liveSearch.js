@@ -1,11 +1,15 @@
 document.addEventListener('DOMContentLoaded', function () {
     const authorSearchInput = document.getElementById('authorSearchInput');
     const authorSelect = document.getElementById('authorSelect');
-    let selectedOptionsIds = [];
+    let selectedAuthorsIds = [];
+    const genresSearchInput = document.getElementById('genresSearchInput');
+    const genresSelect = document.getElementById('genresSelect');
+    let selectedGenresIds = [];
+
     // Make AJAX request
     function searchAuthors(authorName) {
-        selectedOptionsIds  = getSelectedOptions();
-        let selectedString = selectedOptionsIds.join(',');
+        selectedAuthorsIds  = getSelectedAuthors();
+        let selectedString = selectedAuthorsIds.join(',');
         fetch(`/api/api-search-authors?author=${authorName}&selected=${selectedString}`, {
             method: 'GET',
             headers: {
@@ -16,7 +20,6 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(data => {
             authorSelect.innerHTML = ''; // Clear current options
 
-            console.log(data);
             // Populate select with the search results
             data.forEach(author => {
                 const option = document.createElement('option');
@@ -24,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 option.value=author.id;
                 option.textContent = author.name;
 
-                if (selectedOptionsIds.includes(author.id.toString())) {
+                if (selectedAuthorsIds.includes(author.id.toString())) {
                     option.selected = true;
                 }
                 authorSelect.appendChild(option);
@@ -36,15 +39,55 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Event listener for the input field
+    function searchGenres(genre) {
+        selectedGenresIds  = getSelectedGenres();
+        let selectedString = selectedGenresIds.join(',');
+        fetch(`/api/api-search-genres?genre=${genre}&selected=${selectedString}`, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            genresSelect.innerHTML = '';
+
+            // Populate select with the search results
+            data.forEach(genre => {
+                const option = document.createElement('option');
+                option.id = genre.id; //TODO put image
+                option.value=genre.id;
+                option.textContent = genre.name;
+
+                if (selectedGenresIds.includes(genre.id.toString())) {
+                    option.selected = true;
+                }
+                genresSelect.appendChild(option);
+            });
+            
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+
     authorSearchInput.addEventListener('input', function () {
         const searchTerm = authorSearchInput.value.trim();
         if (searchTerm.length >= 2) {
-            searchAuthors(searchTerm); // Call AJAX search if term length is >= 2
+            searchAuthors(searchTerm); 
         }
     });
 
-    function getSelectedOptions() {
+    genresSearchInput.addEventListener('input',function () {
+        const searchTerm = genresSearchInput.value.trim();
+        if(searchTerm.length >= 2){
+            searchGenres(searchTerm)
+        }
+    });
+
+    function getSelectedAuthors() {
         const selectedOptions = [];
         const options = authorSelect.selectedOptions;
 
@@ -53,4 +96,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return selectedOptions;
     }
+
+    function getSelectedGenres() {
+        const selectedOptions = [];
+        const options = genresSelect.selectedOptions;
+
+        for (let i = 0; i < options.length; i++) {
+            selectedOptions.push(options[i].id.toString());
+        }
+        return selectedOptions;
+    }
+
+
+    
+
 });
