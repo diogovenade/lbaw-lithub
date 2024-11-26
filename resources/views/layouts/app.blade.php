@@ -78,15 +78,13 @@
             </header>
             <div id="headerMargin"></div>
                 @yield('content')
-<<<<<<< HEAD
-=======
+
             <footer>
                 <nav><a href="{{ url('/about') }}">ABOUT</a></nav>
                 <nav><a href="{{ url('/authorlist') }}">AUTHORS</a></nav>
                 <nav>HELP</nav>
                 <nav>OTHER</nav>
             </footer>
->>>>>>> 2c20e9cd98e6693a22de04ff205e45d0a54bc41b
         </main>
     </body>
 </html>
