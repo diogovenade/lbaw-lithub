@@ -12,6 +12,8 @@ class OrderBook extends Model
     public $timestamps  = false;
 
     protected $fillable = [
+        'order_id',
+        'book_id',
         'quantity',
         'book_price',
     ];
