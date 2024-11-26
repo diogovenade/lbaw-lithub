@@ -34,7 +34,7 @@ class SearchController extends Controller
         }
         else
         {
-            redirect('/');
+            return redirect('/');
         }
     }
 
@@ -42,7 +42,7 @@ class SearchController extends Controller
         $query  = trim($request->input('query'));
         if (!Auth::check() || !Auth::user()->is_admin)
         {
-            redirect('/');
+            return redirect('/');
         }
         $users = User::searchUsers($query);
         return view('pages.searchUsersPage', ['users' => $users]);

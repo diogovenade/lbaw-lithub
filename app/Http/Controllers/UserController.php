@@ -131,4 +131,31 @@ class UserController extends Controller
         $genresOptions   = Category::genres();
         return view('admin.editBook', compact('book','bindingOptions','editorOptions','languageOptions','genresOptions'));
     }
+
+    public function deleteUser(Request $request, $id)
+    {
+        $currentUser = auth()->user();
+        if ($currentUser && $currentUser->is_admin) {
+
+            $userToDelete = User::find($id);
+
+            // Check if the user to delete exists and is not an admin
+            if ($userToDelete && !$userToDelete->is_admin) {
+
+                // Delete the user
+                $userToDelete->delete();
+
+                // Return a success response
+                return response()->json(['message' => 'User deleted successfully.'], 200);
+
+            } else {
+                // Return a response if the user doesn't exist or is an admin
+                return back()->with(['message' => 'User does not exist or cannot be deleted.'], 400);
+            }
+
+        } else {
+        // Return a response if the current user is not an admin
+        return back()->with(['message' => 'You are not authorized to perform this action.'], 403);
+        }
+    }
 }

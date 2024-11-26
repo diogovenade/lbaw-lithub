@@ -73,7 +73,7 @@ class User extends Authenticatable
 
     public static function searchUsers($query)
     {
-        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])->where('is_admin','=',false)
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
             ->get();
     }
