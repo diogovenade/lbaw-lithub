@@ -1,20 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Book Details')
-
-<!--  Adicionar o footer e o navbar-->
-
 @push('styles')
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
+@endpush
+
+@push('scripts')
+<script src="{{ asset('js/book.js') }}"></script>
 @endpush
 
 @section('content')
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-            <div style="width: 150px; height: 200px; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
-                <span>Image Placeholder</span>
-            </div>
+            <img src="{{ asset('images/book' . $book->id . '.jpeg') }}" width="250" height="400">
         </div>
 
         <div class="top-right">
@@ -36,7 +34,7 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
-            <button>Add to cart</button>
+            <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
         </div>
     </div>
 

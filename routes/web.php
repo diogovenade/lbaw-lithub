@@ -1,16 +1,14 @@
 <?php
+use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\MainPageController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AboutPageController;
 use App\Http\Controllers\SearchController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
-use App\Http\Controllers\MainController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
 
@@ -29,8 +27,6 @@ use App\Http\Controllers\AuthorListController;
 |
 */
 
-// Home
-Route::redirect('/', '/main');
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -50,10 +46,13 @@ Route::controller(UserController::class)->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
 });
 
+<<<<<<< routes/web.php
 //Main
 Route::get('/main', [MainController::class, 'view']);
 
 //Book
+=======
+>>>>>>> routes/web.php
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
@@ -74,11 +73,22 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
 });
 
+<<<<<<< routes/web.php
 // AuthorList
 Route::get('/authorlist', [AuthorListController::class, 'view']);
 Route::get('/authorlist/filter/{letter}', [AuthorListController::class, 'filterByLetter'])->name('authorlist.filter');
 
 // Author
 //Route::get('/authors', [AuthorController::class, 'index']); // List authors
-Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual autho
+Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual author
 
+=======
+
+// Cart
+Route::controller(CartItemController::class)->group(function () {
+    Route::get('/cart', 'view')->name('cart.view');
+    Route::post('/cart/update/{id}', 'update')->name('cart.update');
+    Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
+    Route::post('/cart/add', 'add')->name('cart.add');
+});
+>>>>>>> routes/web.php
