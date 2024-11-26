@@ -11,7 +11,9 @@
 <article id="author-details">
     <div class="hero-section">
         <div class="author-image">
-            <img src="{{ asset('images/author/' . $author->id . '.jpg') }}" alt="Picture of {{ $author->name }}" onerror="this.onerror=null;this.src='{{ asset('images/default-author.png') }}';">
+            <img src="{{ asset('images/author/' . $author->id . '.jpg') }}" 
+                 alt="Picture of {{ $author->name }}" 
+                 onerror="this.onerror=null;this.src='{{ asset('images/default-author.png') }}';">
         </div>
         <div class="author-info">
             <h1>{{ $author->name }}</h1>
@@ -26,18 +28,27 @@
             @forelse ($author->books as $book)
                 <li class="book-item">
                     <a href="{{ route('book.show', $book->id) }}">
+                        <!-- Book Cover -->
                         <div class="book-cover">
-                            <span>Book Cover Placeholder</span>
+                            @php
+                                $bookCoverPath = 'images/book' . $book->id . '.jpeg';
+                                $coverExists = file_exists(public_path($bookCoverPath));
+                            @endphp
+                            <img src="{{ $coverExists ? asset($bookCoverPath) : asset('noBookCover.jpg') }}" 
+                                 alt="{{ $book->title }} Cover">
                         </div>
+                        
                         <!-- Book Title in Bold -->
                         <div class="book-title">
                             <strong>{{ $book->title }}</strong>
                         </div>
+                        
                         <!-- Book Price in a New Row -->
                         <div class="book-price">
                             <p>Price: ${{ $book->price }}</p> <!-- Display Book Price -->
                         </div>
-                        <!-- Star Rating in a New Row (PLEASE CHECK BOOK.BLADE.PHP) -->
+                        
+                        <!-- Star Rating in a New Row -->
                         <div class="book-rating">
                             <span class="star-rating">
                                 @php

@@ -67,14 +67,16 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
 });
 
-// AuthorList
-Route::get('/authorlist', [AuthorListController::class, 'view']);
-Route::get('/authorlist/filter/{letter}', [AuthorListController::class, 'filterByLetter'])->name('authorlist.filter');
+// Author List
+Route::controller(AuthorListController::class)->group(function () {
+    Route::get('/authorlist', 'view')->name('authorlist.view'); // Display the list of authors
+    Route::get('/authorlist/filter/{letter}', 'filterByLetter')->name('authorlist.filter'); // Filter authors by letter
+});
 
-// Author
-//Route::get('/authors', [AuthorController::class, 'index']); // List authors
-Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual author
-
+// Author 
+Route::controller(AuthorController::class)->group(function () {
+    Route::get('/authors/{id}', 'show')->name('authors.show'); // Show individual author
+});
 
 // Cart
 Route::controller(CartItemController::class)->group(function () {

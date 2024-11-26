@@ -19,7 +19,7 @@
             <h1>{{ $book->title }}</h1>
             <h2>
                 @foreach ($book->authors as $author)
-                    {{ $author->name }} @if(!$loop->last), @endif
+                    <a href="{{ route('authors.show', $author->id) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
                 @endforeach
             </h2>
             <p>
@@ -50,7 +50,7 @@
             <p>Language: {{ $book->language }}</p>
             <p>Editor: {{ $book->publisher->name }}</p>
             <p>Publish date: {{ $book->pub_date }}</p>
-            <p>Dimensions: {{ $book-> width }}cm x {{ $book->height }}cm x {{ $book->thickness }}cm</p>
+            <p>Dimensions: {{ $book->width }}cm x {{ $book->height }}cm x {{ $book->thickness }}cm</p>
             <p>Binding: {{ $book->binding }}</p>
         </div>
 
