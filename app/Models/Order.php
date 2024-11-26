@@ -16,6 +16,8 @@ class Order extends Model
         'status',
         'shipping_date',
         'delivery_date',
+        'created_at',
+        'updated_at',
         'address',
         'zip_code',
         'nif',
@@ -47,6 +49,7 @@ class Order extends Model
     {
         return Order::where('user_id','=',$id)
             ->where('status','!=','Delivered')
+            ->where('status','!=','Cancelled')
             ->get();
     }
 }

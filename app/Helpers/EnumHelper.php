@@ -20,4 +20,13 @@ class EnumHelper
         $LanguagesValues = collect($LanguagesValues)->pluck('unnest')->toArray();
         return $LanguagesValues;
     }
+
+    public static function getOrderStatus()
+    {
+        $statusValues = DB::select("SELECT unnest(enum_range(NULL::status))");
+        $statusValues = collect($statusValues)->pluck('unnest')->toArray();
+        return $statusValues;
+    }
+
+
 }

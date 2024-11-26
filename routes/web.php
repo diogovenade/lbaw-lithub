@@ -86,5 +86,5 @@ Route::controller(CartItemController::class)->group(function () {
 //Order
 Route::controller(OrderController::class)->group(function () {
     Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
-
+    Route::post('activeOrders/update','updateActive')->name('order.active.update');
 });

@@ -213,3 +213,7 @@ body {
   header{
     align-items: center;
   }
+
+  .orderTable{
+    margin: 0 2em 2em 2em;
+  }

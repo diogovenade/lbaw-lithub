@@ -3,6 +3,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
@@ -12,7 +14,7 @@ class OrderController extends Controller
 
         }else{
             $user = Auth::user();
-            if (!(($user->is_admin) || ((strval($user->id) === $desiredUserId))))
+            if (!(($user->is_admin) || ((strval($user->id) === $id))))
             {
                 return redirect('/');
             }
@@ -20,13 +22,55 @@ class OrderController extends Controller
             $orders = Order::activeOrders(intval($id));
             if ($user->is_admin)
             {
-                return view('pages.currentOrders',compact('orders','desiredUser'));
+                return view('pages.currentOrdersAdmin',compact('orders','desiredUser'));
 
             }else{
-                return view('pages.currentOrders',compact('orders','desiredUser'));
-
+                return redirect('/');
             }
 
         }
+    }
+
+    public function updateActive(Request $request) {
+        if (!Auth::user()->is_admin)
+        {
+            return redirect('/');
+        }
+        try {
+            DB::beginTransaction();
+        
+            // Your database operations go here.
+            $newStatus = $request->orderStatus;
+            $order = Order::findOrFail($request->orderId);
+            $order->status = $newStatus;
+            if ($newStatus === 'Pending')
+            {
+                $order->shipping_date = NULL;
+                $order->updated_at = now();
+            }
+            else if ($newStatus === 'Shipped')
+            {
+                $order->shipping_date = now();
+                $order->updated_at = now();
+            }
+            else if ($newStatus === 'Delivered')
+            {
+                $order->updated_at = now();
+                $order->delivery_date = now();
+            }
+            else if ($newStatus === 'Cancelled')
+            {
+                $order->updated_at = now();
+            }
+            $order->save();
+        
+            // Commit the transaction if everything is fine.
+            DB::commit();
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
+        return redirect()->route('activeOrders.list',['id'=>$order->user->id]);
     }
 }

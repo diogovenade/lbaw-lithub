@@ -22,4 +22,9 @@ class OrderPolicy
         return $user->is_admin;
     }
 
+    public function updateActive(User $user)
+    {
+        return $user->is_admin;
+    }
+
 }
