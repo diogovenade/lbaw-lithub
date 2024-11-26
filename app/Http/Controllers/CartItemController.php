@@ -2,9 +2,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\CartItem;
+use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\Book;
+use App\Models\Payment;
 
 class CartItemController extends Controller
 {
@@ -59,5 +62,62 @@ class CartItemController extends Controller
         $cartItem->delete();
 
         return response()->json(['success' => true]);
+    }
+
+    public function checkout(Request $request)
+    {
+        $request->validate([
+            'address' => 'required|string|max:255',
+            'zip_code' => 'required|string|max:20',
+            'phone' => 'required|string|max:20',
+        ]);
+
+        DB::transaction(function () use ($request) {
+            $userId = Auth::id();
+            $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
+
+            if ($cartItems->isEmpty()) {
+                throw new \Exception('Your cart is empty.');
+            }
+
+            $totalAmount = 0;
+            foreach ($cartItems as $item) {
+                if ($item->book->stock < $item->quantity) {
+                    // A partida não é necessário
+                    throw new \Exception('Insufficient stock for book: ' . $item->book->title);
+                }
+                $discountedPrice = $item->book->discount 
+                    ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                    : $item->book->price;
+                $totalAmount += $discountedPrice * $item->quantity;
+            }
+
+            $order = Order::create([
+                'status' => 'Pending',
+                'created_at' => now(),
+                'address' => $request->address,
+                'zip_code' => $request->zip_code,
+                'phone' => $request->phone,
+                'amount' => $totalAmount,
+                'user_id' => $userId,
+            ]);
+
+            foreach ($cartItems as $item) {
+                $discountedPrice = $item->book->discount 
+                    ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                    : $item->book->price;
+
+                $order->orderBooks()->create([
+                    'book_id' => $item->book->id,
+                    'quantity' => $item->quantity,
+                    'book_price' => $discountedPrice,
+                ]);
+
+                $item->book->decrement('stock', $item->quantity);
+                $item->delete();
+            }
+        });
+
+        return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
     }
 }

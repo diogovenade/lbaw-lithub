@@ -23,7 +23,10 @@ class Order extends Model
         'nif',
         'phone',
         'amount',
+        'user_id',
+        'payment_id'
     ];
+    
 
     public function user() // user who made the order
     {
@@ -35,9 +38,13 @@ class Order extends Model
         return $this->belongsTo(Country::class);
     }
 
-    public function orderBooks() // books in the order
+    public function orderBooks()
     {
+<<<<<<< HEAD
         return $this->hasMany(OrderBook::class);
+=======
+    return $this->hasMany(OrderBook::class, 'order_id');
+>>>>>>> 2c20e9cd98e6693a22de04ff205e45d0a54bc41b
     }
 
     public function payment() // payment information of the order

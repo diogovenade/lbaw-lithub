@@ -1,0 +1,289 @@
+/* General styling for the author details page */
+#author-details {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 900px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero section */
+.hero-section {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.author-image .image-placeholder {
+    width: 150px;
+    height: 200px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    font-style: italic;
+    border-radius: 10px;
+}
+
+.author-info {
+    flex: 1;
+}
+
+.author-info h1 {
+    font-size: 2em;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.author-info .biography {
+    font-size: 1em;
+    line-height: 1.5em;
+    color: #555;
+}
+
+/* Books section */
+.books-section {
+    margin-top: 20px;
+}
+
+.books-section h2 {
+    font-size: 1.5em;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Updated to use a grid with 4 columns per row */
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns per row */
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+.book-item {
+    background-color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.book-item a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    padding: 10px;
+}
+
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background-color: #e0e0e0;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the area without distortion */
+}
+
+.book-title {
+    font-size: 1em;
+    margin-top: 10px;
+    color: #444;
+}
+#author-list {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#author-list .header {
+    margin-bottom: 30px;
+}
+
+#author-list .header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+#author-list .header .subtitle {
+    font-size: 1.2em;
+    color: #7f8c8d;
+}
+
+/* Styling the author cards */
+.author-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    justify-content: center;
+}
+
+.author-card {
+    background: #ffffff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.author-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.author-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.author-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.author-info {
+    padding: 15px;
+    text-align: left;
+}
+
+.author-info .author-name {
+    font-size: 1.5em;
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+.author-info .author-bio {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.author-info .author-link {
+    display: inline-block;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    transition: background 0.3s ease;
+}
+
+.author-info .author-link:hover {
+    background: #606c76;
+}
+
+/* Alphabet navigation (for the top of the page) */
+.alphabet-nav {
+    margin: 20px 0;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.alphabet-link {
+    display: inline-block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #606c76;
+    border: 1px solid #606c76;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s ease;
+    min-width: 30px;
+    text-align: center;
+}
+
+.alphabet-link:hover {
+    background-color: #606c76;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Adjacent letters hover effect */
+.adjacent-hover {
+    background-color: #e0e0e0;
+    color: #34495e;
+    transform: scale(1.05);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.alphabet-link.active {
+    background-color: #606c76;
+    color: #fff;
+}
+
+/* General styling for the author details page */
+#author-details {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 900px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero section */
+.hero-section {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.author-image .image-placeholder {
+    width: 150px;
+    height: 200px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    font-style: italic;
+    border-radius: 10px;
+}
+
+.author-info {
+    flex: 1;
+}
+
+.author-info h1 {
+    font-size: 2em;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.author-info .biography {
+    font-size: 1em;
+    line-height: 1.5em;
+    color: #555;
+}

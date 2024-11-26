@@ -14,6 +14,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\OrderController;
 
 
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\AuthorListController;
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -45,16 +49,18 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/admin','showAdmin')->name('Admin Page');
 });
 
+//Book
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
+Route::get('/book/{id}', [BookController::class, 'show'])->name('book.show');
 
 // Mainpage
 Route::controller(MainPageController::class)->group(function () {
     Route::get('/','view')->name('mainpage');
 });
 
-// ABOUT
+// About
 Route::controller(AboutPageController::class)->group(function () {
     Route::get('/about', 'view')->name('aboutpage');
 });
@@ -65,6 +71,7 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/searchUsers','searchUsers')->name('searchUsers');
 });
 
+<<<<<<< HEAD
 // Admin
 Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
@@ -75,6 +82,17 @@ Route::controller(UserController::class)->group(function () {
 Route::controller(BookController::class)->group(function () {
     Route::post('/addBook', 'addBook')->name('AddBook');
     Route::post('/editBook', 'editBook')->name('EditBook');
+=======
+// Author List
+Route::controller(AuthorListController::class)->group(function () {
+    Route::get('/authorlist', 'view')->name('authorlist.view'); // Display the list of authors
+    Route::get('/authorlist/filter/{letter}', 'filterByLetter')->name('authorlist.filter'); // Filter authors by letter
+});
+
+// Author 
+Route::controller(AuthorController::class)->group(function () {
+    Route::get('/authors/{id}', 'show')->name('authors.show'); // Show individual author
+>>>>>>> 2c20e9cd98e6693a22de04ff205e45d0a54bc41b
 });
 
 // Cart
@@ -83,6 +101,7 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
+<<<<<<< HEAD
 });
 
 //Order
@@ -90,3 +109,7 @@ Route::controller(OrderController::class)->group(function () {
     Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
 });
+=======
+    Route::post('/cart/checkout', 'checkout')->name('cart.checkout'); // New route for checkout
+});
+>>>>>>> 2c20e9cd98e6693a22de04ff205e45d0a54bc41b
