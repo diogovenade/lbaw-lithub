@@ -46,13 +46,7 @@ Route::controller(UserController::class)->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
 });
 
-<<<<<<< routes/web.php
-//Main
-Route::get('/main', [MainController::class, 'view']);
-
 //Book
-=======
->>>>>>> routes/web.php
 Route::controller(BookController::class)->group(function () {
     Route::get('/books/{id}', 'show');
 }); 
@@ -63,7 +57,7 @@ Route::controller(MainPageController::class)->group(function () {
     Route::get('/','view')->name('mainpage');
 });
 
-// ABOUT
+// About
 Route::controller(AboutPageController::class)->group(function () {
     Route::get('/about', 'view')->name('aboutpage');
 });
@@ -73,7 +67,6 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
 });
 
-<<<<<<< routes/web.php
 // AuthorList
 Route::get('/authorlist', [AuthorListController::class, 'view']);
 Route::get('/authorlist/filter/{letter}', [AuthorListController::class, 'filterByLetter'])->name('authorlist.filter');
@@ -82,7 +75,6 @@ Route::get('/authorlist/filter/{letter}', [AuthorListController::class, 'filterB
 //Route::get('/authors', [AuthorController::class, 'index']); // List authors
 Route::get('/authors/{id}', [AuthorController::class, 'show']); // Show individual author
 
-=======
 
 // Cart
 Route::controller(CartItemController::class)->group(function () {
@@ -91,4 +83,3 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
 });
->>>>>>> routes/web.php
