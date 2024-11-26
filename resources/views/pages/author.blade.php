@@ -31,10 +31,10 @@
                         <!-- Book Cover -->
                         <div class="book-cover">
                             @php
-                                $bookCoverPath = 'images/book' . $book->id . '.jpeg';
+                                $bookCoverPath = 'images/covers/' . $book->isbn . '.jpg';
                                 $coverExists = file_exists(public_path($bookCoverPath));
                             @endphp
-                            <img src="{{ $coverExists ? asset($bookCoverPath) : asset('noBookCover.jpg') }}" 
+                            <img src="{{ $coverExists ? asset($bookCoverPath) : asset('images/covers/noBookCover.jpg') }}" 
                                  alt="{{ $book->title }} Cover">
                         </div>
                         
