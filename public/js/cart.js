@@ -1,19 +1,32 @@
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.cart-item-quantity button').forEach(button => {
-        button.addEventListener('click', function() {
-            const cartItemId = this.closest('.cart-item').dataset.id;
-            const action = this.textContent.trim();
-            const quantityElement = this.closest('.cart-item-quantity').querySelector('span');
-            let quantity = parseInt(quantityElement.textContent);
+document.addEventListener('DOMContentLoaded', function () {
+    // Handle Quantity Increment and Decrement
+    document.querySelectorAll('.quantity-increment, .quantity-decrement').forEach(button => {
+        button.addEventListener('click', function () {
+            const row = this.closest('tr');
+            const cartItemId = row.dataset.id;
+            const quantityElement = row.querySelector('.quantity');
+            const priceElement = row.querySelector('td:nth-child(4)');
+            const price = parseFloat(priceElement.dataset.price); // Get price from data attribute
 
-            if (action === '+') {
+            let quantity = parseInt(quantityElement.textContent);
+            if (isNaN(quantity)) quantity = 1; // Default to 1 if invalid
+
+            const action = this.classList.contains('quantity-increment') ? 'increment' : 'decrement';
+
+            if (action === 'increment') {
                 quantity++;
-            } else if (action === '-' && quantity > 1) {
+            } else if (action === 'decrement' && quantity > 1) {
                 quantity--;
             }
 
-            console.log(`Updating quantity for cart item ${cartItemId} to ${quantity}`);
+            // Update the UI for the quantity
+            quantityElement.textContent = quantity;
 
+            // Calculate the new total for this item
+            const itemTotal = (price * quantity).toFixed(2);
+            priceElement.textContent = `$${itemTotal}`;
+
+            // Send the updated quantity to the server
             fetch(`/cart/update/${cartItemId}`, {
                 method: 'POST',
                 headers: {
@@ -25,19 +38,23 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    quantityElement.textContent = quantity;
+                    updateTotal(); // Recalculate the total price after the update
                 } else {
                     alert(data.message || 'Failed to update quantity');
                 }
+            })
+            .catch(error => {
+                console.error('Error updating quantity:', error);
+                alert('An error occurred while updating the cart.');
             });
         });
     });
-    
-    document.querySelectorAll('.remove-button').forEach(button => {
-        button.addEventListener('click', function() {
-            const cartItemId = this.closest('.cart-item').dataset.id;
 
-            console.log(`Removing cart item ${cartItemId}`);
+    // Handle Remove Button
+    document.querySelectorAll('.remove-button').forEach(button => {
+        button.addEventListener('click', function () {
+            const row = this.closest('tr');
+            const cartItemId = row.dataset.id;
 
             fetch(`/cart/remove/${cartItemId}`, {
                 method: 'POST',
@@ -49,11 +66,31 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    this.closest('.cart-item').remove();
+                    row.remove(); // Remove the row from the table
+                    updateTotal(); // Recalculate total
                 } else {
                     alert(data.message || 'Failed to remove item');
                 }
+            })
+            .catch(error => {
+                console.error('Error removing item:', error);
+                alert('An error occurred while removing the item.');
             });
         });
     });
+
+    // Recalculate the Total Price
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const priceElement = row.querySelector('td:nth-child(4)');
+            const itemTotalText = priceElement.textContent.replace('$', '');
+            const itemTotal = parseFloat(itemTotalText);
+
+            if (!isNaN(itemTotal)) {
+                total += itemTotal;
+            }
+        });
+        document.querySelector('tfoot tr td:last-child').textContent = `$${total.toFixed(2)}`;
+    }
 });

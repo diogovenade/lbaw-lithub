@@ -76,8 +76,7 @@
                     </div>
                 @endif
             </header>
-            <div id="headerMargin"></div>
-                @yield('content')
+            @yield('content')
         </main>
     </body>
 </html>

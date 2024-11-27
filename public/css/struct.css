@@ -3,16 +3,22 @@
 }
 
 .sidebarPage {
-    display:grid;
-    grid-template-columns: 10em 1fr;
-
+    display: flex;
 }
+  
+  .lateral-menu section h4 a:hover {
+    color: #fff;
+    background: #543727;
+    border-radius: 4px;
+    padding: 0.3em;
+    transition: all .2s ease-out, color .2s ease-out;
+  }
 
 footer{
     display: grid;
     grid-template-columns: repeat(4,1fr);
-    background-color: black;
-    color: white;
+    background: #164243;
+    height: 4em;
 }
 
 footer *{
@@ -20,14 +26,21 @@ footer *{
     color: white;
 }
 
+.bookGrid{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: repeat(6,1fr);
+}
+
 .wrapperBookGrid{
     height: 100vh;
     overflow-x:hidden;
     overflow-y: auto;
-    width: auto;
+    width: 100%;
+    background: antiquewhite;
 }
 
-aside::-webkit-scrollbar, body::-webkit-scrollbar{
+aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     display: none;
 }
 
@@ -38,28 +51,23 @@ aside::-webkit-scrollbar, body::-webkit-scrollbar{
   
 .appPage{
     display: grid;
-    grid-template-rows: auto auto;
-}
-
-.bookGrid{
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    grid-template-rows: min-content;
+    grid-template-rows: auto auto 6em;
 }
 
 .bookCard{
     min-width: 10em;
-    height: auto;
     display: grid;
-    grid-template-rows: 1fr 2em 2em;
-}
-
-.bookCard #bookPriceWrapper{
-    text-align: right;
+    grid-template-rows: 1fr 3em 2em;
 }
 
 .bookCardInfo {
-    height: 100%;
+    height: 330px;
+    width: 100%;
+}
+
+#bookPriceWrapper .bookCardInfo {
+    color: #D2691E;
+    font-weight: 800;
 }
 
 .bookInfo{
@@ -67,46 +75,21 @@ aside::-webkit-scrollbar, body::-webkit-scrollbar{
     grid-template-rows: 1fr 1fr;
 }
 
-.authorCard{
-    display: grid;
-    grid-template-columns: 10em 1fr;
-    grid-template-rows: 3em 1fr;
-    height: 15em;
-    min-width: 20em;
+.authorCard {
+    display: flex;
+    padding: 2em;
+    border: 1px solid #543727;
+    margin: 2em;
+    height: 10em;
 }
 
-.authorCard img{
-    padding: 1em;
-    grid-row-start: 1;
-    grid-row-end: 2;
-    margin: auto;
+.authorCard .authorCardDetail {
+    padding-left: 2em;
 }
 
-#authorCardBiography{
-    grid-column-start: 2;
-    grid-column-end: 2;
-}
-
-.authorCardname{
-    margin-top: 0.5em;
-    margin-bottom: 0;
-}
-
-.overflow-hidden{
-    overflow: hidden;
-}
-
-footer {
-    height: 3em;
-}
-
-main > header {
-    position:fixed;
-}
-
-#headerMargin{
-    width: 100%;
-    margin-top: 5em;
+.authorCard .authorCardInfo {
+    width: 400px;
+    height: 150px;
 }
 
 #loginForm, #registerForm{
@@ -123,8 +106,16 @@ main > header {
     justify-content: space-between;
     align-items: center;
     padding: 2em;
-    margin: 0 1.5em 2em 1.5em;
-    border-color: blue;
+    margin: 1.5em;
+    border-color: #164243;
     border-style: solid;
     border-radius: 10px;
+}
+
+.userCard section {
+    margin: 1em;
+}
+
+.userInfo p {
+    margin: 0;
 }

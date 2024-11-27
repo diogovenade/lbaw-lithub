@@ -1,9 +1,10 @@
 body {
-    background-color: #ffffff;
-    color: #000000;
-    margin: 0;
-    height: 100%;
-  }
+  background-color: antiquewhite;
+  color: #000000;
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
   .fullHeight{
     height: 100%;
@@ -13,42 +14,24 @@ body {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    background-color: #000000;
-    padding: 0.5em;
-    width: 100%;
-    height: 5em;
+    background: linear-gradient(to right, #432616 0%, #432616 28%, #9a7b4f 91%, #9a7b4f 100%);
+    padding: 1em;
+    height: 3.5em;
   }
+
   main > header h1 {
-    margin: 0;
+    margin: 0 2em;
   }
+
+  main > header h1 a:hover {
+    color: antiquewhite ;
+  }
+
   main > header a.button {
     justify-self: center;
   }
 
-  #content label {
-    font-weight: normal;
-  }
-  #content > form {
-    margin: 0 auto;
-    padding: 1em;
-    max-width: 20em;
-    border: 1px solid #000000;
-  }
-  #content > form .error {
-    font-weight: bold;
-    color: #ff3333;
-  }
-  #content > form .success {
-    font-weight: bold;
-    color: #106af1;
-  }
-  #content > form input {
-    background-color: white;
-  }
   @media (max-width: 70em) {
-    #cards {
-      grid-template-columns: auto repeat(2, 1fr);
-    }
     main > header {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -57,11 +40,7 @@ body {
       grid-row-end: span 2;
     }
   }
-  @media (max-width: 40em) {
-    #cards {
-      grid-template-columns: 1fr;
-    }
-  }
+
   @media (max-width: 25em) {
     body {
       margin: 0;
@@ -73,43 +52,27 @@ body {
     main > header span {
       margin: 0;
     }
-    #content form {
-      margin: 0;
-      max-width: 25em;
-    }
-    article.card {
-      margin: 0;
-      border-bottom: 1px solid rgba(96, 108, 118, 0.4);
-    }
   }
-  /**
-   * Override milligram colors
-   * Some styles might be missing
-   **/
-   button,
-   a.button {
-     background-color: #000000;
-     border-color: #000000;
-   }
-   
-   button:hover,
-   a.button:hover,
-   a.button.button-outline:hover {
-     background-color: #606060;
-     border-color: #606c76;
-     color: #ffffff;
-   }
-   
-   a.button.button-outline {
-     background-color: #000000;
-     color: #ffffff;
-   }
+
+  button,
+  a.button,
+  a.button.button-outline {
+    background-color: #432616;
+    border: 0;
+  }
   
-  input[type=text]:focus,
-  input[type=email]:focus,
-  input[type=password]:focus {
-    border-color: #000000;
-  }
+input::placeholder {
+ color: #ddd;
+}
+
+button:hover,
+a.button:hover,
+a.button.button-outline:hover {
+  background-color: #e9c594;
+  border: 0;
+  color: #432616;
+  transition: all .2s ease-out, color .2s ease-out;
+}
   
   .profile-container {
     width: 100%;
@@ -145,17 +108,11 @@ body {
 }
 
 .profile-picture-actions button {
-    background-color: #000;
-    color: #fff;
     border: none;
     border-radius: 5px;
     font-size: 14px;
     cursor: pointer;
     transition: background-color 0.3s;
-}
-
-.profile-picture-actions button:hover {
-    background-color: #444;
 }
 
 .profile-section {
@@ -189,16 +146,10 @@ body {
     width: 100%;
     font-size: 14px;
     font-weight: bold;
-    background-color: #000;
-    color: #fff;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s;
-}
-
-.profile-container button[type="submit"]:hover {
-    background-color: #444;
 }
 
 .alert {
@@ -241,13 +192,26 @@ body {
   }
 
   .lateral-menu{
-    background-color: gray;
+    background-color: #e9c594;
+    width: 20em;
     height: 100vh;
-    width: 10em;
-    padding-top: 1em;
-    padding-left: 1em;
     overflow-y:auto;
+    overflow-x: hidden;
   }
+
+  .lateral-menu section h3 {
+    font-size: 1.5em;
+  }
+
+  .lateral-menu section h3, .lateral-menu section h4 {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+#guestHeader a, #userHeader a {
+  margin: 0 1em;
+}
 
   .bookGrid{
     padding: 1em 0.5em 1em 2em;
@@ -266,10 +230,17 @@ body {
     height: 5em;
     align-content: center;
     text-align: center;
-    background-color: #000000;
     color: white;
     margin: 1em;
     border-radius: 10px;
+    background-color: #543727;
+    font-weight: 800;
+  }
+
+  .bigbutton:hover {
+    background-color: #9a7b4f;
+    color: #543727;
+    transition: all .2s ease-out, color .2s ease-out;
   }
 
   #synopsisForm{
@@ -277,17 +248,14 @@ body {
     padding: 0.5em;
   }
 
-  header{
+  header {
     align-items: center;
-  }
-
-  .orderTable{
-    margin: 0 2em 2em 2em;
   }
 
   .purchase-history {
     margin-top: 30px;
     padding-left: 20px;
+    color:#432616;
 }
 
 .order-list {
@@ -385,8 +353,6 @@ body {
     }
 }
 
-
-
 .profile-picture {
   text-align: center;
   margin-bottom: 20px;
@@ -398,4 +364,84 @@ body {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #ccc;
+}
+
+
+#searchContainer {
+  box-sizing: border-box;
+}
+
+footer a:hover {
+  color:#e9c594;
+}
+
+#loginForm input, #registerForm input, #checkout-form input {
+  border: 2px solid #432616;
+}
+
+.searchUser {
+  margin: 2em;
+}
+
+.search-form input {
+  border: 2px solid #9a7b4f;
+}
+
+.search-form input::placeholder {
+  color: #543727;
+}
+
+.orderTable {
+  width: 50%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.orderTable thead tr {
+  background-color: #432616;
+  color: #ffffff;
+  text-align: left;
+}
+
+.orderTable th,
+.orderTable td {
+  padding: 12px 15px;
+  border: 1px solid #dddddd;
+}
+
+.orderTable tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.orderTable tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.orderTable tbody tr:last-of-type {
+  border-bottom: 2px solid #432616;
+}
+
+.orderTable .total-row {
+  background-color: #e9c594;
+  font-weight: bold;
+}
+
+.order-actions {
+  justify-content: center;
+  display: flex;
+}
+
+.order-actions select {
+  border: 2px solid #432616;
+  color: #543727;
+  margin: 1em;
+}
+
+.order-actions button {
+  height: inherit;
+  margin: 1em;
+  width: 15em;
 }

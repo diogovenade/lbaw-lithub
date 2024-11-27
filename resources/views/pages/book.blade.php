@@ -12,11 +12,9 @@
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-            <div style="background-color: #ccc; display: flex; align-items: center; justify-content: center;">
-                <img class="bookCardInfo" src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
+                <img src="{{ file_exists(public_path('images/covers/' . $book->isbn . '.jpg')) 
                                              ? url('images/covers/' . $book->isbn . '.jpg') 
                                              : url('images/covers/noBookCover.jpg') }}" width="250" height="400">
-            </div>
 
         </div>
 
@@ -39,6 +37,7 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
+            <p><span class="bookPrice">{{ $book->price }}€</span></p>
             <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
         </div>
     </div>
