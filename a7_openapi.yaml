@@ -972,7 +972,7 @@ paths:
       summary: 'R137: List Active Orders'
       description: 'Retrieve a list of active orders for a specific user or view all active orders as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       parameters:
         - name: id
           in: path
@@ -1000,7 +1000,7 @@ paths:
       summary: 'R138: Update Order Status'
       description: 'Update the status of an active order (e.g., Pending, Shipped, Delivered, Cancelled) as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       requestBody:
         required: true
         content:
@@ -1026,6 +1026,102 @@ paths:
 
 components:
   schemas:
+    User:
+        type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+          email:
+            type: string
+          is_admin:
+            type: boolean
+            default: False
+          is_blocked:
+            type: boolean
+            default: False
+          password:
+            type: string
+          profile_picture:
+            type: string
+          unblock_appeal:
+            type: string
+          remember_token:
+            type: string
+            
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+    
+    Publisher:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+    
+    Author:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        biography:
+          type: string
+        picture:
+          type: string
+    
+    Discount:
+      type: object
+      properties:
+        id:
+          type: integer
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        percentage:
+          type: integer
+          format: percentage
+    
+    Country:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone_prefix:
+          type: string
+    
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+        payment_type:
+          type: string
+          enum: ['Transfer', 'Card', 'MBWay']
+        iban:
+          type: string
+        account_id:
+          type: string
+        swift:
+          type: string
+        card_number:
+          type: string
+        phone:
+          type: string
+    
     Book:
       type: object
       properties:
@@ -1037,44 +1133,61 @@ components:
           type: string
         language:
           type: string
+          enum: ['English', 'Portuguese', 'French', 'Spanish', 'German']
         pub_date:
           type: string
           format: date
         price:
           type: number
           format: float
-    Author:
+        synopsis:
+          type: string
+        stock:
+          type: integer
+        width:
+          type: number
+          format: float
+        height:
+          type: number
+          format: float
+        thickness:
+          type: number
+          format: float
+        binding:
+          type: string
+          enum: ['Hard cover', 'Soft cover', 'Saddle stitching', 'Spiral binding', 'Wire binding']
+        publisher:
+          $ref: '#/components/schemas/Publisher'
+        discount:
+          $ref: '#/components/schemas/Discount'
+    
+    Review:
       type: object
       properties:
         id:
           type: integer
-        name:
+        comment:
           type: string
-        biography:
+        date:
           type: string
-    User:
-      type: object
-      properties:
-        id:
+          format: date
+        rating:
           type: integer
-        name:
-          type: string
-        email:
-          type: string
-        is_admin:
-          type: boolean
+        book:
+          $ref: '#/components/schemas/Book'
+        user:
+          $ref: '#/components/schemas/User'
 
     CartItem:
       type: object
       properties:
         id:
           type: integer
-        user_id:
-          type: integer
-        book_id:
-          type: integer
         quantity:
           type: integer
+          default: 1
+        user:
+          $ref: '#/components/schemas/User'
         book:
           $ref: '#/components/schemas/Book'
 
@@ -1084,11 +1197,10 @@ components:
       properties:
         id:
           type: integer
-        user_id:
-          type: integer
         status:
           type: string
           enum: ['Pending', 'Shipped', 'Delivered', 'Cancelled']
+          default: 'Pending'
         amount:
           type: number
           format: float
@@ -1096,24 +1208,84 @@ components:
           type: string
         zip_code:
           type: string
+        nif:
+          type: number
         phone:
-          type: string
+          type: number
         created_at:
           type: string
-          format: date-time
-        order_books:
-          type: array
-          items:
-            $ref: '#/components/schemas/OrderBook'
+          format: date
+        updated_at:
+          type: string
+          format: date
+        shipping_date:
+          type: string
+          format: date
+        delivery_date:
+          type: string
+          format: date
+        user:
+          $ref: '#/components/schemas/User'
+        country:
+          $ref: '#/components/schemas/Country'
+        payment:
+          $ref: '#/components/schemas/Payment'
+    
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        is_order_notification:
+          type: boolean
+        date:
+          type: string
+          format: date
+        user:
+          $ref: '#/components/schemas/User'
+        order:
+          $ref: '#/components/schemas/Order'
+        book:
+          $ref: '#/components/schemas/Book'
+        
 
     OrderBook:
       type: object
       properties:
-        book_id:
+        id:
           type: integer
         quantity:
           type: integer
         book_price:
           type: number
           format: float
+        book:
+          $ref: '#/components/schemas/Book'
+        order:
+          $ref: '#/components/schemas/Order'
+      
+    WishList:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        books:
+          $ref: '#/components/schemas/Book'
+    
+    Categorization:
+      type: object
+      properties:
+        book:
+          $ref: '#/components/schemas/Book'
+        category:
+          $ref: '#/components/schemas/Category'
+    
+    Authorship:
+      type: object
+      properties:
+        book:
+          $ref: '#/components/schemas/Book'
+        author:
+          $ref: '#/components/schemas/Author'
+        
 
