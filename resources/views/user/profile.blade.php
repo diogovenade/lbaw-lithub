@@ -10,7 +10,7 @@
             @method('PUT')
 
             <div class="profile-picture">
-            <img src="{{ $user->profile_picture ? asset('storage/' . $user->profile_picture) : asset('images/profile.jpg') }}" alt="Profile Picture">
+                <img src="{{ $user->profile_picture ? asset('/storage/images/' . $user->profile_picture) : asset('images/profile.jpg') }}" alt="Profile Picture">
                 <input type="file" id="profile-picture-input" name="profile_picture" style="display: none;">
                 <div class="profile-picture-actions">
                     <button type="button" id="change-profile-picture">Change Picture</button>

@@ -8,6 +8,7 @@ use App\Models\Publisher;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\EnumHelper;
 
@@ -48,10 +49,15 @@ class UserController extends Controller
         ]);
 
         if ($request->has('remove_profile_picture')) {
+            if ($user->profile_picture && Storage::disk('public')->exists('images/' . $user->profile_picture)) {
+                Storage::disk('public')->delete('images/' . $user->profile_picture);
+            }
             $user->profile_picture = null;
         } elseif ($request->hasFile('profile_picture')) {
-            $profilePicturePath = $request->file('profile_picture')->store('profile_pictures', 'public');
-            $user->profile_picture = $profilePicturePath;
+            $file = $request->file('profile_picture');
+            $filename = 'profile_' . $user->id . '.' . $file->getClientOriginalExtension();
+            $path = $file->storeAs('images/', $filename, 'public');
+            $user->profile_picture = $filename;
         }
 
         
