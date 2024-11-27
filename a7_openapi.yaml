@@ -1039,33 +1039,33 @@ paths:
 
   /activeOrders/update:
     post:
-    operationId: R138
-    summary: 'R138: Update Order Status'
-    description: 'Update the status of an active order (e.g., Pending, Shipped, Delivered, Cancelled) as an admin.Access:ADM'
-    tags:
-      - 'M06: Orders '
-    requestBody:
-      required: true
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              orderId:
-                type: integer
-                description: 'The ID of the order to be updated.'
-              orderStatus:
-                type: string
-                description: 'The new status of the order (Pending, Shipped, Delivered, Cancelled).'
-    responses:
-      '200':
-        description: 'Successfully updated the order status.'
-      '400':
-        description: 'Invalid status or order ID.'
-      '403':
-        description: 'Forbidden: Only admin can update the order status.'
-      '404':
-        description: 'Order not found.'
+      operationId: R138
+      summary: 'R138: Update Order Status'
+      description: 'Update the status of an active order (e.g., Pending, Shipped, Delivered, Cancelled) as an admin.Access:ADM'
+      tags:
+        - 'M06: Orders '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderId:
+                  type: integer
+                  description: 'The ID of the order to be updated.'
+                orderStatus:
+                  type: string
+                  description: 'The new status of the order (Pending, Shipped, Delivered, Cancelled).'
+      responses:
+        '200':
+          description: 'Successfully updated the order status.'
+        '400':
+          description: 'Invalid status or order ID.'
+        '403':
+          description: 'Forbidden: Only admin can update the order status.'
+        '404':
+          description: 'Order not found.'
 
 
 components:
