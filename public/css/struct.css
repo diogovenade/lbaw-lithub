@@ -106,8 +106,16 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     justify-content: space-between;
     align-items: center;
     padding: 2em;
-    margin: 0 1.5em 2em 1.5em;
-    border-color: blue;
+    margin: 1.5em;
+    border-color: #164243;
     border-style: solid;
     border-radius: 10px;
+}
+
+.userCard section {
+    margin: 1em;
+}
+
+.userInfo p {
+    margin: 0;
 }

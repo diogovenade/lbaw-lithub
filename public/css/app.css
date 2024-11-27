@@ -252,10 +252,6 @@ a.button.button-outline:hover {
     align-items: center;
   }
 
-  .orderTable{
-    margin: 0 2em 2em 2em;
-  }
-
   .purchase-history {
     margin-top: 30px;
     padding-left: 20px;
@@ -383,3 +379,69 @@ footer a:hover {
   border: 2px solid #432616;
 }
 
+.searchUser {
+  margin: 2em;
+}
+
+.search-form input {
+  border: 2px solid #9a7b4f;
+}
+
+.search-form input::placeholder {
+  color: #543727;
+}
+
+.orderTable {
+  width: 50%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.orderTable thead tr {
+  background-color: #432616;
+  color: #ffffff;
+  text-align: left;
+}
+
+.orderTable th,
+.orderTable td {
+  padding: 12px 15px;
+  border: 1px solid #dddddd;
+}
+
+.orderTable tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.orderTable tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.orderTable tbody tr:last-of-type {
+  border-bottom: 2px solid #432616;
+}
+
+.orderTable .total-row {
+  background-color: #e9c594;
+  font-weight: bold;
+}
+
+.order-actions {
+  justify-content: center;
+  display: flex;
+}
+
+.order-actions select {
+  border: 2px solid #432616;
+  color: #543727;
+  margin: 1em;
+}
+
+.order-actions button {
+  height: inherit;
+  margin: 1em;
+  width: 15em;
+}

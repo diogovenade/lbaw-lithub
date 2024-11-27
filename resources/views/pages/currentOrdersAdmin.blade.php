@@ -1,31 +1,27 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="withHeader">
-    <div class="wrapperOrderGrid">
-        <h3>Current Orders for: {{$desiredUser->name}} </h3>
-        <section>
-            @foreach ($orders as $order)
-            <form method='POST' action="{{route('order.active.update')}}">
-                {{ csrf_field() }}
-                <input type="hidden" name='orderId' value='{{$order->id}}'>
-                @include('partials.orderTable',['order'=>$order])
-                <div class="disp-flex">
-                    <select name='orderStatus'>
-                        @foreach (\App\Helpers\EnumHelper::getOrderStatus() as $option)
-                            <option value="{{$option}}" {{ $order->status === $option ? 'selected' : '' }}>
-                                {{$option}}
-                            </option>
-                        @endforeach
-                    </select>
-                    <button type="submit">Confirm</button>
-                </div>
-            </form>
-            @endforeach
-        </section>
-        
-    </div>
-</section>
+<div class="wrapperOrderGrid">
+    <h3>Current Orders for: {{$desiredUser->name}} </h3>
+    <section>
+        @foreach ($orders as $order)
+        <form method='POST' action="{{route('order.active.update')}}">
+            {{ csrf_field() }}
+            <input type="hidden" name='orderId' value='{{$order->id}}'>
+            @include('partials.orderTable',['order'=>$order])
+            <div class="order-actions">
+                <select name='orderStatus'>
+                    @foreach (\App\Helpers\EnumHelper::getOrderStatus() as $option)
+                        <option value="{{$option}}" {{ $order->status === $option ? 'selected' : '' }}>
+                            {{$option}}
+                        </option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn">Confirm</button>
+            </div>
+        </form>
+        @endforeach
+    </section>
+</div>
 @include ('partials.footer')
-
 @endsection
