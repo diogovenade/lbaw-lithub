@@ -972,7 +972,7 @@ paths:
       summary: 'R137: List Active Orders'
       description: 'Retrieve a list of active orders for a specific user or view all active orders as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       parameters:
         - name: id
           in: path
@@ -1000,7 +1000,7 @@ paths:
       summary: 'R138: Update Order Status'
       description: 'Update the status of an active order (e.g., Pending, Shipped, Delivered, Cancelled) as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       requestBody:
         required: true
         content:
