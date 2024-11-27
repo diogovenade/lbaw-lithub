@@ -1,10 +1,10 @@
-<div class="cart-item" data-id="{{ $item->id }}">
+<div class="cart-item" data-id="{{ $item->id }}" data-price="{{ $item->book->price }}">
     <div>
         @php
-            $imagePath = public_path('images/book' . $item->book->id . '.jpeg');
+            $imagePath = public_path('images/covers/' . $item->book->isbn . '.jpg');
         @endphp
         @if (file_exists($imagePath))
-            <img src="{{ asset('images/book' . $item->book->id . '.jpeg') }}" alt="{{ $item->book->title }}">
+            <img src="{{ asset('images/covers/' . $item->book->isbn . '.jpg') }}" alt="{{ $item->book->title }}">
         @else
             <img src="{{ asset('noBookCover.jpg') }}" alt="No Cover">
         @endif
@@ -23,6 +23,7 @@
         <button>-</button>
         <span>{{ $item->quantity }}</span>
         <button>+</button>
+        <span class="total" style="margin-left: 10px;">$<span>{{ number_format($item->book->price * $item->quantity, 2) }}</span></span>
     </div>
     <div class="cart-item-remove">
         <button class="remove-button"><i class="fas fa-trash-alt"></i></button>

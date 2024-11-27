@@ -51,7 +51,7 @@ Route::controller(UserController::class)->group(function () {
 
 //Book
 Route::controller(BookController::class)->group(function () {
-    Route::get('/books/{id}', 'show');
+    Route::get('/books/{id}', 'show')->name('book.show');;
 }); 
 
 // Mainpage
