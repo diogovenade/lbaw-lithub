@@ -76,10 +76,10 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
     Route::get('/editBook/{id}', 'showEditBookForm')->name('EditBookForm');
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
-
-
-    
+    Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
+    Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');
 });
+
 Route::controller(BookController::class)->group(function () {
     Route::post('/addBook', 'addBook')->name('AddBook');
     Route::post('/editBook', 'editBook')->name('EditBook');

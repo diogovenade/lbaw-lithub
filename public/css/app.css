@@ -67,7 +67,9 @@ input::placeholder {
 
 button:hover,
 a.button:hover,
-a.button.button-outline:hover {
+a.button.button-outline:hover,
+button:focus,
+a.button:focus {
   background-color: #e9c594;
   border: 0;
   color: #432616;

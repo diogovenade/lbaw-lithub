@@ -5,7 +5,6 @@ set -e
 
 # Replace with your group's image name
 IMAGE_NAME=gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24046
-
 # Ensure that dependencies are available
 composer install
 php artisan config:clear
