@@ -1024,6 +1024,79 @@ paths:
         '404':
           description: 'Order not found.'
 
+  /user/{id}/edit:
+    get:
+      summary: Edit User Profile
+      description: Retrieve the form to edit a user's profile.
+      tags:
+        - 'M02: Administration and static pages'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the user to edit
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '403':
+          description: Unauthorized action
+        '404':
+          description: User not found
+
+    put:
+      summary: Update User Profile
+      description: Update the user's profile information.
+      tags:
+        'M02: Administration and static pages'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the user to update
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                new_password:
+                  type: string
+                new_password_confirmation:
+                  type: string
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Profile updated successfully
+        '403':
+          description: Unauthorized action
+        '404':
+          description: User not found
+
 components:
   schemas:
     User:
