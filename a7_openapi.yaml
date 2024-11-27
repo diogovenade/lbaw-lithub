@@ -1056,7 +1056,7 @@ paths:
       summary: Update User Profile
       description: Update the user's profile information.
       tags:
-        'M02: Administration and static pages'
+        - 'M02: Administration and static pages'
       parameters:
         - name: id
           in: path
