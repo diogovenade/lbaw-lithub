@@ -350,20 +350,20 @@ paths:
           description: 'You are not authorized to perform this action'
 
   /books/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        description: 'ID of the book'
+        schema:
+          type: integer
+          example: 1
     get:
       operationId: R112
       summary: 'R112: View Book Details'
       description: 'Display details of a specific book along with its average rating. Access: USR,GUE'
       tags:
         - 'M03: Books and Authors'
-      parameters:
-        - in: path
-          name: id
-          required: true
-          description: 'ID of the book'
-          schema:
-            type: integer
-            example: 1
       responses:
         '200':
           description: 'Book details and average rating displayed'
@@ -724,202 +724,120 @@ paths:
           description: 'Forbidden - only admin users can search for other users.'
         '404':
           description: 'No users found.'
-
-components:
-  schemas:
-    Book:
-      type: object
-      properties:
-        id:
-          type: integer
-        title:
-          type: string
-        isbn:
-          type: string
-        language:
-          type: string
-        pub_date:
-          type: string
-          format: date
-        price:
-          type: number
-          format: float
-    Author:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        biography:
-          type: string
-    User:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        email:
-          type: string
-        is_admin:
-          type: boolean
-    /authorlist:
-      get:
-        operationId: R120
-        summary: 'R120: Get List of Authors'
-        description: 'Retrieve a list of all authors. Access:USR,ADM,GUE'
-        tags:
-          - 'M03: Books and Authors'
-        responses:
-          '200':
-            description: 'Successfully retrieved the list of authors.'
-        content:
-          application/json:
-            schema:
-                type: object
-                properties:
-                  authors:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Author'
+  
+  /authorlist:
+    get:
+      operationId: R120
+      summary: 'R120: Get List of Authors'
+      description: 'Retrieve a list of all authors. Access:USR,ADM,GUE'
+      tags:
+        - 'M03: Books and Authors'
+      responses:
+        '200':
+          description: 'Successfully retrieved the list of authors.'
+          content:
+            application/json:
+              schema:
+                  type: object
+                  properties:
+                    authors:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Author'
         '404':
           description: 'No authors found.'
-
-    /authorlist/filter/{letter}:
+          
+  /authorlist/filter/{letter}:
       get:
-      operationId: R121
-      summary: 'R121: Filter Authors by First Letter'
-      description: 'Retrieve a filtered list of authors whose names start with the specified letter. Access:USR,ADM,GUE'
-      tags:
-        - 'M03: Books and Authors'
-      parameters:
-        - name: letter
-          in: path
-          required: true
-          schema:
-            type: string
-            example: 'A'
-      responses:
-        '200':
-          description: 'Successfully retrieved the filtered list of authors.'
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  authors:
-                    type: array
-                    items:
+        operationId: R121
+        summary: 'R121: Filter Authors by First Letter'
+        description: 'Retrieve a filtered list of authors whose names start with the specified letter. Access:USR,ADM,GUE'
+        tags:
+          - 'M03: Books and Authors'
+        parameters:
+          - name: letter
+            in: path
+            required: true
+            schema:
+              type: string
+              example: 'A'
+        responses:
+          '200':
+            description: 'Successfully retrieved the filtered list of authors.'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    authors:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Author'
+          '404':
+            description: 'No authors found starting with the given letter.'
+
+  /authors/{id}:
+      get:
+        operationId: R122
+        summary: 'R122: Get Author Details'
+        description: 'Retrieve the details of an individual author by their ID, including their books. Access:USR,ADM,GUE'
+        tags:
+          - 'M03: Books and Authors'
+        parameters:
+          - name: id
+            in: path
+            required: true
+            description: 'The ID of the author.'
+            schema:
+              type: integer
+        responses:
+          '200':
+            description: 'Successfully retrieved the author details.'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    author:
                       $ref: '#/components/schemas/Author'
-        '404':
-          description: 'No authors found starting with the given letter.'
-      components:
-      schemas:
-        Author:
-          type: object
-          properties:
-          id:
-            type: integer
-          name:
-            type: string
-          biography:
-            type: string
-    /authors/{id}:
+          '404':
+            description: 'Author not found.'
+  
+  /authors/search:
       get:
-      operationId: R122
-      summary: 'R122: Get Author Details'
-      description: 'Retrieve the details of an individual author by their ID, including their books. Access:USR,ADM,GUE'
-      tags:
-        - 'M03: Books and Authors'
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: 'The ID of the author.'
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 'Successfully retrieved the author details.'
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  author:
+        operationId: R123
+        summary: 'R123: Search for Authors'
+        description: 'Search for authors by name, with optional filtering by selected author IDs.Access:USR,ADM,GUE'
+        tags:
+          - 'M03: Books and Authors'
+        parameters:
+          - name: author
+            in: query
+            required: true
+            description: 'The author name to search for.'
+            schema:
+              type: string
+          - name: selected
+            in: query
+            required: false
+            description: 'Comma-separated list of selected author IDs to filter by.'
+            schema:
+              type: string
+              example: '1,2,3'
+        responses:
+          '200':
+            description: 'Successfully retrieved the list of authors based on the search criteria.'
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
                     $ref: '#/components/schemas/Author'
-        '404':
-          description: 'Author not found.'
-
-    /authors/search:
-      get:
-      operationId: R123
-      summary: 'R123: Search for Authors'
-      description: 'Search for authors by name, with optional filtering by selected author IDs.Access:USR,ADM,GUE'
-      tags:
-        - 'M03: Books and Authors'
-      parameters:
-        - name: author
-          in: query
-          required: true
-          description: 'The author name to search for.'
-          schema:
-            type: string
-        - name: selected
-          in: query
-          required: false
-          description: 'Comma-separated list of selected author IDs to filter by.'
-          schema:
-            type: string
-            example: '1,2,3'
-      responses:
-        '200':
-          description: 'Successfully retrieved the list of authors based on the search criteria.'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Author'
-        '404':
-          description: 'No authors found matching the search criteria.'
-
-      components:
-      schemas:
-        Author:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        biography:
-          type: string
-        books:
-          type: array
-          items:
-            $ref: '#/components/schemas/Book'
-
-      Book:
-        type: object
-        properties:
-        id:
-          type: integer
-        title:
-          type: string
-        isbn:
-          type: string
-        language:
-          type: string
-        pub_date:
-          type: string
-          format: date
-        price:
-          type: number
-          format: float
-    /cart:
-      get:
+          '404':
+            description: 'No authors found matching the search criteria.'
+            
+  /cart:
+    get:
       operationId: R132
       summary: 'R132: View Cart'
       description: 'Retrieve the current items in the shopping cart.Access:OWN'
@@ -936,41 +854,41 @@ components:
                   $ref: '#/components/schemas/CartItem'
         '404':
           description: 'Cart not found for the user.'
-
-    /cart/add:
+          
+  /cart/add:
       post:
-      operationId: R133
-      summary: 'R133: Add Item to Cart'
-      description: 'Add a book to the shopping cart.Access:OWN'
-      tags:
-        - 'M05: Cart and Checkout'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                book_id:
-                  type: integer
-                  description: 'The ID of the book to add to the cart.'
-      responses:
-        '200':
-          description: 'Successfully added the book to the cart.'
+        operationId: R133
+        summary: 'R133: Add Item to Cart'
+        description: 'Add a book to the shopping cart.Access:OWN'
+        tags:
+          - 'M05: Cart and Checkout'
+        requestBody:
+          required: true
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-        '400':
-          description: 'Book is out of stock or already in the cart.'
-
-    /cart/update/{id}:
-      post:
+                  book_id:
+                    type: integer
+                    description: 'The ID of the book to add to the cart.'
+        responses:
+          '200':
+            description: 'Successfully added the book to the cart.'
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+          '400':
+            description: 'Book is out of stock or already in the cart.'
+            
+  /cart/update/{id}:
+    post:
       operationId: R134
       summary: 'R134: Update Cart Item Quantity'
       description: 'Update the quantity of a book in the shopping cart.Access:OWN'
@@ -998,9 +916,9 @@ components:
           description: 'Successfully updated the cart item quantity.'
         '400':
           description: 'Insufficient stock to update quantity.'
-
-    /cart/remove/{id}:
-      post:
+  
+  /cart/remove/{id}:
+    post:
       operationId: R135
       summary: 'R135: Remove Item from Cart'
       description: 'Remove a book from the shopping cart.Access:OWN'
@@ -1016,9 +934,9 @@ components:
       responses:
         '200':
           description: 'Successfully removed the book from the cart.'
-
-    /cart/checkout:
-      post:
+  
+  /cart/checkout:
+    post:
       operationId: R136
       summary: 'R136: Checkout Cart'
       description: 'Checkout the items in the  shopping cart, creating an order and reducing stock.Access:OWN'
@@ -1047,86 +965,14 @@ components:
           description: 'Cart is empty or insufficient stock for one or more items.'
         '404':
           description: 'Order creation failed due to an issue with the cart or stock.'
-        
-      components:
-      schemas:
-    CartItem:
-      type: object
-      properties:
-        id:
-          type: integer
-        user_id:
-          type: integer
-        book_id:
-          type: integer
-        quantity:
-          type: integer
-        book:
-          $ref: '#/components/schemas/Book'
-    
-          Book:
-          type: object
-          properties:
-            id:
-            type: integer
-            title:
-              type: string
-            price:
-              type: number
-              format: float
-            stock:
-              type: integer
-            discount:
-              type: object
-              properties:
-                percentage:
-                  type: number
-                  format: float
-                description: 'The discount percentage applied to the book.'
-    
-    Order:
-      type: object
-      properties:
-        id:
-          type: integer
-        user_id:
-          type: integer
-        status:
-          type: string
-        amount:
-          type: number
-          format: float
-        address:
-          type: string
-        zip_code:
-          type: string
-        phone:
-          type: string
-        created_at:
-          type: string
-          format: date-time
-        order_books:
-          type: array
-          items:
-            $ref: '#/components/schemas/OrderBook'
-
-    OrderBook:
-      type: object
-      properties:
-        book_id:
-          type: integer
-        quantity:
-          type: integer
-        book_price:
-          type: number
-          format: float
-    /activeOrders/{id}:
-      get:
+  
+  /activeOrders/{id}:
+    get:
       operationId: R137
       summary: 'R137: List Active Orders'
       description: 'Retrieve a list of active orders for a specific user or view all active orders as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       parameters:
         - name: id
           in: path
@@ -1147,14 +993,14 @@ components:
           description: 'Unauthorized access, user is neither an admin nor the specified user.'
         '404':
           description: 'User not found.'
-
-    /activeOrders/update:
-      post:
+  
+  /activeOrders/update:
+    post:
       operationId: R138
       summary: 'R138: Update Order Status'
       description: 'Update the status of an active order (e.g., Pending, Shipped, Delivered, Cancelled) as an admin.Access:ADM'
       tags:
-        - 'M06: Orders '
+        - 'M06: Orders'
       requestBody:
         required: true
         content:
@@ -1178,48 +1024,341 @@ components:
         '404':
           description: 'Order not found.'
 
-      components:
-        schemas:
-        Order:
+  /user/{id}/edit:
+    get:
+      summary: Edit User Profile
+      description: Retrieve the form to edit a user's profile.
+      tags:
+        - 'M02: Administration and static pages'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the user to edit
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '403':
+          description: Unauthorized action
+        '404':
+          description: User not found
+
+    put:
+      summary: Update User Profile
+      description: Update the user's profile information.
+      tags:
+        - 'M02: Administration and static pages'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the user to update
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                new_password:
+                  type: string
+                new_password_confirmation:
+                  type: string
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Profile updated successfully
+        '403':
+          description: Unauthorized action
+        '404':
+          description: User not found
+
+components:
+  schemas:
+    User:
         type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+          email:
+            type: string
+          is_admin:
+            type: boolean
+            default: False
+          is_blocked:
+            type: boolean
+            default: False
+          password:
+            type: string
+          profile_picture:
+            type: string
+          unblock_appeal:
+            type: string
+          remember_token:
+            type: string
+            
+    Category:
+      type: object
       properties:
         id:
           type: integer
-        user_id:
+        name:
+          type: string
+    
+    Publisher:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+    
+    Author:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        biography:
+          type: string
+        picture:
+          type: string
+    
+    Discount:
+      type: object
+      properties:
+        id:
+          type: integer
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        percentage:
+          type: integer
+          format: percentage
+    
+    Country:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone_prefix:
+          type: string
+    
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+        payment_type:
+          type: string
+          enum: ['Transfer', 'Card', 'MBWay']
+        iban:
+          type: string
+        account_id:
+          type: string
+        swift:
+          type: string
+        card_number:
+          type: string
+        phone:
+          type: string
+    
+    Book:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        isbn:
+          type: string
+        language:
+          type: string
+          enum: ['English', 'Portuguese', 'French', 'Spanish', 'German']
+        pub_date:
+          type: string
+          format: date
+        price:
+          type: number
+          format: float
+        synopsis:
+          type: string
+        stock:
+          type: integer
+        width:
+          type: number
+          format: float
+        height:
+          type: number
+          format: float
+        thickness:
+          type: number
+          format: float
+        binding:
+          type: string
+          enum: ['Hard cover', 'Soft cover', 'Saddle stitching', 'Spiral binding', 'Wire binding']
+        publisher:
+          $ref: '#/components/schemas/Publisher'
+        discount:
+          $ref: '#/components/schemas/Discount'
+    
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+        comment:
+          type: string
+        date:
+          type: string
+          format: date
+        rating:
+          type: integer
+        book:
+          $ref: '#/components/schemas/Book'
+        user:
+          $ref: '#/components/schemas/User'
+
+    CartItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        quantity:
+          type: integer
+          default: 1
+        user:
+          $ref: '#/components/schemas/User'
+        book:
+          $ref: '#/components/schemas/Book'
+
+    
+    Order:
+      type: object
+      properties:
+        id:
           type: integer
         status:
           type: string
           enum: ['Pending', 'Shipped', 'Delivered', 'Cancelled']
-        shipping_date:
-          type: string
-          format: date-time
-        delivery_date:
-          type: string
-          format: date-time
-        created_at:
-          type: string
-          format: date-time
-        updated_at:
-          type: string
-          format: date-time
+          default: 'Pending'
+        amount:
+          type: number
+          format: float
         address:
           type: string
         zip_code:
           type: string
+        nif:
+          type: number
         phone:
+          type: number
+        created_at:
           type: string
-        order_books:
-          type: array
-          items:
-            $ref: '#/components/schemas/OrderBook'
+          format: date
+        updated_at:
+          type: string
+          format: date
+        shipping_date:
+          type: string
+          format: date
+        delivery_date:
+          type: string
+          format: date
+        user:
+          $ref: '#/components/schemas/User'
+        country:
+          $ref: '#/components/schemas/Country'
+        payment:
+          $ref: '#/components/schemas/Payment'
+    
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        is_order_notification:
+          type: boolean
+        date:
+          type: string
+          format: date
+        user:
+          $ref: '#/components/schemas/User'
+        order:
+          $ref: '#/components/schemas/Order'
+        book:
+          $ref: '#/components/schemas/Book'
         
-      OrderBook:
-        type: object
-        properties:
-        book_id:
+
+    OrderBook:
+      type: object
+      properties:
+        id:
           type: integer
         quantity:
           type: integer
         book_price:
           type: number
           format: float
+        book:
+          $ref: '#/components/schemas/Book'
+        order:
+          $ref: '#/components/schemas/Order'
+      
+    WishList:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        books:
+          $ref: '#/components/schemas/Book'
+    
+    Categorization:
+      type: object
+      properties:
+        book:
+          $ref: '#/components/schemas/Book'
+        category:
+          $ref: '#/components/schemas/Category'
+    
+    Authorship:
+      type: object
+      properties:
+        book:
+          $ref: '#/components/schemas/Book'
+        author:
+          $ref: '#/components/schemas/Author'
+        
+

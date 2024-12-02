@@ -12,6 +12,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\FileController;
 
 
 use App\Http\Controllers\AuthorController;
@@ -47,6 +48,8 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{user}', 'show')->name('user.profile');
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
     Route::get('/admin','showAdmin')->name('Admin Page');
+    Route::post('/file/upload', [FileController::class, 'upload']);
+    Route::post('/file/remove', [FileController::class, 'remove']);
 });
 
 //Book
@@ -76,10 +79,10 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
     Route::get('/editBook/{id}', 'showEditBookForm')->name('EditBookForm');
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
-
-
-    
+    Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
+    Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');
 });
+
 Route::controller(BookController::class)->group(function () {
     Route::post('/addBook', 'addBook')->name('AddBook');
     Route::post('/editBook', 'editBook')->name('EditBook');

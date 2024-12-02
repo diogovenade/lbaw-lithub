@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-<link href="{{ asset('css/cart.css') }}" rel="stylesheet">
+<link href="{{ url('css/cart.css') }}" rel="stylesheet">
 @endpush
 
 @push('scripts')
@@ -44,12 +44,12 @@
                                 $imagePath = public_path('images/covers/' . $item->book->isbn . '.jpg');
                             @endphp
                             @if (file_exists($imagePath))
-                                <a href="{{ route('book.show', ['id' => $item->book->id]) }}">
+                                <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
                                     <img src="{{ asset('images/covers/' . $item->book->isbn . '.jpg') }}" alt="{{ $item->book->title }}" style="width: 60px; height: auto;">
                                 </a>
                             @else
-                                <a href="{{ route('book.show', ['id' => $item->book->id]) }}">
-                                    <img src="{{ asset('noBookCover.jpg') }}" alt="No Cover" style="width: 60px; height: auto;">
+                                <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
+                                    <img src="{{ asset('images/covers/noBookCover.jpg') }}" alt="No Cover" style="width: 60px; height: auto;">
                                 </a>
                             @endif
                         </td>

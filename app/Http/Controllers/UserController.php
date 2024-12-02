@@ -21,7 +21,7 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        if (Auth::id() !== $user->id) {
+        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -36,7 +36,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        if (Auth::id() !== $user->id) {
+        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -145,4 +145,10 @@ class UserController extends Controller
         return back()->with(['message' => 'You are not authorized to perform this action.'], 403);
         }
     }
+
+    public function edit($id) {
+        $user = User::findOrFail($id);
+        return view('admin.editUser', compact('user'));
+    }
+
 }
