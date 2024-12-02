@@ -44,38 +44,11 @@ function setupFormValidation() {
     }
 }
 
-function setupProfilePictureChange() {
-    const changePictureButton = document.getElementById('change-profile-picture');
-    const profilePictureInput = document.getElementById('profile-picture-input');
-    const profileForm = document.getElementById('profile-form');
-
-    if (changePictureButton && profilePictureInput && profileForm) {
-        changePictureButton.addEventListener('click', function () {
-            profilePictureInput.click();
-        });
-
-        profilePictureInput.addEventListener('change', function () {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    const profilePicture = document.querySelector('.profile-picture img');
-                    profilePicture.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-
-                profileForm.submit();
-            }
-        });
-    }
-}
-
 function initializeProfilePage() {
     hideSuccessMessage();
     hidePasswordErrorMessage();
     hidePasswordMismatchError();
     setupFormValidation();
-    setupProfilePictureChange();
 }
 
 document.addEventListener('DOMContentLoaded', initializeProfilePage);

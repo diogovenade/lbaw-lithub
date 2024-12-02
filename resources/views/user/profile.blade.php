@@ -4,57 +4,54 @@
 
 @section('content')
     <div class="profile-container">
-        
+        <div class="profile-picture">
+            <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+
+            <div class="profile-picture-actions">
+                <form method="POST" action="/file/upload" enctype="multipart/form-data">
+                    @csrf
+                    <input name="id" type="number" value="{{ $user->id }}" hidden>
+                    <input name="type" type="text" value="profile" hidden>
+                    <input name="file" type="file" required>
+                    <button type="submit" class="action-button">Submit</button>
+                </form>
+                <form method="POST" action="/file/remove" enctype="multipart/form-data">
+                    @csrf
+                    <input name="id" type="number" value="{{ $user->id }}" hidden>
+                    <input name="type" type="text" value="profile" hidden>
+                    <button type="submit" class="action-button">Remove</button>
+                </form>
+            </div>
+        </div>
+
         <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
-            <div class="profile-picture">
-                <img src="{{ $user->profile_picture ? asset('/storage/images/' . $user->profile_picture) : asset('images/profile.jpg') }}" alt="Profile Picture">
-                <input type="file" id="profile-picture-input" name="profile_picture" style="display: none;">
-                <div class="profile-picture-actions">
-                    <button type="button" id="change-profile-picture">Change Picture</button>
-                    <button type="submit" name="remove_profile_picture" value="true">Remove Picture</button>
-                </div>
-            </div>
-
+            @foreach (['name' => 'text', 'email' => 'email', 'address' => 'text'] as $field => $type)
             <div class="profile-section">
-                <label for="name">Name</label>
-                <input id="name" type="text" name="name" value="{{ $user->name }}">
+                <label for="{{ $field }}">{{ ucfirst($field) }}</label>
+                <input id="{{ $field }}" type="{{ $type }}" name="{{ $field }}" value="{{ $user->$field }}">
             </div>
+            @endforeach
 
+            @foreach (['new_password' => 'password', 'new_password_confirmation' => 'password'] as $field => $type)
             <div class="profile-section">
-                <label for="email">E-mail</label>
-                <input id="email" type="email" name="email" value="{{ $user->email }}">
+                <label for="{{ $field }}">{{ ucwords(str_replace('_', ' ', $field)) }}</label>
+                <input id="{{ $field }}" type="{{ $type }}" name="{{ $field }}">
             </div>
-
-            <div class="profile-section">
-                <label for="address">Address</label>
-                <input id="address" type="text" name="address" value="{{ $user->address }}">
-            </div>
-
-            <div class="profile-section">
-                <label for="new_password">New Password</label>
-                <input id="new_password" type="password" name="new_password">
-            </div>
-
-            <div class="profile-section">
-                <label for="confirm_new_password">Confirm New Password</label>
-                <input id="confirm_new_password" type="password" name="new_password_confirmation">
-            </div>
+            @endforeach
 
             <button type="submit">Save Changes</button>
         </form>
 
-        @if (session('success'))
-            <div class="alert alert-success" id="success-message">
-                {{ session('success') }}
-            </div>
+        @foreach (['success' => 'alert-success', 'new_password' => 'alert-error'] as $type => $class)
+        @if (session($type) || $errors->has($type))
+        <div class="alert {{ $class }}" id="{{ $type }}-message">
+            {{ session($type) ?? $errors->first($type) }}
+        </div>
         @endif
-
-        @if ($errors->has('new_password'))
-            <div class="alert alert-error" id="error-message">{{ $errors->first('new_password') }}</div>
-        @endif
+        @endforeach
 
         <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
     </div>
@@ -68,16 +65,17 @@
                 @foreach($purchaseHistory as $order)
                     <li class="order-item">
                         <div class="order-header">
-                            <strong>Date:</strong> {{ $order->created_at }}<br>
-                            <strong>Status:</strong> {{ $order->status }}<br>
-                            <strong>Price:</strong> ${{ number_format($order->amount, 2) }}<br>
+                            @foreach (['Date' => $order->created_at, 'Status' => $order->status, 'Price' => '$' . number_format($order->amount, 2)] as $key => $value)
+                            <strong>{{ $key }}:</strong> {{ $value }}<br>
+                            @endforeach
                         </div>
                         <div class="order-books">
                             <strong>Books:</strong>
                             <ul>
                                 @foreach($order->order_Books as $orderBook)
                                 <li>
-                                    <a href="{{ url('books/' . $orderBook->book->id) }}">{{ $orderBook->book->title }}</a>&nbsp;(Quantity: {{ $orderBook->quantity }})
+                                    <a href="{{ url('books/' . $orderBook->book->id) }}">{{ $orderBook->book->title }}</a>
+                                    &nbsp;(Quantity: {{ $orderBook->quantity }})
                                 </li>
                                 @endforeach
                             </ul>

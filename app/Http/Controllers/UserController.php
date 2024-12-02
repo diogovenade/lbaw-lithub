@@ -37,7 +37,7 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
-            abort(403, 'Unauthorized action olaa.');
+            abort(403, 'Unauthorized action.');
         }
 
         $request->validate([

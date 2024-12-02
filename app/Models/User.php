@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Http\Controllers\FileController;
 
 class User extends Authenticatable
 {
@@ -76,5 +77,10 @@ class User extends Authenticatable
         return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])->where('is_admin','=',false)
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
             ->get();
+    }
+
+    public function getProfileImage()
+    {
+        return FileController::get('profile', $this->id);
     }
 }
