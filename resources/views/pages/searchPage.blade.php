@@ -3,16 +3,21 @@
 @section('content')
 <section class="sidebarPage fullHeight withHeader">
     @include ('partials.sidebar')
-    @if ($type === 'Authors')
-        <section class="authorGrid">
-            @each('partials.authorCard', $authors, 'author')
-            
-        </section>
-    @elseif($type === 'Books')
-        <section class="bookGrid">
-            @each('partials.bookCard', $books, 'book')
-        </section>
-    @endif
+    <section class="searchGridWrapper full-width">
+        <h2 class="searchQuery">Results for: {{$query}}</h2>
+        @if ($type === 'Authors')
+            <section class="authorGrid">
+                <h2 class="searchQuery">Results for: {{$query}}</h2>
+                @each('partials.authorCard', $authors, 'author')
+                {{$authors->links('pagination::bootstrap-4')}}
+            </section>
+        @elseif($type === 'Books')
+            <section class="bookGrid">
+                @each('partials.bookCard', $books, 'book')
+                {{$books->links('pagination::bootstrap-4')}}
+            </section>
+        @endif
+    </section>
 
 </section>
 @endsection

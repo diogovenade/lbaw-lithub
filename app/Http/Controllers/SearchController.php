@@ -25,12 +25,12 @@ class SearchController extends Controller
         if ($type === 'Books')
         {
             $books = Book::searchBooks($query);
-            return view('pages.searchPage', ['books' => $books, 'type' => 'Books']);
+            return view('pages.searchPage', ['books' => $books, 'type' => 'Books', 'query' => $query]);
         }
         else if ($type === 'Authors')
         {
             $authors = Author::searchAuthors($query); 
-            return view('pages.searchPage', ['authors' => $authors, 'type' => 'Authors']);
+            return view('pages.searchPage', ['authors' => $authors, 'type' => 'Authors', 'query' => $query]);
         }
         else
         {

@@ -213,7 +213,7 @@ a.button.button-outline:hover {
   margin: 0 1em;
 }
 
-  .bookGrid{
+  .bookGrid, .searchBookGrid{
     padding: 1em 0.5em 1em 2em;
   }
 
@@ -444,4 +444,8 @@ footer a:hover {
   height: inherit;
   margin: 1em;
   width: 15em;
+}
+
+.paginationNav{
+  width: 100%;
 }

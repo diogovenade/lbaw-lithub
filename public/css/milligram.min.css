@@ -147,7 +147,7 @@ img {
 }
 
 .bookCardInfo{
-    overflow:hidden;
+    object-fit:scale-down;
 }
 
 .staticParagraph{
