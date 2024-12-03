@@ -1,9 +1,17 @@
-#bookdetails, #addBookForm {
+#bookdetails {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto; 
     gap: 20px; 
     padding: 20px;
+}
+
+#addBookForm{
+    padding: 20px;
+}
+
+#addBookForm button[type='submit']{
+    margin-top: 3em;
 }
 
 .top-section {
@@ -15,6 +23,7 @@
 .bottom-section {
     grid-column: 1 / 3;
     display: flex;
+    padding-top: 1em;
 }
 
 .bottom-left, .top-left {
@@ -62,15 +71,15 @@
     margin: 0 1em;
 }
 
-#addBookForm input{
+#addBookForm input, #sizes, .width-80 {
     width: 80%;
 }
 
-#sizes input{
-    margin-right: 1em;
+#addBookForm input[type='text']{
+    background-color: white;
 }
 
-.formDropdown, .formSelect {
+.formSelect {
     background-color: white;
     color: black;
     width: auto;
@@ -84,3 +93,14 @@
     color: #D2691E;
     font-size: 1.5em;
 }
+
+.dynamicSelect{
+    box-sizing:border-box;
+    width: 80%;
+    height: 5em;
+}
+
+.authorSection{
+    width: 80%;
+}
+

@@ -155,6 +155,16 @@ a.button:focus {
   display: flex;
 }
 
+.disp-flex-gap-2 {
+  display: flex;
+  column-gap: 1em;
+}
+
+.disp-flex-between {
+  display: flex;
+  justify-content: space-between;
+}
+
 #searchbar {
   margin: 0 1em;
   width: 90%;
@@ -222,9 +232,11 @@ a.button:focus {
     transition: all .2s ease-out, color .2s ease-out;
   }
 
-  #synopsisForm{
-    height: 15em;
+  #overviewForm{
+    height: 10em;
+    width: 80%;
     padding: 0.5em;
+    resize: none;
   }
 
   header {
@@ -413,4 +425,18 @@ footer a:hover {
 
 .paginationNav{
   width: 100%;
+}
+
+.border-box{
+  box-sizing: border-box;
+}
+
+.padd-20{
+  padding: 20px;
+}
+
+.bookFormH2{
+  margin: auto;
+  width:fit-content;
+  font-size: 3em;
 }
