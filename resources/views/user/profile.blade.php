@@ -4,46 +4,17 @@
 
 @section('content')
     <div class="profile-container">
-        <div class="profile-picture">
-            <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
-
-            <div class="profile-picture-actions">
-                <form method="POST" action="/file/upload" enctype="multipart/form-data">
-                    @csrf
-                    <input name="id" type="number" value="{{ $user->id }}" hidden>
-                    <input name="type" type="text" value="profile" hidden>
-                    <input name="file" type="file" required>
-                    <button type="submit" class="action-button">Submit</button>
-                </form>
-                <form method="POST" action="/file/remove" enctype="multipart/form-data">
-                    @csrf
-                    <input name="id" type="number" value="{{ $user->id }}" hidden>
-                    <input name="type" type="text" value="profile" hidden>
-                    <button type="submit" class="action-button">Remove</button>
-                </form>
+        @if (session('image_success'))
+            <div class="alert alert-success" id="image-success-message">
+                {{ session('image_success') }}
             </div>
-        </div>
+        @endif
 
-        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}" enctype="multipart/form-data">
-            @csrf
-            @method('PUT')
-
-            @foreach (['name' => 'text', 'email' => 'email', 'address' => 'text'] as $field => $type)
-            <div class="profile-section">
-                <label for="{{ $field }}">{{ ucfirst($field) }}</label>
-                <input id="{{ $field }}" type="{{ $type }}" name="{{ $field }}" value="{{ $user->$field }}">
+        @if (session('image_error'))
+            <div class="alert alert-error" id="image-error-message">
+                {{ session('image_error') }}
             </div>
-            @endforeach
-
-            @foreach (['new_password' => 'password', 'new_password_confirmation' => 'password'] as $field => $type)
-            <div class="profile-section">
-                <label for="{{ $field }}">{{ ucwords(str_replace('_', ' ', $field)) }}</label>
-                <input id="{{ $field }}" type="{{ $type }}" name="{{ $field }}">
-            </div>
-            @endforeach
-
-            <button type="submit">Save Changes</button>
-        </form>
+        @endif
 
         @foreach (['success' => 'alert-success', 'new_password' => 'alert-error'] as $type => $class)
         @if (session($type) || $errors->has($type))
@@ -54,6 +25,72 @@
         @endforeach
 
         <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
+
+        <div class="profile-picture">
+            <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+            <button type="button" class="btn btn-primary" id="change-picture-btn">Change Picture</button>
+        </div>
+
+        <div id="profilePictureModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Change Profile Picture</h2>
+                <div class="modal-profile-picture">
+                    <img id="modal-profile-image" src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+                </div>
+                <form method="POST" action="/file/upload" enctype="multipart/form-data" class="modal-form">
+                    @csrf
+                    <input name="id" type="number" value="{{ $user->id }}" hidden>
+                    <input name="type" type="text" value="profile" hidden>
+                    <input id="profile-picture-input" name="file" type="file" required>
+                    <div class="modal-buttons">
+                        <button type="submit" class="action-button">Submit</button>
+                    </div>
+                </form>
+                @if ($user->profile_picture)
+                <form method="POST" action="/file/remove" enctype="multipart/form-data" class="modal-form">
+                    @csrf
+                    <input name="id" type="number" value="{{ $user->id }}" hidden>
+                    <input name="type" type="text" value="profile" hidden>
+                    <div class="modal-buttons">
+                        <button type="submit" class="action-button">Remove</button>
+                    </div>
+                </form>
+                @endif
+            </div>
+        </div>
+
+        <form id="profile-form" method="POST" action="{{ route('user.update', $user->id) }}" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+
+            <div class="profile-section">
+                <label for="name">Name <span style="color: red;">*</span></label>
+                <input id="name" type="text" name="name" value="{{ $user->name }}" placeholder="Enter your name" required>
+            </div>
+
+            <div class="profile-section">
+                <label for="email">Email <span style="color: red;">*</span></label>
+                <input id="email" type="email" name="email" value="{{ $user->email }}" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="profile-section">
+                <label for="address">Address</label>
+                <input id="address" type="text" name="address" value="{{ $user->address }}" placeholder="Enter your address">
+            </div>
+
+            <div class="profile-section">
+                <label for="new_password">New Password</label>
+                <input id="new_password" type="password" name="new_password" placeholder="Change your password">
+            </div>
+
+            <div class="profile-section">
+                <label for="confirm_new_password">Confirm New Password</label>
+                <input id="confirm_new_password" type="password" name="new_password_confirmation" placeholder="Confirm new password">
+            </div>
+
+            <button type="submit">Save Changes</button>
+        </form>
     </div>
 
     <div class="purchase-history">
