@@ -54,9 +54,10 @@
                                 <span>Admin</span>
                             </a>
                         @else
-                            <a class="button iconButton" href="{{route('cart.view')}}">
+                            <a class="button iconButton" href="{{ route('cart.view') }}" style="position: relative;">
                                 <i class="fa-solid fa-cart-shopping fa-lg"></i>
                                 <span>Cart</span>
+                                <span id="cart-count" class="circle-badge">0</span>
                             </a>
                             <a class="button iconButton" href="#">
                                 <i class="fa-solid fa-heart fa-lg"></i>

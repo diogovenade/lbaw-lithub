@@ -64,6 +64,12 @@ class CartItemController extends Controller
         return response()->json(['success' => true]);
     }
 
+    public function cartItemCount()
+    {   
+    $count = CartItem::where('user_id', Auth::id())->sum('quantity');
+    return response()->json(['count' => $count]);
+    }
+
     public function checkout(Request $request)
     {
         $request->validate([
@@ -120,4 +126,5 @@ class CartItemController extends Controller
 
         return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
     }
+    
 }

@@ -440,3 +440,19 @@ footer a:hover {
   width:fit-content;
   font-size: 3em;
 }
+
+.circle-badge {
+  display: inline-flex; /* Use flexbox for centering */
+  justify-content: center; /* Horizontally center the text */
+  align-items: center; /* Vertically center the text */
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 2em; /* Smaller width */
+  height: 2em; /* Smaller height */
+  font-size: 1em; /* Adjust font size to make the text fit */
+  line-height: 2em; /* Match line-height to height for proper vertical centering */
+  vertical-align: middle; /* Align with the middle of the surrounding content */
+  margin-left: 5px;
+  text-align: center; /* Ensure text is centered horizontally */
+}

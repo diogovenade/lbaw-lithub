@@ -102,6 +102,7 @@ Route::controller(AuthorController::class)->group(function () {
 // Cart
 Route::controller(CartItemController::class)->group(function () {
     Route::get('/cart', 'view')->name('cart.view');
+    Route::get('/cart/count', [CartItemController::class, 'cartItemCount'])->name('cart.count');
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
