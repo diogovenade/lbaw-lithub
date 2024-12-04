@@ -28,21 +28,33 @@
 
         <div class="profile-picture">
             <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+            <button type="button" class="btn btn-primary" id="change-picture-btn">Change Picture</button>
+        </div>
 
-            <div class="profile-picture-actions">
-                <form method="POST" action="/file/upload" enctype="multipart/form-data">
+        <div id="profilePictureModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Change Profile Picture</h2>
+                <div class="modal-profile-picture">
+                    <img id="modal-profile-image" src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+                </div>
+                <form method="POST" action="/file/upload" enctype="multipart/form-data" class="modal-form">
                     @csrf
                     <input name="id" type="number" value="{{ $user->id }}" hidden>
                     <input name="type" type="text" value="profile" hidden>
-                    <input name="file" type="file" required>
-                    <button type="submit" class="action-button">Submit</button>
+                    <input id="profile-picture-input" name="file" type="file" required>
+                    <div class="modal-buttons">
+                        <button type="submit" class="action-button">Submit</button>
+                    </div>
                 </form>
                 @if ($user->profile_picture)
-                <form method="POST" action="/file/remove" enctype="multipart/form-data">
+                <form method="POST" action="/file/remove" enctype="multipart/form-data" class="modal-form">
                     @csrf
                     <input name="id" type="number" value="{{ $user->id }}" hidden>
                     <input name="type" type="text" value="profile" hidden>
-                    <button type="submit" class="action-button">Remove</button>
+                    <div class="modal-buttons">
+                        <button type="submit" class="action-button">Remove</button>
+                    </div>
                 </form>
                 @endif
             </div>

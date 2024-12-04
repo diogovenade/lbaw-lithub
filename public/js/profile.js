@@ -62,6 +62,16 @@ function hideImageErrorMessage() {
     }
 }
 
+function resetModalContent() {
+    const profilePictureInput = document.getElementById('profile-picture-input');
+    const modalProfileImage = document.getElementById('modal-profile-image');
+
+    profilePictureInput.value = '';
+
+    modalProfileImage.src = modalProfileImage.getAttribute('data-original-src');
+}
+
+
 function initializeProfilePage() {
     hideSuccessMessage();
     hidePasswordErrorMessage();
@@ -69,6 +79,42 @@ function initializeProfilePage() {
     hideImageSuccessMessage();
     hideImageErrorMessage();
     setupFormValidation();
+
+    const profilePictureInput = document.getElementById('profile-picture-input');
+    const modalProfileImage = document.getElementById('modal-profile-image');
+
+    modalProfileImage.setAttribute('data-original-src', modalProfileImage.src);
+
+    profilePictureInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                modalProfileImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    var modal = document.getElementById("profilePictureModal");
+    var btn = document.getElementById("change-picture-btn");
+    var span = document.getElementsByClassName("close")[0];
+
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+    span.onclick = function() {
+        modal.style.display = "none";
+        resetModalContent();
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+            resetModalContent();
+        }
+    }
 }
 
 document.addEventListener('DOMContentLoaded', initializeProfilePage);
