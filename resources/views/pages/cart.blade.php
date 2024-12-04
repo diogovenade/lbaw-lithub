@@ -86,7 +86,7 @@
                 @csrf
                 <div class="checkout-details mb-3">
                     <label for="address">Shipping Address:</label>
-                    <input type="text" id="address" name="address" class="form-control" required>
+                    <input type="text" id="address" name="address" class="form-control" value="{{ $user->address }}" required>
 
                     <label for="zip_code" class="mt-3">Zip Code:</label>
                     <input type="text" id="zip_code" name="zip_code" class="form-control" required>

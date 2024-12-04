@@ -14,7 +14,8 @@ class CartItemController extends Controller
     public function view()
     {
         $cart = CartItem::where('user_id', Auth::id())->with('book')->get();
-        return view('pages.cart', compact('cart'));
+        $user = Auth::user();
+        return view('pages.cart', compact('cart', 'user'));
     }
 
     public function add(Request $request)
