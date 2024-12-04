@@ -56,9 +56,6 @@ footer *{
 }
 
 .wrapperBookGrid{
-    height: 100vh;
-    overflow-x:hidden;
-    overflow-y: auto;
     width: 100%;
     background: antiquewhite;
     display: flex;
