@@ -44,10 +44,30 @@ function setupFormValidation() {
     }
 }
 
+function hideImageSuccessMessage() {
+    const imageSuccessMessage = document.getElementById('image-success-message');
+    if (imageSuccessMessage) {
+        setTimeout(() => {
+            imageSuccessMessage.style.display = 'none';
+        }, 5000);
+    }
+}
+
+function hideImageErrorMessage() {
+    const imageErrorMessage = document.getElementById('image-error-message');
+    if (imageErrorMessage) {
+        setTimeout(() => {
+            imageErrorMessage.style.display = 'none';
+        }, 5000);
+    }
+}
+
 function initializeProfilePage() {
     hideSuccessMessage();
     hidePasswordErrorMessage();
     hidePasswordMismatchError();
+    hideImageSuccessMessage();
+    hideImageErrorMessage();
     setupFormValidation();
 }
 
