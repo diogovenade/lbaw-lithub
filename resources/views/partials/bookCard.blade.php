@@ -9,7 +9,7 @@
     </a>
     <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">
         <div id="bookPriceWrapper" >
-            <p class="bookCardInfo">{{$book->price}}€</p>
+            <p class="bookCardInfo align-text-right">{{$book->price}}€</p>
         </div>
     </a>
 </article>

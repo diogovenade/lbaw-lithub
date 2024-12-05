@@ -41,7 +41,7 @@ class Author extends Model
 
         return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query])
-            ->get();
+            ->paginate(20);
     }
 
     /**

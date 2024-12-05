@@ -440,3 +440,7 @@ footer a:hover {
   width:fit-content;
   font-size: 3em;
 }
+
+.text-emphasis{
+  font-size: x-large;
+}

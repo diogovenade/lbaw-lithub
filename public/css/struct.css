@@ -86,8 +86,8 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     grid-template-rows: 1fr 3em 2em;
 }
 
-.bookCardInfo {
-    height: 400px;
+.align-text-right{
+    text-align: right;
 }
 
 #bookPriceWrapper .bookCardInfo {
