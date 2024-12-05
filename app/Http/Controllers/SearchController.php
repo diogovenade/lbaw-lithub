@@ -45,7 +45,7 @@ class SearchController extends Controller
             return redirect('/');
         }
         $users = User::searchUsers($query);
-        return view('pages.searchUsersPage', ['users' => $users]);
+        return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
 
     }
 }

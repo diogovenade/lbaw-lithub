@@ -10,9 +10,13 @@
             <input name="query" type="text" placeholder="Enter username or email" required>
             <button type="submit">Search</button>
         </form>
-        <section class="userGrid">
-            @each('partials.userCard', $users, 'user')
-        </section>
+        @if(!$users->isEmpty())
+            <section class="userGrid">
+                @each('partials.userCard', $users, 'user')
+            </section>
+        @elseif ($query !== "" )
+            @include('partials.searchNotFound', ['message'=>'No Users found for "'. $query . '"'])
+        @endif
     </div>
 </section>
 @endsection
