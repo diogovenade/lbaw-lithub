@@ -3,7 +3,7 @@
 @section('content')
 
 <section class="sidebarPage withHeader">
-    @include ('partials.sidebar')
+    <!-- @include ('partials.sidebar') -->
     <div class="wrapperBookGrid">
         <section class="bookGrid">
             @each('partials.bookCard', $books, 'book')

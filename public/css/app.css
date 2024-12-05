@@ -132,7 +132,7 @@ a.button:focus {
 }
 
 .alert {
-  margin-top: 15px;
+  margin-bottom: 15px;
   padding: 10px;
   border-radius: 5px;
   font-size: 14px;
@@ -149,6 +149,81 @@ a.button:focus {
   background-color: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal-profile-picture {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.modal-profile-picture img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 30%;
+  margin-top: 10px;
+}
+
+.modal-buttons .action-button {
+  margin: 0 5px;
+  flex: 1;
+  text-align: center;
+}
+
+.modal-form input[type="file"] {
+  align-self: flex-start;
 }
 
 .disp-flex {
@@ -453,4 +528,18 @@ footer a:hover {
   background: transparent;
   height: auto;
   padding: 0;
+.circle-badge {
+  display: inline-flex; /* Use flexbox for centering */
+  justify-content: center; /* Horizontally center the text */
+  align-items: center; /* Vertically center the text */
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 2em; /* Smaller width */
+  height: 2em; /* Smaller height */
+  font-size: 1em; /* Adjust font size to make the text fit */
+  line-height: 2em; /* Match line-height to height for proper vertical centering */
+  vertical-align: middle; /* Align with the middle of the surrounding content */
+  margin-left: 5px;
+  text-align: center; /* Ensure text is centered horizontally */
 }

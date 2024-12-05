@@ -62,6 +62,10 @@ class FileController extends Controller
         $type = $request->type;
         $id = $request->id;
         $extension = $file->getClientOriginalExtension();
+
+        if (!in_array($extension, ['jpg', 'jpeg', 'png', 'gif'])) {
+            return redirect()->back()->with('image_error', 'Invalid file format. Only jpg, jpeg, png, and gif are allowed.');
+        }
     
         // Hashing
         $fileName = $file->hashName(); // generate a random unique id
@@ -73,6 +77,7 @@ class FileController extends Controller
             $user = User::find($id);
             $user->profile_picture = $fileName;
             $user->save();
+            return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
         }
 
         return redirect()->back();
@@ -89,6 +94,7 @@ class FileController extends Controller
             }
             $user->profile_picture = null;
             $user->save();
+            return redirect()->back()->with('image_success', 'Profile picture removed successfully.');
         }
     
         return redirect()->back();

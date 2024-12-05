@@ -1,12 +1,12 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const addToCartButton = document.querySelector('#add-to-cart-button');
 
     if (addToCartButton) {
-        addToCartButton.addEventListener('click', function(event) {
-            event.preventDefault(); 
+        addToCartButton.addEventListener('click', function (event) {
+            event.preventDefault();
 
             const bookId = this.dataset.bookId;
-            const isLoggedIn = this.dataset.isLoggedIn === '1'; 
+            const isLoggedIn = this.dataset.isLoggedIn === '1';
 
             if (!isLoggedIn) {
                 window.location.href = '/login';
@@ -24,7 +24,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 })
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message);
+                    if (data.success) {
+                        alert(data.message);
+                        updateCartCount();  // Dynamically update cart count and apply proper styling
+                    } else {
+                        alert(data.message || 'Failed to add book to cart.');
+                    }
                 })
                 .catch(error => {
                     console.error('Error:', error);
@@ -33,4 +38,35 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+    // Function to update cart count dynamically
+    function updateCartCount() {
+        fetch('/cart/count', {
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                // Update the text content to reflect the current cart count
+                cartCountElement.textContent = data.count;
+                
+                // Apply the CSS for the circle badge if there are items in the cart
+                if (data.count > 0) {
+                    cartCountElement.classList.add('circle-badge');
+                    cartCountElement.style.display = 'inline-block'; // Ensure the cart is visible
+                } else {
+                    cartCountElement.classList.remove('circle-badge');
+                    cartCountElement.style.display = 'none'; // Hide the cart count if empty
+                }
+            }
+        })
+        .catch(error => console.error('Error updating cart count:', error));
+    }
+
+    // Initialize the cart count on page load (in case there are items already in the cart)
+    updateCartCount();
 });

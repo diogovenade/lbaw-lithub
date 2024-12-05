@@ -6,10 +6,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const cartItemId = row.dataset.id;
             const quantityElement = row.querySelector('.quantity');
             const priceElement = row.querySelector('td:nth-child(4)');
-            const price = parseFloat(priceElement.dataset.price); // Get price from data attribute
+            const price = parseFloat(priceElement.dataset.price);
 
             let quantity = parseInt(quantityElement.textContent);
-            if (isNaN(quantity)) quantity = 1; // Default to 1 if invalid
+            if (isNaN(quantity)) quantity = 1;
 
             const action = this.classList.contains('quantity-increment') ? 'increment' : 'decrement';
 
@@ -35,18 +35,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 body: JSON.stringify({ quantity })
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    updateTotal(); // Recalculate the total price after the update
-                } else {
-                    alert(data.message || 'Failed to update quantity');
-                }
-            })
-            .catch(error => {
-                console.error('Error updating quantity:', error);
-                alert('An error occurred while updating the cart.');
-            });
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateTotal(); // Recalculate the total price
+                        updateCartCount(); // Update the cart count in the header
+                    } else {
+                        alert(data.message || 'Failed to update quantity');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error updating quantity:', error);
+                    alert('An error occurred while updating the cart.');
+                });
         });
     });
 
@@ -63,19 +64,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                 }
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    row.remove(); // Remove the row from the table
-                    updateTotal(); // Recalculate total
-                } else {
-                    alert(data.message || 'Failed to remove item');
-                }
-            })
-            .catch(error => {
-                console.error('Error removing item:', error);
-                alert('An error occurred while removing the item.');
-            });
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        row.remove(); // Remove the row from the table
+                        updateTotal(); // Recalculate total
+                        updateCartCount(); // Update the cart count in the header
+                    } else {
+                        alert(data.message || 'Failed to remove item');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error removing item:', error);
+                    alert('An error occurred while removing the item.');
+                });
         });
     });
 
@@ -91,6 +93,30 @@ document.addEventListener('DOMContentLoaded', function () {
                 total += itemTotal;
             }
         });
-        document.querySelector('tfoot tr td:last-child').textContent = `$${total.toFixed(2)}`;
+        const totalElement = document.querySelector('tfoot tr td:last-child');
+        totalElement.innerHTML = `<strong>$${total.toFixed(2)}</strong>`;
     }
+
+    // Update Cart Item Count in Header
+    function updateCartCount() {
+        fetch('/cart/count', {
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                const count = data.count;
+                cartCountElement.textContent = count > 99 ? '+99' : count;
+                cartCountElement.style.display = count > 0 ? 'inline-flex' : 'none';
+            }
+        })
+        .catch(error => console.error('Error updating cart count:', error));
+    }
+
+    // Initial Load: Update Cart Count
+    updateCartCount();
 });
