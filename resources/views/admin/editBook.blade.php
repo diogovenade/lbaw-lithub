@@ -8,11 +8,11 @@
     {{ csrf_field() }}
     <input type="hidden" name="book_id" value="{{$book->id}}">
 <section id="mainBookInformation" class="top-section">
-    <label id="coverUpload" class="top-left">
+    <label id="coverUpload" class="book-form-top-right">
         <input type="file" id="coverImg" name="cover" accept=".jpg">
         <p>If you don't want to change the image leave blank</p>
     </label>
-    <section class="top-right">
+    <section class="book-form-top-left">
         <h3>Title:</h3>
         <input type="text" name="title" value="{{$book->title}}" required>
 

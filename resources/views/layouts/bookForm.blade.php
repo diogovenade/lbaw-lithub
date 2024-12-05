@@ -16,8 +16,8 @@
     @endif
     {{ csrf_field() }}
     <section id="mainBookInformation" class="top-section">
-        @yield('top-right')
         @yield('top-left')
+        @yield('top-right')
     </section>
     <section id="extraBookInformation" class="bottom-section">
         @yield('bottom-left')

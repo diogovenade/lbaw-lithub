@@ -14,7 +14,7 @@ class UserPolicy
         return $user->is_admin;
     }
 
-    public function addBook(User $user): bool
+    public function manageBook(User $user): bool
     {
         return $user->is_admin;
     }

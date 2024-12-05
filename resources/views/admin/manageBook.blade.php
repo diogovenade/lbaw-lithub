@@ -1,10 +1,10 @@
 @extends('layouts.bookForm')
 
-    @section('top-right')
+    @section('top-left')
         @if (isset($book))
             <input type="hidden" name="book_id" value="{{$book->id}}">
         @endif
-        <section class="top-right border-box">
+        <section class="book-form-top-left border-box">
             <h3>Title:</h3>
             <input type="text" name="title" class="border-box" value="{{$book->title ?? ''}}" required>
 
@@ -21,8 +21,8 @@
         </section>
     @endsection
 
-    @section('top-left')
-        <label id="coverUpload" class="top-left">
+    @section('top-right')
+        <label id="coverUpload" class="book-form-top-right">
             @if (isset($book))
                 <input type="file" id="coverImg" name="cover" accept=".jpg">
                 <label>If you don't want to change the image leave this field blank</label>

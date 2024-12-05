@@ -76,8 +76,8 @@ Route::controller(SearchController::class)->group(function () {
  
 // Admin
 Route::controller(UserController::class)->group(function () {
-    Route::get('/addBook', 'showAddBookForm')->name('AddBookForm');
-    Route::get('/editBook/{id}', 'showAddBookForm')->name('EditBookForm');
+    Route::get('/addBook', 'showManageBookForm')->name('AddBookForm');
+    Route::get('/editBook/{id}', 'showManageBookForm')->name('EditBookForm');
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
     Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');

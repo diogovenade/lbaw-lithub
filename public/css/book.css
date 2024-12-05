@@ -26,11 +26,11 @@
     padding-top: 1em;
 }
 
-.bottom-left, .top-left {
+.bottom-left, .top-left, .book-form-top-right {
     flex: 1; 
 }
 
-.top-left {
+.top-left, .book-form-top-right{
     display:flex;
     flex-direction: column;
     justify-content: center;
@@ -41,7 +41,7 @@
     border-bottom: 2px solid #ccc;
 }
 
-.bottom-right, .top-right {
+.bottom-right, .top-right, .book-form-top-left {
     flex: 2;
 }
 

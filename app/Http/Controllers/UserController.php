@@ -92,9 +92,9 @@ class UserController extends Controller
         }
     }
 
-    public function showAddBookForm(Int $id = null)
+    public function showManageBookForm(Int $id = null)
     {
-        $this->authorize('addBook', Auth::user());
+        $this->authorize('manageBook', Auth::user());
         $book = null;
         if (isset($id))
         {
@@ -104,23 +104,7 @@ class UserController extends Controller
         $bindingOptions  = EnumHelper::getBinding();
         $languageOptions = EnumHelper::getLanguge();
         $genresOptions   = Category::genres();
-        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions','book'));
-    }
-
-    public function showEditBookForm(Request $request, $id)
-    {
-        
-
-        if (!Auth::check() || !Auth::user()->is_admin || !Book::where('id', $id)->exists()){
-            return redirect('/');
-        }
-
-        $book = Book::findOrFail($id);
-        $editorOptions   = Publisher::publishers();
-        $bindingOptions  = EnumHelper::getBinding();
-        $languageOptions = EnumHelper::getLanguge();
-        $genresOptions   = Category::genres();
-        return view('admin.addBook', compact('book','bindingOptions','editorOptions','languageOptions','genresOptions'));
+        return view('admin.manageBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions','book'));
     }
 
     public function deleteUser(Request $request, $id)
