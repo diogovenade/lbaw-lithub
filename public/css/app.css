@@ -528,18 +528,26 @@ footer a:hover {
   background: transparent;
   height: auto;
   padding: 0;
+}
+
 .circle-badge {
-  display: inline-flex; /* Use flexbox for centering */
-  justify-content: center; /* Horizontally center the text */
-  align-items: center; /* Vertically center the text */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   background: red;
   color: white;
   border-radius: 50%;
-  width: 2em; /* Smaller width */
-  height: 2em; /* Smaller height */
-  font-size: 1em; /* Adjust font size to make the text fit */
-  line-height: 2em; /* Match line-height to height for proper vertical centering */
-  vertical-align: middle; /* Align with the middle of the surrounding content */
+  width: 2em;
+  height: 2em;
+  font-size: 1em;
+  line-height: 2em;
+  vertical-align: middle;
   margin-left: 5px;
-  text-align: center; /* Ensure text is centered horizontally */
+  text-align: center;
+}
+
+.bookCard img.bookCardInfo {
+  width: 250px;
+  height: 450px;
+  object-fit: contain;
 }
