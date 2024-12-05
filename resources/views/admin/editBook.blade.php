@@ -88,7 +88,7 @@
     </section>
     <section class="bottom-right">
         <h3>Overview:</h3>
-        <textarea name="synopsis" id="overviewForm" required>{{$book->synopsis}}</textarea>
+        <textarea name="synopsis" id="overviewForm" required value = >{{$book->synopsis}}</textarea>
     </section>
 
 </section>

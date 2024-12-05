@@ -12,7 +12,7 @@ class CategoryController extends Controller
 
         $genre = $request->input('genre');
         $selected = explode(",", $request->input('selected'));
-        $genres = Category::where('name', 'like', '%' . $genre . '%');
+        $genres = Category::where('name', 'ilike', '%' . $genre . '%');
         if (isset($selected)  && !empty($request->input('selected')))
         {
             $genres->orWhereIn('id',$selected);

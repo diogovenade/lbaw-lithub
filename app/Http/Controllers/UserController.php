@@ -92,15 +92,19 @@ class UserController extends Controller
         }
     }
 
-    public function showAddBookForm()
+    public function showAddBookForm(Int $id = null)
     {
         $this->authorize('addBook', Auth::user());
-
+        $book = null;
+        if (isset($id))
+        {
+            $book = Book::findOrFail($id);
+        }
         $editorOptions   = Publisher::publishers();
         $bindingOptions  = EnumHelper::getBinding();
         $languageOptions = EnumHelper::getLanguge();
         $genresOptions   = Category::genres();
-        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions'));
+        return view('admin.addBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions','book'));
     }
 
     public function showEditBookForm(Request $request, $id)
@@ -116,7 +120,7 @@ class UserController extends Controller
         $bindingOptions  = EnumHelper::getBinding();
         $languageOptions = EnumHelper::getLanguge();
         $genresOptions   = Category::genres();
-        return view('admin.editBook', compact('book','bindingOptions','editorOptions','languageOptions','genresOptions'));
+        return view('admin.addBook', compact('book','bindingOptions','editorOptions','languageOptions','genresOptions'));
     }
 
     public function deleteUser(Request $request, $id)

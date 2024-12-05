@@ -10,7 +10,7 @@ class AuthorController extends Controller
 
         $authorName = $request->input('author');
         $selected = explode(",", $request->input('selected'));
-        $authors = Author::where('name', 'like', '%' . $authorName . '%');
+        $authors = Author::where('name', 'ilike', '%' . $authorName . '%');
         if (isset($selected)  && !empty($request->input('selected')))
         {
             $authors->orWhereIn('id',$selected);

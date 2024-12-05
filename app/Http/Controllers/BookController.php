@@ -14,14 +14,13 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
-
         if (!Auth::check() || !Auth::user()->is_admin ){ //Not authenticated or an average user
             return view('pages.book', compact('book', 'avgRating'));
         }
         else
         {
+            $this->authorize('editBook',$book);
             return redirect(route('EditBookForm',['id' => $id]));
-            
         }
     }
 
@@ -44,18 +43,22 @@ class BookController extends Controller
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
         ]);
+
+
         $existingBook = Book::where('isbn', $request->isbn)
                             ->where('id', '!=', intval($request->book_id))
                             ->first();
         if ($existingBook) {
-            return redirect()->route('mainpage')
+            return redirect()->route('EditBookForm',['id' => $request->id])
                 ->with('error', 'A book with the same ISBN already exists.');
         }
+
+        $book = Book::findOrFail($request->book_id);
+        $this->authorize('editBook',$book);
 
         DB::beginTransaction();
         try{
 
-        $book = Book::findOrFail($request->book_id);
 
         //Delete previous image isbn
         if ($book->isbn != $request->isbn)
@@ -95,13 +98,11 @@ class BookController extends Controller
             $coverFile->move(public_path() . '/images/covers/', $request->isbn . '.jpg');
         }
         return redirect('/')
-                ->with('success', 'You have successfully added a new book!');
+                ->with('success', 'You have successfully Edited a book!');
     }catch(\Exception $e) {
         DB::rollBack();
-        \Log::error('Error updating book: ', ['message' => $e->getMessage()]);
-
-        return redirect('/')
-            ->with('error', 'An error occurred while updating the book.');
+        return redirect('/') //$e->getMessage
+            ->with('err or', 'An error occurred while updating the book.');
     }
     }
 

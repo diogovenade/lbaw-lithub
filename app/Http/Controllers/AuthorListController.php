@@ -16,7 +16,7 @@ class AuthorListController extends Controller
     // Filter authors by the first letter of their name
     public function filterByLetter($letter) {
         // Find authors whose name starts with the given letter (case insensitive)
-        $authors = Author::where('name', 'like', $letter . '%')->get();
+        $authors = Author::where('name', 'ilike', $letter . '%')->get();
         return view('pages.authorlist', compact('authors'));
     }
 }

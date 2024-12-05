@@ -6,11 +6,11 @@
     padding: 20px;
 }
 
-#addBookForm{
+#bookForm{
     padding: 20px;
 }
 
-#addBookForm button[type='submit']{
+#bookForm button[type='submit']{
     margin-top: 3em;
 }
 
@@ -31,7 +31,9 @@
 }
 
 .top-left {
-    display: flex; align-items: center; justify-content: center;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .top-section {
@@ -71,11 +73,11 @@
     margin: 0 1em;
 }
 
-#addBookForm input, #sizes, .width-80 {
+#bookForm input, #sizes, .width-80 {
     width: 80%;
 }
 
-#addBookForm input[type='text']{
+#bookForm input[type='text']{
     background-color: white;
 }
 
