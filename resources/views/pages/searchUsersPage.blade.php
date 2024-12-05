@@ -4,7 +4,7 @@
 @section('content')
 <section class="sidebarPage fullHeight withHeader">
     @include('partials.sidebar')
-    <div class="searchUser">
+    <div class="searchUser border-box">
         <h3>Search User:</h3>
         <form action="{{ route('searchUsers') }}" method="GET" class="search-form">
             <input name="query" type="text" placeholder="Enter username or email" required>

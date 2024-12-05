@@ -5,10 +5,10 @@
     @if ($orders->isEmpty())
         @include('partials.searchNotFound', ['message'=>$desiredUser->name . ' has no Active Orders'])
     @else
-        <h3>Current Orders for: {{$desiredUser->name}} </h3>
+        <h3 class="align-text-center">Current Orders for: {{$desiredUser->name}} </h3>
         <section>
             @foreach ($orders as $order)
-            <form method='POST' action="{{route('order.active.update')}}">
+            <form method='POST' action="{{route('order.active.update')}}" class="margin-btm-7">
                 {{ csrf_field() }}
                 <input type="hidden" name='orderId' value='{{$order->id}}'>
                 @include('partials.orderTable',['order'=>$order])
@@ -27,5 +27,4 @@
         </section>
     @endif
 </div>
-@include ('partials.footer')
 @endsection

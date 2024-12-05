@@ -2,8 +2,8 @@ body {
   background-color: antiquewhite;
   color: #000000;
   margin: 0;
-  height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
   .fullHeight{
@@ -357,7 +357,7 @@ footer a:hover {
 }
 
 .searchUser {
-  margin: 2em;
+  padding: 2em;
 }
 
 .search-form input {
@@ -443,4 +443,8 @@ footer a:hover {
 
 .text-emphasis{
   font-size: x-large;
+}
+
+.margin-btm-7{
+  margin-bottom: 7em;
 }

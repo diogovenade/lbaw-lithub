@@ -76,7 +76,7 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
   
 .appPage{
     display: grid;
-    grid-template-rows: auto auto 6em;
+    grid-template-rows: auto auto;
 }
 
 .bookCard{
@@ -88,6 +88,10 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 
 .align-text-right{
     text-align: right;
+}
+
+.align-text-center{
+    text-align: center;
 }
 
 #bookPriceWrapper .bookCardInfo {
@@ -147,4 +151,9 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 
 .full-width{
     width: 100%;
+}
+
+.withHeader > *{
+    height: calc(100vh - 5.5em);
+    
 }
