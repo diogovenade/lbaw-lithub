@@ -448,3 +448,9 @@ footer a:hover {
 .margin-btm-7{
   margin-bottom: 7em;
 }
+
+.adminOptions{
+  background: transparent;
+  height: auto;
+  padding: 0;
+}

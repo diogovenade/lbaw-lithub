@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-
+<header class="adminOptions">F</header>
 <script src="{{ url('js/liveSearch.js') }}" defer></script>
 
 <link href="{{ url('css/book.css') }}" rel="stylesheet">
