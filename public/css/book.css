@@ -41,7 +41,6 @@
     display: inline-block;
     font-size: 1.5em;
     color: #ffd700;
-    cursor: pointer;
 }
 
 .star-rating .star {
@@ -86,8 +85,8 @@
 }
 
 .write-review {
-    background-color: #fdf7e3; /* Light beige background for a softer look */
-    border: 1px solid #ccc; /* Subtle border to separate from the rest of the page */
+    background-color: #fdf7e3;
+    border: 1px solid #ccc;
     padding: 20px;
     margin-top: 20px;
     border-radius: 10px;
@@ -117,6 +116,7 @@
     background-color: #fff;
     color: #000;
     box-sizing: border-box;
+    resize: none;
 }
 
 .reviews {
@@ -177,4 +177,7 @@
     border-radius: 5px;
     background-color: #fff;
     color: #000;
+    box-sizing: border-box;
+    resize: none;
 }
+

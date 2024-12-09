@@ -81,28 +81,30 @@
                             @endfor
                         </span>
                     </p>
-                    <p> {{ $review->user->name }} | {{ $review->date }}</p>
+                    <p> {{ $review->user->name }} | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}</p>
                 </div>
                 <p class="review-comment">{{ $review->comment }}</p>
                 @if (Auth::check() && Auth::id() == $review->user_id)
                     <form method="POST" action="{{ route('reviews.delete', $review->id) }}" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
                     </form>
                     <button type="button" class="edit-button" data-review-id="{{ $review->id }}">Edit</button>
+                    
                     <form method="POST" action="{{ route('reviews.update', $review->id) }}" class="edit-form">
                         @csrf
                         @method('PUT')
                         <label for="rating">Rating:</label>
                         <select name="rating" id="rating" required>
                             @for ($i = 1; $i <= 5; $i++)
-                                <option value="{{ $i }}" {{ $i == $review->rating ? 'selected' : '' }}>{{ $i }}</option>
+                            <option value="{{ $i }}" {{ $i == $review->rating ? 'selected' : '' }}>{{ $i }}</option>
                             @endfor
                         </select>
                         <label for="comment">Comment:</label>
-                        <textarea name="comment" rows="4" required>{{ $review->comment }}</textarea>
-                        <button type="submit">Submit</button>
+                            <textarea name="comment" rows="4" required>{{ $review->comment }}</textarea>
+                            <button type="submit">Submit</button>
+                            <button type="button" class="cancel-button">Cancel</button>
                     </form>
                 @endif
             </div>

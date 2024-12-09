@@ -48,6 +48,7 @@ class ReviewController extends Controller
             $review->update([
                 'comment' => $request->comment,
                 'rating' => $request->rating,
+                'date' => now(),
             ]);
 
             return redirect()->back()->with('success', 'Review updated successfully!');
