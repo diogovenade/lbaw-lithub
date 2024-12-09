@@ -91,7 +91,7 @@
                         <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
                     </form>
                     <button type="button" class="edit-button" data-review-id="{{ $review->id }}">Edit</button>
-                    <form method="POST" action="{{ route('reviews.update', $review->id) }}" style="display:none;" class="edit-form">
+                    <form method="POST" action="{{ route('reviews.update', $review->id) }}" class="edit-form">
                         @csrf
                         @method('PUT')
                         <label for="rating">Rating:</label>
@@ -100,7 +100,8 @@
                                 <option value="{{ $i }}" {{ $i == $review->rating ? 'selected' : '' }}>{{ $i }}</option>
                             @endfor
                         </select>
-                        <textarea name="comment" rows="4">{{ $review->comment }}</textarea>
+                        <label for="comment">Comment:</label>
+                        <textarea name="comment" rows="4" required>{{ $review->comment }}</textarea>
                         <button type="submit">Submit</button>
                     </form>
                 @endif
