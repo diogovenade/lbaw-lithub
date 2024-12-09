@@ -66,7 +66,7 @@
 
     @if ($book->reviews->isNotEmpty())
         <div class="reviews">
-            <h3>Reviews:</h3>
+            <h3>Reviews</h3>
             @foreach ($book->reviews as $review)
             <div class ="single_review" data-review-id="{{ $review->id }}">
                 <div class="review_info">
@@ -110,24 +110,35 @@
             </div>
             @endforeach
         </div>
+    @else
+        <div class="reviews">
+            <h3>Reviews</h3>
+            <p>No reviews yet!</p>
+            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()))
+            <button id="add-review-button">Add Review</button>
+            @endif
+        </div>
     @endif
 
     @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()))
-    <div class="write-review">
-        <h3>Write a Review:</h3>
-        <form method="POST" action="{{ route('reviews.store') }}">
-            @csrf
-            <input type="hidden" name="book_id" value="{{ $book->id }}">
-            <label for="rating">Rating:</label>
-            <select name="rating" id="rating" required>
-                @for ($i = 1; $i <= 5; $i++)
-                    <option value="{{ $i }}">{{ $i }}</option>
-                @endfor
-            </select>
-            <label for="comment">Comment:</label>
-            <textarea name="comment" id="comment" rows="4" required></textarea>
-            <button type="submit">Submit Review</button>
-        </form>
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Write a Review:</h3>
+            <form method="POST" action="{{ route('reviews.store') }}">
+                @csrf
+                <input type="hidden" name="book_id" value="{{ $book->id }}">
+                <label for="rating">Rating:</label>
+                <select name="rating" id="rating" required>
+                    @for ($i = 1; $i <= 5; $i++)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
+                <label for="comment">Comment:</label>
+                <textarea name="comment" id="comment" rows="4" required></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
     </div>
     @endif
 
