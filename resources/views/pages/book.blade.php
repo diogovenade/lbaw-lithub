@@ -6,6 +6,7 @@
 
 @push('scripts')
 <script src="{{ asset('js/book.js') }}"></script>
+<script src="{{ asset('js/review.js') }}"></script>
 @endpush
 
 @section('content')
@@ -102,7 +103,7 @@
                             @endfor
                         </select>
                         <label for="comment">Comment:</label>
-                            <textarea name="comment" rows="4" required>{{ $review->comment }}</textarea>
+                            <textarea name="comment" rows="4">{{ $review->comment }}</textarea>
                             <button type="submit">Submit</button>
                             <button type="button" class="cancel-button">Cancel</button>
                     </form>
@@ -135,7 +136,7 @@
                     @endfor
                 </select>
                 <label for="comment">Comment:</label>
-                <textarea name="comment" id="comment" rows="4" required></textarea>
+                <textarea name="comment" id="comment" rows="4"></textarea>
                 <button type="submit">Submit Review</button>
             </form>
         </div>
@@ -144,5 +145,3 @@
 
 </article>
 @endsection
-
-<script src="{{ asset('js/review.js') }}"></script>

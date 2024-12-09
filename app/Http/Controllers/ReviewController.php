@@ -13,7 +13,7 @@ class ReviewController extends Controller
         $request->validate([
             'book_id' => 'required|exists:book,id',
             'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'required|string|max:1000',
+            'comment' => 'nullable|string|max:1000',
         ]);
 
         Review::create([
@@ -41,7 +41,7 @@ class ReviewController extends Controller
     {
         if (Auth::id() == $review->user_id) {
             $request->validate([
-                'comment' => 'required|string|max:1000',
+                'comment' => 'nullable|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',
             ]);
 
