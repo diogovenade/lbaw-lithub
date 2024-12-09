@@ -83,9 +83,35 @@
                 <p> {{ $review->user->name }} | {{ $review->date }}</p>
             </div>
             <p>{{ $review->comment }}</p>
+            @if (Auth::check() && Auth::id() == $review->user_id)
+                <form method="POST" action="{{ route('reviews.delete', $review->id) }}" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                </form>
+            @endif
         </div>
         @endforeach
     </div>
+
+    @if (Auth::check() && !Auth::user()->is_admin)
+    <div class="write-review">
+        <h3>Write a Review:</h3>
+        <form method="POST" action="{{ route('reviews.store') }}">
+            @csrf
+            <input type="hidden" name="book_id" value="{{ $book->id }}">
+            <label for="rating">Rating:</label>
+            <select name="rating" id="rating" required>
+                @for ($i = 1; $i <= 5; $i++)
+                    <option value="{{ $i }}">{{ $i }}</option>
+                @endfor
+            </select>
+            <label for="comment">Comment:</label>
+            <textarea name="comment" id="comment" rows="4" required></textarea>
+            <button type="submit">Submit Review</button>
+        </form>
+    </div>
+    @endif
 
 </article>
 @endsection

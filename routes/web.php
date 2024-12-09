@@ -17,6 +17,8 @@ use App\Http\Controllers\FileController;
 
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\AuthorListController;
+use App\Http\Controllers\ReviewController;
+
 
 
 /*
@@ -110,8 +112,12 @@ Route::controller(CartItemController::class)->group(function () {
 
 });
 
-//Order
+// Order
 Route::controller(OrderController::class)->group(function () {
     Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
 });
+
+// Reviews
+Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');

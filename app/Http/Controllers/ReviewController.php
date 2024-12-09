@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Review;
+use Illuminate\Support\Facades\Auth;
+
+class ReviewController extends Controller
+{
+    public function store(Request $request)
+    {
+        $request->validate([
+            'book_id' => 'required|exists:book,id',
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'required|string|max:1000',
+        ]);
+
+        Review::create([
+            'book_id' => $request->book_id,
+            'user_id' => Auth::id(),
+            'rating' => $request->rating,
+            'comment' => $request->comment,
+            'date' => now(),
+        ]);
+
+        return redirect()->back()->with('success', 'Review submitted successfully!');
+    }
+
+    public function delete(Review $review)
+    {
+        if (Auth::id() == $review->user_id) {
+            $review->delete();
+            return redirect()->back()->with('success', 'Review deleted successfully!');
+        }
+
+        return redirect()->back()->with('error', 'You are not authorized to delete this review.');
+    }
+}

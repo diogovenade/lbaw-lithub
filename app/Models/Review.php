@@ -17,6 +17,8 @@ class Review extends Model
         'comment',
         'date',
         'rating',
+        'user_id',
+        'book_id',
     ];
 
     public function books()
