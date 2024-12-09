@@ -36,4 +36,23 @@ class ReviewController extends Controller
 
         return redirect()->back()->with('error', 'You are not authorized to delete this review.');
     }
+
+    public function update(Request $request, Review $review)
+    {
+        if (Auth::id() == $review->user_id) {
+            $request->validate([
+                'comment' => 'required|string|max:1000',
+                'rating' => 'required|integer|min:1|max:5',
+            ]);
+
+            $review->update([
+                'comment' => $request->comment,
+                'rating' => $request->rating,
+            ]);
+
+            return redirect()->back()->with('success', 'Review updated successfully!');
+        }
+
+        return redirect()->back()->with('error', 'You are not authorized to update this review.');
+    }
 }

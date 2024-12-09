@@ -121,3 +121,4 @@ Route::controller(OrderController::class)->group(function () {
 // Reviews
 Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
 Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
+Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');

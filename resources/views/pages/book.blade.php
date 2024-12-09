@@ -64,37 +64,52 @@
         </div>
     </div>
 
-    <div class="reviews">
-        <h3>Reviews:</h3>
-        @foreach ($book->reviews as $review)
-        <div class ="single_review">
-            <div class="review_info">
-                <p>
-                    <span class="star-rating">
-                        @for ($i = 1; $i <= 5; $i++)
-                            @if ($i <= floor($review->rating))
-                                <span class="star-filled">&#9733;</span>
-                            @else
-                                <span class="star">&#9733;</span>
-                            @endif
-                        @endfor
-                    </span>
-                </p>
-                <p> {{ $review->user->name }} | {{ $review->date }}</p>
+    @if ($book->reviews->isNotEmpty())
+        <div class="reviews">
+            <h3>Reviews:</h3>
+            @foreach ($book->reviews as $review)
+            <div class ="single_review" data-review-id="{{ $review->id }}">
+                <div class="review_info">
+                    <p>
+                        <span class="star-rating">
+                            @for ($i = 1; $i <= 5; $i++)
+                                @if ($i <= floor($review->rating))
+                                    <span class="star-filled">&#9733;</span>
+                                @else
+                                    <span class="star">&#9733;</span>
+                                @endif
+                            @endfor
+                        </span>
+                    </p>
+                    <p> {{ $review->user->name }} | {{ $review->date }}</p>
+                </div>
+                <p class="review-comment">{{ $review->comment }}</p>
+                @if (Auth::check() && Auth::id() == $review->user_id)
+                    <form method="POST" action="{{ route('reviews.delete', $review->id) }}" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                    </form>
+                    <button type="button" class="edit-button" data-review-id="{{ $review->id }}">Edit</button>
+                    <form method="POST" action="{{ route('reviews.update', $review->id) }}" style="display:none;" class="edit-form">
+                        @csrf
+                        @method('PUT')
+                        <label for="rating">Rating:</label>
+                        <select name="rating" id="rating" required>
+                            @for ($i = 1; $i <= 5; $i++)
+                                <option value="{{ $i }}" {{ $i == $review->rating ? 'selected' : '' }}>{{ $i }}</option>
+                            @endfor
+                        </select>
+                        <textarea name="comment" rows="4">{{ $review->comment }}</textarea>
+                        <button type="submit">Submit</button>
+                    </form>
+                @endif
             </div>
-            <p>{{ $review->comment }}</p>
-            @if (Auth::check() && Auth::id() == $review->user_id)
-                <form method="POST" action="{{ route('reviews.delete', $review->id) }}" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
-                </form>
-            @endif
+            @endforeach
         </div>
-        @endforeach
-    </div>
+    @endif
 
-    @if (Auth::check() && !Auth::user()->is_admin)
+    @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()))
     <div class="write-review">
         <h3>Write a Review:</h3>
         <form method="POST" action="{{ route('reviews.store') }}">
@@ -115,3 +130,5 @@
 
 </article>
 @endsection
+
+<script src="{{ asset('js/review.js') }}"></script>
