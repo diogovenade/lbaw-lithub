@@ -15,25 +15,21 @@ use Illuminate\Support\Facades\Auth;
 class SearchController extends Controller
 {
     public function search(Request $request) {
-        $query  = trim($request->input('q'));
-        if ($query === '')
-        {
-            redirect('/');
+        $query = trim($request->input('q'));
+        $type = $request->input('searchType');
+        $orderBy = $request->input('orderBy', '');
+    
+        if ($query === '') {
+            return redirect('/');
         }
-        $type   = $request->input('searchType');
-
-        if ($type === 'Books')
-        {
-            $books = Book::searchBooks($query);
+    
+        if ($type === 'Books') {
+            $books = Book::searchBooks($query, $orderBy);
             return view('pages.searchPage', ['books' => $books, 'type' => 'Books', 'query' => $query]);
-        }
-        else if ($type === 'Authors')
-        {
-            $authors = Author::searchAuthors($query); 
+        } elseif ($type === 'Authors') {
+            $authors = Author::searchAuthors($query);
             return view('pages.searchPage', ['authors' => $authors, 'type' => 'Authors', 'query' => $query]);
-        }
-        else
-        {
+        } else {
             return redirect('/');
         }
     }

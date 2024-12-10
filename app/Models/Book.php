@@ -72,10 +72,33 @@ class Book extends Model
     }
 
     
-    public static function searchBooks($query)
-    {
-        return Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
-            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
-            ->paginate(20);
+    public static function searchBooks($query, $orderBy = '') {
+        $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)]);
+    
+        // Apply ordering based on the $orderBy parameter
+        switch ($orderBy) {
+            case 'price_asc':
+                $booksQuery->orderBy('price', 'asc');
+                break;
+            case 'price_desc':
+                $booksQuery->orderBy('price', 'desc');
+                break;
+            case 'title_asc':
+                $booksQuery->orderBy('title', 'asc');
+                break;
+            case 'title_desc':
+                $booksQuery->orderBy('title', 'desc');
+                break;
+            case 'pub_date_asc':
+                $booksQuery->orderBy('pub_date', 'asc');
+                break;
+            case 'pub_date_desc':
+                $booksQuery->orderBy('pub_date', 'desc');
+                break;
+            default:
+                $booksQuery->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)]);
+        }
+    
+        return $booksQuery->paginate(20);
     }
 }

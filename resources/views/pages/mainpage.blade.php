@@ -8,7 +8,7 @@
         <section class="bookGrid">
             @each('partials.bookCard', $books, 'book')
         </section>
-        {{$books->links('pagination::bootstrap-4')}}
+        {{$books->appends(['orderBy' => request('orderBy')])->links('pagination::bootstrap-4')}}
         @include ('partials.footer')
     </div>
 </section>
