@@ -109,29 +109,16 @@ class UserController extends Controller
 
     public function deleteUser(Request $request, $id)
     {
-        $currentUser = auth()->user();
-        if ($currentUser && $currentUser->is_admin) {
+        $user = User::findOrFail($id);
 
-            $userToDelete = User::find($id);
-
-            // Check if the user to delete exists and is not an admin
-            if ($userToDelete && !$userToDelete->is_admin) {
-
-                // Delete the user
-                $userToDelete->delete();
-
-                // Return a success response
-                return response()->json(['message' => 'User deleted successfully.'], 200);
-
-            } else {
-                // Return a response if the user doesn't exist or is an admin
-                return back()->with(['message' => 'User does not exist or cannot be deleted.'], 400);
-            }
-
-        } else {
-        // Return a response if the current user is not an admin
-        return back()->with(['message' => 'You are not authorized to perform this action.'], 403);
+        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
+            abort(403, 'Unauthorized action.');
         }
+    
+        $user->reviews()->update(['user_id' => null]);
+        $user->delete();
+    
+        return redirect('/')->with('success', 'Your account has been deleted.');
     }
 
     public function edit($id) {
