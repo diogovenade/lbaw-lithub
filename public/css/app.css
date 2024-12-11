@@ -551,3 +551,15 @@ footer a:hover {
   height: 450px;
   object-fit: contain;
 }
+
+.payment-details {
+  display: none;
+}
+
+.payment form {
+  padding: 20px;
+}
+
+.payment h1 {
+  padding: 20px;
+}
