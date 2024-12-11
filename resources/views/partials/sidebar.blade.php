@@ -1,26 +1,116 @@
 <aside class="lateral-menu">
     <section>
-        <h3 class="sideBarHeader"><ins>Languages</ins></h3>
-        <h4><a href="">In English</a></h4>
-        <h4><a href="#">In French</li></a></h4>
-        <h4><a href="#">In German</a></h4>
-        <h4><a href="#">In Portuguese</a></h4>
-        <h4><a href="#">In Spanish</a></h4>
-    </section>
-    <section>
-        <h3 class="sideBarHeader"><ins>Languages</ins></h3>
-        <h4><a href="">In English</a></h4>
-        <h4><a href="#">In French</li></a></h4>
-        <h4><a href="#">In German</a></h4>
-        <h4><a href="#">In Portuguese</a></h4>
-        <h4><a href="#">In Spanish</a></h4>
-    </section>
-    <section>
-        <h3 class="sideBarHeader"><ins>Languages</ins></h3>
-        <h4><a href="">In English</a></h4>
-        <h4><a href="#">In French</li></a></h4>
-        <h4><a href="#">In German</a></h4>
-        <h4><a href="#">In Portuguese</a></h4>
-        <h4><a href="#">In Spanish</a></h4>
+        <h3 class="sideBarHeader"><ins>Filters</ins></h3>
+        
+        <!-- Genre Filter -->
+        <div id="genre-filter">
+            <button class="dropdown-btn">Select Genres</button>
+            <div class="dropdown-content hidden">
+                @foreach(App\Models\Category::genres() as $category)
+                    <label>
+                        <input type="checkbox" 
+                               name="genres[]" 
+                               value="{{ $category->id }}" 
+                               class="genre-checkbox"
+                               {{ in_array($category->id, explode(',', request('genres', ''))) ? 'checked' : '' }}>
+                        {{ $category->name }}
+                    </label>
+                @endforeach
+            </div>
+        </div>
+        
+        <!-- Language Filter -->
+        <div id="language-filter" style="margin-top: 20px;">
+            <button class="dropdown-btn">Select Language</button>
+            <div class="dropdown-content hidden">
+                @foreach(['English', 'Portuguese', 'French', 'Spanish', 'German'] as $language)
+                    <label>
+                        <input type="checkbox" 
+                               name="languages[]" 
+                               value="{{ $language }}" 
+                               class="language-checkbox"
+                               {{ in_array($language, explode(',', request('languages', ''))) ? 'checked' : '' }}>
+                        {{ $language }}
+                    </label>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Price Filter -->
+        <div id="price-filter" style="margin-top: 20px;">
+            <label for="min-price">Min Price:</label>
+            <input type="number" id="min-price" value="{{ request('min_price', '') }}" placeholder="0">
+            
+            <label for="max-price">Max Price:</label>
+            <input type="number" id="max-price" value="{{ request('max_price', '') }}" placeholder="1000">
+            
+            <button id="apply-price-filter">Apply</button>
+        </div>
+
+        <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdownBtns = document.querySelectorAll('.dropdown-btn');
+    const dropdownContents = document.querySelectorAll('.dropdown-content');
+
+    // Toggle dropdown visibility for each filter
+    dropdownBtns.forEach((btn, index) => {
+        btn.addEventListener('click', function () {
+            dropdownContents[index].classList.toggle('hidden');
+        });
+    });
+
+    // Checkbox update logic for both genres and languages
+    const updateURL = (checkboxes, paramName) => {
+        const selectedValues = Array.from(checkboxes)
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+        const url = new URL(window.location.href);
+        if (selectedValues.length > 0) {
+            url.searchParams.set(paramName, selectedValues.join(','));
+        } else {
+            url.searchParams.delete(paramName);
+        }
+        window.location.href = url;
+    };
+
+    // Handle genres
+    const genreCheckboxes = document.querySelectorAll('.genre-checkbox');
+    genreCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', () => updateURL(genreCheckboxes, 'genres'));
+    });
+
+    // Handle languages
+    const languageCheckboxes = document.querySelectorAll('.language-checkbox');
+    languageCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', () => updateURL(languageCheckboxes, 'languages'));
+    });
+
+    // Handle price filter
+    const minPriceInput = document.getElementById('min-price');
+    const maxPriceInput = document.getElementById('max-price');
+    const applyPriceFilter = document.getElementById('apply-price-filter');
+
+    applyPriceFilter.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        const minPrice = minPriceInput.value;
+        const maxPrice = maxPriceInput.value;
+
+        if (minPrice) {
+            url.searchParams.set('min_price', minPrice);
+        } else {
+            url.searchParams.delete('min_price');
+        }
+
+        if (maxPrice) {
+            url.searchParams.set('max_price', maxPrice);
+        } else {
+            url.searchParams.delete('max_price');
+        }
+
+        window.location.href = url;
+    });
+});
+        </script>
     </section>
 </aside>

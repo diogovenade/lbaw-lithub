@@ -72,8 +72,28 @@ class Book extends Model
     }
 
     
-    public static function searchBooks($query, $orderBy = '') {
+    public static function searchBooks($query, $orderBy = '', $genres = [], $languages = [], $minPrice = null, $maxPrice = null) {
         $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)]);
+        
+        // Genre filtering
+        if (!empty($genres)) {
+            $booksQuery->whereHas('categories', function($q) use ($genres) {
+                $q->whereIn('id', $genres);
+            });
+        }
+
+        // Language filtering
+        if (!empty($languages)) {
+            $booksQuery->whereIn('language', $languages);
+        }
+        
+        // Apply price filters if set
+        if ($minPrice !== null) {
+            $booksQuery->where('price', '>=', $minPrice);
+        }
+        if ($maxPrice !== null) {
+            $booksQuery->where('price', '<=', $maxPrice);
+        }
     
         // Apply ordering based on the $orderBy parameter
         switch ($orderBy) {
@@ -98,7 +118,8 @@ class Book extends Model
             default:
                 $booksQuery->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)]);
         }
-    
+        
         return $booksQuery->paginate(20);
     }
+    
 }

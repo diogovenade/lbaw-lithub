@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Author;
 use App\Models\User;
-
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
  
@@ -18,13 +16,25 @@ class SearchController extends Controller
         $query = trim($request->input('q'));
         $type = $request->input('searchType');
         $orderBy = $request->input('orderBy', '');
-    
+        
+        // Convert genres input to an array if it is a comma-separated string
+        $genresInput = $request->input('genres', []);
+        $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
+
+        // Language Input
+        $languagesInput = $request->input('languages', []);
+        $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
+        
+        // Capture min_price and max_price
+        $minPrice = $request->input('min_price');
+        $maxPrice = $request->input('max_price');
+        
         if ($query === '') {
             return redirect('/');
         }
-    
+        
         if ($type === 'Books') {
-            $books = Book::searchBooks($query, $orderBy);
+            $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice);
             return view('pages.searchPage', ['books' => $books, 'type' => 'Books', 'query' => $query]);
         } elseif ($type === 'Authors') {
             $authors = Author::searchAuthors($query);
@@ -33,6 +43,9 @@ class SearchController extends Controller
             return redirect('/');
         }
     }
+    
+    
+    
 
     public function searchUsers(Request $request) {
         $query  = trim($request->input('query'));
