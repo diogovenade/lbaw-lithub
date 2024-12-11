@@ -116,6 +116,13 @@ class UserController extends Controller
         }
     
         $user->reviews()->update(['user_id' => null]);
+
+        $user->orders()->whereNotIn('status', ['Delivered', 'Cancelled'])->update([
+            'status' => 'Cancelled',
+            'user_id' => null
+        ]);
+    
+
         $user->delete();
     
         if (Auth::user()->is_admin) {
