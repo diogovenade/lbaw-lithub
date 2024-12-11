@@ -118,7 +118,11 @@ class UserController extends Controller
         $user->reviews()->update(['user_id' => null]);
         $user->delete();
     
-        return redirect('/')->with('success', 'Your account has been deleted.');
+        if (Auth::user()->is_admin) {
+            return redirect()->back()->with('success', 'User has been deleted.');
+        } else {
+            return redirect('/')->with('success', 'Your account has been deleted.');
+        }
     }
 
     public function edit($id) {
