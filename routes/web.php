@@ -52,6 +52,7 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/admin','showAdmin')->name('Admin Page');
     Route::post('/file/upload', [FileController::class, 'upload']);
     Route::post('/file/remove', [FileController::class, 'remove']);
+    Route::delete('/user/{id}', [UserController::class, 'deleteUser'])->name('user.delete');
 });
 
 //Book

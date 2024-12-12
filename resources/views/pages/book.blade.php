@@ -82,7 +82,14 @@
                             @endfor
                         </span>
                     </p>
-                    <p> {{ $review->user->name }} | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}</p>
+                    <p>
+                        @if (is_null($review->user_id))
+                            Anonymous
+                        @else
+                            {{ $review->user->name }}
+                        @endif
+                        | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}
+                    </p>
                 </div>
                 <p class="review-comment">{{ $review->comment }}</p>
                 @if (Auth::check() && Auth::id() == $review->user_id)

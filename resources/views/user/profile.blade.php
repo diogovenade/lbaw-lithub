@@ -91,6 +91,8 @@
 
             <button type="submit">Save Changes</button>
         </form>
+
+        <button type="button" id="delete-account">Delete account</button>
     </div>
 
     <div class="purchase-history">
@@ -122,6 +124,11 @@
             </ul>
         @endif
     </div>
+
+    <form id="delete-account-form" method="POST" action="" style="display: none;">
+        @csrf
+        @method('DELETE')
+    </form>
 
     <script src="{{ asset('js/profile.js') }}"></script>
 @endsection
