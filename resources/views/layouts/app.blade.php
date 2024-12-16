@@ -38,7 +38,7 @@
                             <option value="Books">Books</option>
                             <option value="Authors">Authors</option>
                         </select>
-                        <input type="text" id="searchbar" placeholder="Search..." name="q">
+                        <input type="text" class="searchbar" placeholder="Search..." name="q">
                         <button id='searchIcon' type="submit"> <i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
                     </div>
                 </form>
@@ -49,8 +49,8 @@
                             <span>Profile</span>
                         </a>                        
                         @if (Auth::user()->is_admin)
-                            <a class="button iconButton" href="{{url('admin')}}">
-                                <i class="fa-solid fa-globe fa-lg"></i></i>
+                            <a class="button iconButton" href="{{route('Admin.Page')}}" style="position: relative;">
+                                <i class="fa-solid fa-globe fa-lg"></i>
                                 <span>Admin</span>
                             </a>
                         @else

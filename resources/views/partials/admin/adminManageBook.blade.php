@@ -1,0 +1,34 @@
+<section id="manageBookWrapper">
+    @push('scripts')
+        <script src="{{ asset('js/adminSearch.js') }}"></script>
+    @endpush
+    <nav class="disp-flex-column">
+        <button onclick="window.location.href='{{route('AddBookForm')}}';">Add Book</button>
+        <button>Add Author</button>
+        <button>Add Category</button>
+        <button>Remove Category</button>
+    </nav>
+    <section>
+        <div>
+            <form method="POST" class="adminSearch" id ="adminBookSearchForm">
+                @csrf
+                <div class="adminSearchOption">
+                    <span> <input type="radio" name="booksToInclude" value="Visible" checked>Visible</span>
+                    <span> <input type="radio" name="booksToInclude" value="All" >All</span>
+                    <span> <input type="radio" name="booksToInclude" value="Hidden" >Hidden</span>
+                </div>
+                <div class="searchbarWraper">
+                    <input type="text" id="adminBookSearchbar" placeholder="Search..." name="adminQuery">
+                    <button id="adminSearchIcon" type="submit">
+                        <i class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div id="adminBookSearchResults">
+        </div>
+        <div id="paginationContainer"></div>
+
+        
+    </section>
+</section>

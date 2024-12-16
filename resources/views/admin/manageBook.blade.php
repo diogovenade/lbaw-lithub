@@ -59,7 +59,7 @@
             <input type="number" id="stock" name="stock" step="1" min="0" value="{{$book->stock ?? null}}" required>
 
             <button type="submit">@if (isset($book)) Edit Book @else Add Book @endif</button>
-            <button onclick="window.history.back();">Cancel</button>
+            <button type="button" onclick="window.location.href='{{ url()->previous() }}';" class="btn btn-secondary">Cancel</button>
         </section>
     @endsection
 

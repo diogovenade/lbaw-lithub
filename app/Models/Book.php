@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class Book extends Model
 {
@@ -78,4 +79,30 @@ class Book extends Model
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
             ->paginate(20);
     }
+
+    public static function adminSearchBook($query, $booksToInclude)
+    {
+        $books = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
+            ->orderByRaw("stock ASC");
+        if ($booksToInclude === 'Hidden') {
+            $books->where('is_listed',false);
+        }else if ($booksToInclude === 'Visible'){
+            $books->where('is_listed',true);
+        }
+        return $books->paginate(20);
+    }
+
+    public static function adminListBook($booksToInclude)
+{
+    $query = Book::query();
+    \Log::error('Debug: ' . $booksToInclude);
+    if ($booksToInclude === 'Hidden') {
+        $query->where('is_listed', false);
+    } else if ($booksToInclude === 'Visible') {
+        $query->where('is_listed', true);
+    }
+
+    return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);
+}
 }

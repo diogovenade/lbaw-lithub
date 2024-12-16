@@ -88,7 +88,8 @@ CREATE TABLE book (
    binding binding NOT NULL,
    language language NOT NULL,
    publisher_id INTEGER REFERENCES publisher(id) ON UPDATE CASCADE,
-   discount_id INTEGER REFERENCES discount(id) ON UPDATE CASCADE
+   discount_id INTEGER REFERENCES discount(id) ON UPDATE CASCADE,
+   is_listed BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE review (
@@ -175,12 +176,12 @@ CREATE FUNCTION book_search_update()
 RETURNS TRIGGER AS $$ 
 BEGIN 
    IF TG_OP = 'INSERT' THEN 
-      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C')); 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn::text), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C')); 
    END IF; 
    
    IF TG_OP = 'UPDATE' THEN 
-      IF (NEW.title <> OLD.title OR NEW.synopsis <> OLD.synopsis) THEN 
-         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C'));
+      IF (NEW.title <> OLD.title OR NEW.synopsis <> OLD.synopsis OR NEW.isbn::text <> OLD.isbn::text) THEN 
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C'));
       END IF; 
    END IF; 
    RETURN NEW; 

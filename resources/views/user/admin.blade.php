@@ -1,13 +1,15 @@
 @extends('layouts.app')
 
 @section('title', 'Admin Page')
-
 @section('content')
-    <div class="centerMenu">
-        <div><h2>Hello {{Auth::user()->name}}</h2></div>
-        <a href="{{route('searchUsers')}}"><div class="bigbutton">Search Users</div></a>
-        <a href="{{url(route('AddBookForm'))}}"><div class="bigbutton">Add Book</div></a>
-        <a><div class="bigbutton">Add Author</div></a>
-    </div>
+<link href="{{ url('css/admin.css') }}" rel="stylesheet">
+    <section class="adminPageWrapper">
+        <div class="disp-flex full-width adminHeader">
+            <a id="manageUsersHeader" class="flex-align-center" href="{{route('searchUsers')}}"><div>Manage Users</div></a>
+            <a id="manageBooksHeader" class="flex-align-center" selected><div>Manage Books</div></a>
+            <a id="manageOrdersHeader" class="flex-align-center"><div>Manage Orders</div></a>
+        </div>
+        @include('partials.admin.adminManageBook')
+    </section>
     
 @endsection

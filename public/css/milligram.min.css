@@ -111,7 +111,7 @@ select:focus option {
     margin-left: 1em;
 }
 
-#searchIcon{
+#searchIcon, #adminSearchIcon{
     margin-right: 1em;
 }
 

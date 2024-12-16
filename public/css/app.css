@@ -240,13 +240,23 @@ a.button:focus {
   justify-content: space-between;
 }
 
-#searchbar {
+input.searchbar {
   margin: 0 1em;
   width: 90%;
   min-width: 7em;
   color: white;
   border-color: white;
   max-width: 50em;
+}
+
+input#adminSearchbar {
+  margin: 0 1em;
+  width: 90%;
+  min-width: 7em;
+  color: black;
+  border-color: #432616;
+  max-width: 60em;
+  flex: 1;
 }
 
   .fa-magnifying-glass {
@@ -281,12 +291,13 @@ a.button:focus {
     padding: 1em 0.5em 1em 2em;
   }
 
-  #searchIcon{
+  #searchIcon, #adminSearchIcon{
     background-color: transparent;
     border-color: transparent;
     margin: auto 0;
     padding: 0 1em 0 0;
     height: max-content; 
+    flex: 0;
   }
 
   .bigbutton{
@@ -510,6 +521,7 @@ footer a:hover {
   padding: 20px;
 }
 
+
 .bookFormH2{
   margin: auto;
   width:fit-content;
@@ -550,4 +562,23 @@ footer a:hover {
   width: 250px;
   height: 450px;
   object-fit: contain;
+}
+
+.flex-align-center{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.disp-flex-column{
+  display: flex;
+  flex-direction: column;
+}
+
+.searchbarWraper{
+  width: 100%;
+  display: flex;
+  flex: 1;
+  height: auto;
+  align-items: center;
 }

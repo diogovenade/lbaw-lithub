@@ -1,0 +1,76 @@
+.adminHeader{
+    align-items: center;
+    justify-content: center;
+    height: 3.5em;
+}
+
+.adminHeader > a{
+    flex: 1;
+    text-align: center;
+    background-color: #432616;
+    color:white;
+
+    font-size: large;
+    height: 100%;
+}
+
+.adminHeader > a:hover{
+    background-color: #e9c594;
+    color: black;
+}
+
+.adminHeader a[selected]{
+    background-color: #e9c594;
+    color: black;
+}
+
+#manageBookWrapper{
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto;
+    height: 100%;
+}
+
+#adminSearchIcon i{
+    color: #432616;
+}
+
+.adminSearch {
+    display:flex;
+    width: 100%;
+}
+
+.adminSearchOption{
+    flex: 0.1;
+    min-width: 5em;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+}
+
+.compact-book{
+    border-color: #432616;
+    border-style: solid;
+    margin: 0.5em;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 20em 12em;
+    transition: transform 0.3s ease;
+}
+
+.compact-book:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.2);
+}
+
+.compact-book > h4 {
+    margin-left: 2em;
+}
+
+.compact-book > p{
+    margin: auto 1em;
+}
+
+.searchbarWraper > *{
+    margin: auto;
+}
