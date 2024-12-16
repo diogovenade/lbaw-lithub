@@ -89,8 +89,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
-    // Recalculate the Total Price
     // Recalculate the Total Price
     function updateTotal() {
         let total = 0;
