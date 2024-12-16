@@ -16,9 +16,12 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
-        @stack('styles')
         <link href="{{ url('css/struct.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        @stack('styles')
+        @livewireStyles
+
+
 
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
@@ -26,6 +29,7 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        @livewireScripts
         @stack('scripts')
     </head>
     <body>

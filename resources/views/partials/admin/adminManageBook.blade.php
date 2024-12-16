@@ -1,4 +1,4 @@
-<section id="manageBookWrapper">
+<section id="manageBooksWrapper" class="adminBodyOption">
     @push('scripts')
         <script src="{{ asset('js/adminSearch.js') }}"></script>
     @endpush

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
- 
+use Illuminate\Support\Facades\Log;
 
 class BookController extends Controller
 {
@@ -20,6 +20,8 @@ class BookController extends Controller
         else
         {
             $this->authorize('editBook',$book);
+            session()->put('previous_url', url()->previous());
+
             return redirect(route('EditBookForm',['id' => $id]));
         }
     }
@@ -42,6 +44,7 @@ class BookController extends Controller
             'synopsis' => 'required|string',
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
+            'is_sold'   => 'nullable|boolean',
         ]);
 
 
@@ -81,6 +84,7 @@ class BookController extends Controller
             'synopsis'  => e($request->synopsis),
             'price'     => $request->price,
             'stock'     => $request->stock,
+            'is_sold'   => $request->is_sold ?? false,
         ]);
         $book->publisher_id = $request->editor;
         $book->save();
@@ -97,12 +101,13 @@ class BookController extends Controller
             $coverFile = $request->file('cover');
             $coverFile->move(public_path() . '/images/covers/', $request->isbn . '.jpg');
         }
-        return redirect('/')
-                ->with('success', 'You have successfully Edited a book!');
+        return redirect()->to(session('previous_url'))->with('success', 'Book edited successfully!');
     }catch(\Exception $e) {
         DB::rollBack();
+        Log::debug('Debugging data: ', ['Exception: ' => $e->getMessage()]);
+
         return redirect('/') //$e->getMessage
-            ->with('err or', 'An error occurred while updating the book.');
+            ->with('error', 'An error occurred while updating the book.');
     }
     }
 
@@ -161,8 +166,8 @@ class BookController extends Controller
         
         DB::commit();
 
-        return redirect()->route('mainpage')
-                ->with('success', 'You have successfully added a new book!');
+        return redirect()->to(session('previous_url'))->with('success', 'Book added successfully!');
+
         
         } catch (\Exception $e) {
                 DB::rollBack();

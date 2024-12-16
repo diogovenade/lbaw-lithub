@@ -89,7 +89,7 @@ CREATE TABLE book (
    language language NOT NULL,
    publisher_id INTEGER REFERENCES publisher(id) ON UPDATE CASCADE,
    discount_id INTEGER REFERENCES discount(id) ON UPDATE CASCADE,
-   is_listed BOOLEAN NOT NULL DEFAULT TRUE
+   is_sold BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE review (

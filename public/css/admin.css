@@ -24,11 +24,17 @@
     color: black;
 }
 
-#manageBookWrapper{
+#manageBooksWrapper{
     display: grid;
     grid-template-columns: 1fr 3fr;
     grid-template-rows: auto;
     height: 100%;
+}
+
+#manageBooksWrapper > nav > button{
+    width: 80%;
+    height: 5em;
+    margin: 1em auto;
 }
 
 #adminSearchIcon i{
@@ -74,3 +80,9 @@
 .searchbarWraper > *{
     margin: auto;
 }
+
+#paginationContainer{
+    display: flex;
+    justify-content:center;
+}
+

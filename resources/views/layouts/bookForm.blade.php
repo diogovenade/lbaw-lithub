@@ -3,7 +3,9 @@
 @section('content')
 <script src="{{ url('js/liveSearch.js') }}" defer></script>
 
-<link href="{{ url('css/book.css') }}" rel="stylesheet">
+@push('styles')
+<link href="{{ url('css/book.css') }}" rel="stylesheet">    
+@endpush
 <section class="addBookFormWrapper">
 
     @if (isset($book))

@@ -55,9 +55,13 @@
             <label>Price:</label>
             <input type="number" id="price" name="price" step="0.01" min="0.01" value="{{$book->price ?? null}}" required>
 
-            <label>Stock</label>
+            <label>Stock:</label>
             <input type="number" id="stock" name="stock" step="1" min="0" value="{{$book->stock ?? null}}" required>
 
+            <div class="disp-flex">
+                <label>Listed:</label>
+                <input type="checkbox" id="is_sold" name="is_sold" value="1" {{(isset($book) && $book->is_sold) || (!isset($book))  ? 'checked' : ''}}>
+            </div>
             <button type="submit">@if (isset($book)) Edit Book @else Add Book @endif</button>
             <button type="button" onclick="window.location.href='{{ url()->previous() }}';" class="btn btn-secondary">Cancel</button>
         </section>

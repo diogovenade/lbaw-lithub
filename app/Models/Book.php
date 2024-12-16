@@ -24,6 +24,7 @@ class Book extends Model
         'thickness',
         'binding',
         'language',
+        'is_sold',
     ];
 
     public function wishUsers() // users who wish this book
@@ -86,9 +87,9 @@ class Book extends Model
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
             ->orderByRaw("stock ASC");
         if ($booksToInclude === 'Hidden') {
-            $books->where('is_listed',false);
+            $books->where('is_sold',false);
         }else if ($booksToInclude === 'Visible'){
-            $books->where('is_listed',true);
+            $books->where('is_sold',true);
         }
         return $books->paginate(20);
     }
@@ -98,9 +99,9 @@ class Book extends Model
     $query = Book::query();
     \Log::error('Debug: ' . $booksToInclude);
     if ($booksToInclude === 'Hidden') {
-        $query->where('is_listed', false);
+        $query->where('is_sold', false);
     } else if ($booksToInclude === 'Visible') {
-        $query->where('is_listed', true);
+        $query->where('is_sold', true);
     }
 
     return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);

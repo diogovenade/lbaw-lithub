@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function fetchAdminBookSearchResults(query, booksToInclude, page=1){
+        if (query.length === 0){
+            return fetchAdminBookAll(booksToInclude,page);
+        }
         const data = new FormData();
         data.append('adminQuery', query);
         data.append('booksToInclude', booksToInclude);
@@ -84,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
         
             // Create and append the title element
             const title = document.createElement('h4');
-            title.textContent = "Title: " + book.title;
+            title.textContent = book.title;
             resultItemContainer.appendChild(title);
         
             // Create and append the ISBN element
