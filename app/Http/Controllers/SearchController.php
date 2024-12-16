@@ -54,5 +54,17 @@ class SearchController extends Controller
         } else {
             return redirect('/');
         }
-    }    
+    }
+    
+    public function searchUsers(Request $request) {
+        $query  = trim($request->input('query'));
+        if (!Auth::check() || !Auth::user()->is_admin)
+        {
+            return redirect('/');
+        }
+        $users = User::searchUsers($query);
+        return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
+
+    }
+
 }
