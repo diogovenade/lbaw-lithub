@@ -6,7 +6,6 @@ use App\Models\Book;
 use App\Models\Author;
 use App\Models\User;
 use App\Policies\SearchPolicy;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
  
@@ -58,6 +57,14 @@ class SearchController extends Controller
         $users = User::searchUsers($query);
         return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
 
+    }
+
+    public function adminAuthorSearch(Request $request)
+    {
+        $this->authorize('adminSearch', SearchPolicy::class);
+        $q = $request->input('adminQuery');
+        $authors = Author::searchAuthors($q);
+        return response()->json($authors);
     }
 
     public function adminBookSearch(Request $request)

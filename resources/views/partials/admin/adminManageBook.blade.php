@@ -16,7 +16,12 @@
                     <span> <input type="radio" name="booksToInclude" value="Visible" checked>Visible</span>
                     <span> <input type="radio" name="booksToInclude" value="All" >All</span>
                     <span> <input type="radio" name="booksToInclude" value="Hidden" >Hidden</span>
+                    <span> <input type="radio" name="booksToInclude" value="Discounted" >Discounted</span>
                 </div>
+                <select id="adminSearchType" class="autoMargin">
+                    <option value="Books">Books</option>
+                    <option value="Authors">Authors</option>
+                </select>
                 <div class="searchbarWraper">
                     <input type="text" id="adminBookSearchbar" placeholder="Search..." name="adminQuery">
                     <button id="adminSearchIcon" type="submit">

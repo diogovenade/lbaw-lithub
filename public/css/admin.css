@@ -42,7 +42,8 @@
 }
 
 .adminSearch {
-    display:flex;
+    display:grid;
+    grid-template-columns: 10em auto 1fr;
     width: 100%;
 }
 
@@ -86,3 +87,7 @@
     justify-content:center;
 }
 
+#manageBooksWrapper input, #manageBooksWrapper input::placeholder, #manageBooksWrapper select{
+    color: black;
+    border-color: gray;
+}

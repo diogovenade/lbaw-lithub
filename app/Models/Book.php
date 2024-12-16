@@ -75,7 +75,7 @@ class Book extends Model
 
     
     public static function searchBooks($query, $orderBy = '', $genres = [], $languages = [], $minPrice = null, $maxPrice = null) {
-        $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)]);
+        $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?) AND stock > 0 AND is_sold", [trim($query)]);
         
         // Genre filtering
         if (!empty($genres)) {
@@ -140,11 +140,12 @@ class Book extends Model
     public static function adminListBook($booksToInclude)
 {
     $query = Book::query();
-    \Log::error('Debug: ' . $booksToInclude);
     if ($booksToInclude === 'Hidden') {
         $query->where('is_sold', false);
     } else if ($booksToInclude === 'Visible') {
         $query->where('is_sold', true);
+    } else if ($booksToInclude === 'Discounted') {
+        $query->whereNotNull('discount_id');
     }
 
     return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);

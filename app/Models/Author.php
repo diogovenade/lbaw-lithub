@@ -38,7 +38,6 @@ class Author extends Model
     public static function searchAuthors($query)
     {
         $query = trim($query);
-
         return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query])
             ->paginate(20);

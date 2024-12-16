@@ -3,22 +3,55 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchBar = document.getElementById('adminBookSearchbar');
     const bookResultsContainer = document.getElementById('adminBookSearchResults');
     let booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
+    let adminSearchType = document.getElementById('adminSearchType');
     const paginationContainer = document.getElementById('paginationContainer');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
     fetchAdminBookAll(booksToInclude, 1);
 
     form.addEventListener('submit',function(e) {
         e.preventDefault();
 
         const query = searchBar.value.trim();
-
-        if (query.length > 0) {
-            booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
-            fetchAdminBookSearchResults(query,booksToInclude);
-        } else {
-            booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
-            fetchAdminBookAll(booksToInclude);
+        if (adminSearchType.value === 'Books'){
+            if (query.length > 0) {
+                booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
+                fetchAdminBookSearchResults(query,booksToInclude);
+            } else {
+                booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
+                fetchAdminBookAll(booksToInclude);
+            }
+        } else if (adminSearchType.value === 'Authors') {
+            if (query.length > 0) {
+                fetchAdminAuthorSearchResults(query,booksToInclude);
+            } else {
+                alert("Please provide author name")
+            }
         }
     });
+
+    function fetchAdminAuthorSearchResults(query, page=1){
+        if (query.length === 0){
+            alert("Please provide author name")
+        }
+        const data = new FormData();
+        data.append('adminQuery', query);
+        data.append('page',page);
+        fetch('/admin-author-search', {
+            method: 'POST',
+            body: data, // Send form data as the body of the request
+            headers: {
+                'X-CSRF-Token': csrfToken
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            updateAuthorSearchResults(data); // Handle the response
+            updatePagination(data);
+        })
+        .catch(error => {
+            console.error('Error fetching search results:', error); // Handle any errors
+        });
+    }
 
     function fetchAdminBookSearchResults(query, booksToInclude, page=1){
         if (query.length === 0){
@@ -28,13 +61,12 @@ document.addEventListener('DOMContentLoaded', function () {
         data.append('adminQuery', query);
         data.append('booksToInclude', booksToInclude);
         data.append('page',page);
-        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         fetch('/admin-book-search', {
             method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': csrfToken,
-            },
             body: data, // Send form data as the body of the request
+            headers: {
+                'X-CSRF-Token': csrfToken
+            }
         })
         .then(response => response.json())
         .then(data => {
@@ -69,6 +101,37 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
+    function updateAuthorSearchResults(data) {
+        bookResultsContainer.innerHTML = '';
+        if (data.data.length === 0) {
+            bookResultsContainer.innerHTML = "<section class='centerMenu'><h2>No results found</h3></section>";
+            return;
+        }
+        data.data.forEach(author => {
+            // Create the <a> element to wrap the article
+            const link = document.createElement('a');
+            link.href = `/authors/${author.id}`; // Set the href attribute dynamically
+        
+            // Create the <article> container for the book details
+            const resultItemContainer = document.createElement('article');
+            resultItemContainer.classList.add('compact-book');
+        
+            // Create and append the title element
+            const name = document.createElement('h4');
+            name.textContent = author.name;
+            resultItemContainer.appendChild(name);
+            
+            const synopsis = document.createElement('p');
+            synopsis.textContent = author.biography.slice(0,30) + "...";
+            resultItemContainer.appendChild(synopsis);
+            
+            link.appendChild(resultItemContainer);
+        
+            // Finally, append the <a> to the results container
+            bookResultsContainer.appendChild(link);
+        });
+    }
+
     function updateBookSearchResults(data) {
         bookResultsContainer.innerHTML = ''; // Clear previous results
         if (data.data.length === 0) {
@@ -79,7 +142,6 @@ document.addEventListener('DOMContentLoaded', function () {
             // Create the <a> element to wrap the article
             const link = document.createElement('a');
             link.href = `/books/${book.id}`; // Set the href attribute dynamically
-            link.classList.add('book-link'); // Optionally add a class for styling
         
             // Create the <article> container for the book details
             const resultItemContainer = document.createElement('article');
@@ -123,7 +185,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 prevLink.setAttribute('aria-label', 'Previous Page');
                 prevLink.addEventListener('click', function(e) {
                     e.preventDefault();
-                    fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, data.current_page - 1);
+                    if (adminSearchType.value==='Books'){
+                        fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, data.current_page - 1);
+                    }else{
+                        fetchAdminAuthorSearchResults(searchBar.value.trim(),data.current_page - 1)
+                    }
                 });
                 paginationFragment.appendChild(prevLink);
             }
@@ -158,7 +224,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Add click event to load the respective page
                 pageLink.addEventListener('click', function(e) {
                     e.preventDefault();
-                    fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, i);
+                    if (adminSearchType.value === 'Books'){
+                        fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, i);
+                    }else{
+                        fetchAdminAuthorSearchResults(searchBar.value.trim(), i)
+                    }
                 });
     
                 paginationFragment.appendChild(pageLink);
@@ -184,7 +254,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 nextLink.setAttribute('aria-label', 'Next Page');
                 nextLink.addEventListener('click', function(e) {
                     e.preventDefault();
-                    fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, data.current_page + 1);
+                    if (adminSearchType.value === 'Books'){
+                        fetchAdminBookSearchResults(searchBar.value.trim(), document.querySelector('input[name="booksToInclude"]:checked').value, data.current_page + 1);
+                    }else{
+                        fetchAdminAuthorSearchResults(searchBar.value.trim(), data.current_page + 1)
+                    }
                 });
                 paginationFragment.appendChild(nextLink);
             }

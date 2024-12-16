@@ -75,6 +75,8 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
     Route::get('/searchUsers','searchUsers')->name('searchUsers');
     Route::post('/admin-book-search','adminBookSearch')->name('admin.Book.Search');
+    Route::post('/admin-author-search','adminAuthorSearch')->name('admin.Author.Search');
+
     Route::post('/admin-book-list','adminBookList')->name('admin.Book.List');
 
 });
