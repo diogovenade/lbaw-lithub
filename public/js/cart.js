@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const itemTotal = (price * quantity).toFixed(2);
             priceElement.textContent = `$${itemTotal}`;
 
+            // Recalculate the total price immediately on the frontend
+            updateTotal(); // Update the total after changing this item's price
+
             // Send the updated quantity to the server
             fetch(`/cart/update/${cartItemId}`, {
                 method: 'POST',
@@ -38,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        updateTotal(); // Recalculate the total price
                         updateCartCount(); // Update the cart count in the header
                     } else {
                         alert(data.message || 'Failed to update quantity');
@@ -51,11 +53,17 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+
     // Handle Remove Button
     document.querySelectorAll('.remove-button').forEach(button => {
         button.addEventListener('click', function () {
             const row = this.closest('tr');
             const cartItemId = row.dataset.id;
+
+            // Add confirmation prompt
+            if (!confirm('Are you sure you want to remove this book from the cart?')) {
+                return; // Exit the function if the user cancels
+            }
 
             fetch(`/cart/remove/${cartItemId}`, {
                 method: 'POST',
@@ -81,6 +89,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+
+    // Recalculate the Total Price
     // Recalculate the Total Price
     function updateTotal() {
         let total = 0;
@@ -94,8 +104,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
         const totalElement = document.querySelector('tfoot tr td:last-child');
-        totalElement.innerHTML = `<strong>$${total.toFixed(2)}</strong>`;
+        if (totalElement) {
+            totalElement.innerHTML = `<strong>$${total.toFixed(2)}</strong>`;
+        }
     }
+
 
     // Update Cart Item Count in Header
     function updateCartCount() {

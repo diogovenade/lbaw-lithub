@@ -12,8 +12,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 window.location.href = '/login';
                 return;
             }
-
-            if (confirm('Do you really want to add this book to your cart?')) {
                 fetch(`/cart/add`, {
                     method: 'POST',
                     headers: {
@@ -35,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.error('Error:', error);
                     alert('An error occurred while adding the book to the cart.');
                 });
-            }
         });
     }
 
