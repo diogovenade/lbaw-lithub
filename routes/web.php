@@ -17,6 +17,8 @@ use App\Http\Controllers\FileController;
 
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\AuthorListController;
+use App\Http\Controllers\ReviewController;
+
 
 
 /*
@@ -106,22 +108,22 @@ Route::controller(AuthorController::class)->group(function () {
 // Cart
 Route::controller(CartItemController::class)->group(function () {
     Route::get('/cart', 'view')->name('cart.view');
-    Route::get('/cart/count', [CartItemController::class, 'cartItemCount'])->name('cart.count');
+    Route::get('/cart/count', 'cartItemCount')->name('cart.count');
     Route::post('/cart/update/{id}', 'update')->name('cart.update');
     Route::post('/cart/remove/{id}', 'remove')->name('cart.remove');
     Route::post('/cart/add', 'add')->name('cart.add');
-    Route::post('/cart/checkout', 'checkout')->name('cart.checkout'); // New route for checkout
-
+    Route::post('/cart/checkout', 'checkout')->name('cart.checkout');
+    Route::get('/cart/payment', 'showPaymentForm')->name('cart.payment');
+    Route::post('/cart/payment', 'showPaymentForm')->name('cart.payment.process');
 });
 
-//Order
+// Order
 Route::controller(OrderController::class)->group(function () {
     Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
 });
 
-
-//Navigation
-Route::post('/back', function () {
-    return redirect()->back();
-});
+// Reviews
+Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
+Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');

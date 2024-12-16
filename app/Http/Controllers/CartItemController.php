@@ -71,26 +71,45 @@ class CartItemController extends Controller
     return response()->json(['count' => $count]);
     }
 
+    public function showPaymentForm(Request $request)
+    {
+        $request->validate([
+            'address' => 'required|string',
+            'zip_code' => 'required|string',
+            'phone' => 'required|string',
+        ]);
+
+        $user = Auth::user();
+        return view('pages.payment', [
+            'address' => $request->address,
+            'zip_code' => $request->zip_code,
+            'phone' => $request->phone,
+            'user' => $user,
+        ]);
+    }
+
     public function checkout(Request $request)
     {
         $request->validate([
-            'address' => 'required|string|max:255',
-            'zip_code' => 'required|string|max:20',
-            'phone' => 'required|string|max:20',
+            'payment_type' => 'required|string|in:Transfer,Card,MBWay',
+            'iban' => 'nullable|string|required_if:payment_type,Transfer',
+            'account_id' => 'nullable|string|required_if:payment_type,Transfer',
+            'swift' => 'nullable|string|required_if:payment_type,Transfer',
+            'card_number' => 'nullable|string|required_if:payment_type,Card',
+            'phone' => 'nullable|string|required_if:payment_type,MBWay',
         ]);
-
+    
         DB::transaction(function () use ($request) {
             $userId = Auth::id();
             $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
-
+    
             if ($cartItems->isEmpty()) {
                 throw new \Exception('Your cart is empty.');
             }
-
+    
             $totalAmount = 0;
             foreach ($cartItems as $item) {
                 if ($item->book->stock < $item->quantity) {
-                    // A partida não é necessário
                     throw new \Exception('Insufficient stock for book: ' . $item->book->title);
                 }
                 $discountedPrice = $item->book->discount 
@@ -98,7 +117,16 @@ class CartItemController extends Controller
                     : $item->book->price;
                 $totalAmount += $discountedPrice * $item->quantity;
             }
-
+    
+            $payment = Payment::create([
+                'payment_type' => $request->payment_type,
+                'iban' => $request->iban,
+                'account_id' => $request->account_id,
+                'swift' => $request->swift,
+                'card_number' => $request->card_number,
+                'phone' => $request->phone,
+            ]);
+    
             $order = Order::create([
                 'status' => 'Pending',
                 'created_at' => now(),
@@ -107,24 +135,25 @@ class CartItemController extends Controller
                 'phone' => $request->phone,
                 'amount' => $totalAmount,
                 'user_id' => $userId,
+                'payment_id' => $payment->id,
             ]);
-
+    
             foreach ($cartItems as $item) {
                 $discountedPrice = $item->book->discount 
                     ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
                     : $item->book->price;
-
+    
                 $order->orderBooks()->create([
                     'book_id' => $item->book->id,
                     'quantity' => $item->quantity,
                     'book_price' => $discountedPrice,
                 ]);
-
+    
                 $item->book->decrement('stock', $item->quantity);
                 $item->delete();
             }
         });
-
+    
         return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
     }
     
