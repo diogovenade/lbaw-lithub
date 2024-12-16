@@ -68,7 +68,7 @@
                                 <span>Cart</span>
                                 <span id="cart-count" class="circle-badge">0</span>
                             </a>
-                            <a class="button iconButton" href="#">
+                            <a class="button iconButton" href="{{route('wishlist.view')}}">
                                 <i class="fa-solid fa-heart fa-lg"></i>
                                 <span>Wish</span>
                             </a>

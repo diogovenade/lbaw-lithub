@@ -563,3 +563,7 @@ footer a:hover {
 .payment h1 {
   padding: 20px;
 }
+
+.filled-heart {
+  color: red;
+}

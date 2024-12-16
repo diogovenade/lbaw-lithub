@@ -28,8 +28,7 @@ class Book extends Model
     public function wishUsers() // users who wish this book
     {
         return $this
-            ->belongsToMany(User::class)
-            ->withPivot('wish_list');
+            ->hasMany(Wishlist::class);
     }
 
     public function cartItems() // cart items that contain this book
