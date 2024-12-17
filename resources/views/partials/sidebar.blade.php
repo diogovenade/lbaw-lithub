@@ -47,6 +47,17 @@
             <button id="apply-price-filter">Apply</button>
         </div>
 
+        <!-- Date Filter -->
+        <div id="date-filter" style="margin-top: 20px;">
+            <label for="start-date">Start Date:</label>
+            <input type="date" id="start-date" value="{{ request('start_date', '') }}">
+
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date" value="{{ request('end_date', '') }}">
+
+            <button id="apply-date-filter">Apply</button>
+        </div>
+
         <script>
 document.addEventListener('DOMContentLoaded', function () {
     const dropdownBtns = document.querySelectorAll('.dropdown-btn');
@@ -106,6 +117,31 @@ document.addEventListener('DOMContentLoaded', function () {
             url.searchParams.set('max_price', maxPrice);
         } else {
             url.searchParams.delete('max_price');
+        }
+
+        window.location.href = url;
+    });
+
+    // Handle date filter
+    const startDateInput = document.getElementById('start-date');
+    const endDateInput = document.getElementById('end-date');
+    const applyDateFilter = document.getElementById('apply-date-filter');
+
+    applyDateFilter.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        const startDate = startDateInput.value;
+        const endDate = endDateInput.value;
+
+        if (startDate) {
+            url.searchParams.set('start_date', startDate);
+        } else {
+            url.searchParams.delete('start_date');
+        }
+
+        if (endDate) {
+            url.searchParams.set('end_date', endDate);
+        } else {
+            url.searchParams.delete('end_date');
         }
 
         window.location.href = url;

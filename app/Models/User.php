@@ -83,4 +83,15 @@ class User extends Authenticatable
     {
         return FileController::get('profile', $this->id);
     }
+
+    
+public function hasReceivedBook($bookId)
+    {
+        return $this->orders()
+                    ->whereHas('orderBooks', function ($query) use ($bookId) {
+                        $query->where('book_id', $bookId);
+                    })
+                    ->where('status', 'Delivered')
+                    ->exists();
+    }
 }

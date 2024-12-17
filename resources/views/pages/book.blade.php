@@ -123,13 +123,16 @@
                     </form>
                 @endif
             </div>
+            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
+            <button id="add-review-button">Add Review</button>
+            @endif
             @endforeach
         </div>
     @else
         <div class="reviews">
             <h3>Reviews</h3>
             <p>No reviews yet!</p>
-            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()))
+            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
             <button id="add-review-button">Add Review</button>
             @endif
         </div>
