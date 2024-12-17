@@ -6,7 +6,7 @@
 @push('styles')
 <link href="{{ url('css/book.css') }}" rel="stylesheet">    
 @endpush
-<section class="addBookFormWrapper">
+<section>
 
     @if (isset($book))
         <h2 class="bookFormH2">Edit Book</h2>

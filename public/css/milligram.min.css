@@ -133,7 +133,7 @@ img {
     overflow: hidden;
 }
 
-.bookCardInfo{
+.bookCardInfo, .obj-fit-sd{
     object-fit:scale-down;
 }
 
@@ -154,3 +154,6 @@ img {
     color:chocolate;
 }
 
+.resize-none {
+    resize: none;
+}

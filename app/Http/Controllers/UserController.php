@@ -107,6 +107,17 @@ class UserController extends Controller
         return view('admin.manageBook',compact('bindingOptions','editorOptions','languageOptions','genresOptions','book'));
     }
 
+    public function showManageAuthorForm(Int $id = null) {
+        $this->authorize('manageAuthor', Auth::user(), $id);
+        $author = null;
+        if (isset($id))
+        {
+            $author = Author::findOrFail($id);
+        }
+        return view('admin.authorForm',compact('author'));
+    }
+
+
     public function deleteUser(Request $request, $id)
     {
         $currentUser = auth()->user();

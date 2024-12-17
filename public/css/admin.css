@@ -91,3 +91,31 @@
     color: black;
     border-color: gray;
 }
+
+#authorForm{
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: 1fr 1fr;
+    
+}
+
+#authorFormBiography{
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+}
+#authorFormBiography h3{
+    margin-left: 4em;
+}
+
+#authorFormBiography textarea{
+    width: 90%;
+    height: 10em;
+    margin: 0 auto;
+    padding: 0.5em;
+}
+
+#authorPP {
+    margin-left: 3em;
+}
+

@@ -74,6 +74,7 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 .appPage{
     display: grid;
     grid-template-rows: auto auto;
+    width: 100%;
 }
 
 .bookCard{

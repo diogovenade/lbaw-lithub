@@ -1,9 +1,9 @@
 <article data-id="{{ $author->id }}" class="authorCard">
     <a href="{{ url('authors/' . $author->id) }}">
-        @if (file_exists(public_path('images/author/' . $author->id . '.jpg')))
-            <img class="authorCardInfo" src="{{ url('images/author/' . $author->id . '.jpg') }}">
+        @if (file_exists(public_path('author/' . $author->picture)))
+            <img class="authorCardInfo" src="{{ url('author/' . $author->picture) }}">
         @else
-            <img class="authorCardInfo" src="{{ url('images/default-author.jpg') }}">
+            <img class="authorCardInfo" src="{{ url('author/default-author.png') }}">
         @endif
     </a>
     <div class ="authorCardDetail">

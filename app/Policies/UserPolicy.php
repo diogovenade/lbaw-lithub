@@ -19,6 +19,14 @@ class UserPolicy
         return $user->is_admin;
     }
 
+    public function manageAuthor(User $user, $id): bool
+    {
+        if (isset($id)){
+            return $user->is_admin && Author::find($id) !== null;
+        }
+        return $user->is_admin;
+    }
+
     public function searchUser(User $user): bool
     {
         return $user->is_admin;

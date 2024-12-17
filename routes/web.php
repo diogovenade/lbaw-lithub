@@ -86,6 +86,10 @@ Route::controller(SearchController::class)->group(function () {
 Route::controller(UserController::class)->group(function () {
     Route::get('/addBook', 'showManageBookForm')->name('AddBookForm');
     Route::get('/editBook/{id}', 'showManageBookForm')->name('EditBookForm');
+    Route::get('/addAuthor', 'showManageAuthorForm')->name('AddAuthorForm');
+    Route::get('/editAuthor/{id}', 'showManageAuthorForm')->name('EditAuthorForm');
+
+
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
     Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');
@@ -105,6 +109,8 @@ Route::controller(AuthorListController::class)->group(function () {
 // Author 
 Route::controller(AuthorController::class)->group(function () {
     Route::get('/authors/{id}', 'show')->name('authors.show'); // Show individual author
+    Route::post('/addAuthor', 'addAuthor')->name('AddAuthor'); // Add an Author
+    Route::post('/editAuthor', 'editAuthor')->name('EditAuthor'); //Edit an existing Author
 });
 
 // Cart

@@ -43,13 +43,8 @@ class Author extends Model
             ->paginate(20);
     }
 
-    /**
-     * Get the author's picture or return a default if not set.
-     *
-     * @return string
-     */
-    public function getPicture()
+    public function getProfileImage()
     {
-        return $this->picture ?? url('images/default_author.png');
+        return FileController::get('author', $this->id);
     }
 }

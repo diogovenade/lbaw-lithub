@@ -25,7 +25,7 @@ function addEventListeners() {
   }
   
   function encodeForAjax(data) {
-    if (data == null) return null;
+    if (data === null) return null;
     return Object.keys(data).map(function(k){
       return encodeURIComponent(k) + '=' + encodeURIComponent(data[k])
     }).join('&');
@@ -84,7 +84,7 @@ function addEventListeners() {
     let item = JSON.parse(this.responseText);
     let element = document.querySelector('li.item[data-id="' + item.id + '"]');
     let input = element.querySelector('input[type=checkbox]');
-    element.checked = item.done == "true";
+    element.checked = item.done === "true";
   }
   
   function itemAddedHandler() {

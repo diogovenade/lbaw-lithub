@@ -29,7 +29,7 @@ class ReviewController extends Controller
 
     public function delete(Review $review)
     {
-        if (Auth::id() == $review->user_id) {
+        if (Auth::id() === $review->user_id) {
             $review->delete();
             return redirect()->back()->with('success', 'Review deleted successfully!');
         }
@@ -39,7 +39,7 @@ class ReviewController extends Controller
 
     public function update(Request $request, Review $review)
     {
-        if (Auth::id() == $review->user_id) {
+        if (Auth::id() === $review->user_id) {
             $request->validate([
                 'comment' => 'nullable|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',

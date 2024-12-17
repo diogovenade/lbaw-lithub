@@ -4,7 +4,7 @@
     @endpush
     <nav class="disp-flex-column">
         <button onclick="window.location.href='{{route('AddBookForm')}}';">Add Book</button>
-        <button>Add Author</button>
+        <button onclick="window.location.href='{{route('AddAuthorForm')}}';">Add Author</button>
         <button>Add Category</button>
         <button>Remove Category</button>
     </nav>

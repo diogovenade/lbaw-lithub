@@ -4,15 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Author;
 use Illuminate\Support\Facades\Storage;
-
 class FileController extends Controller
 {
     static $defaultPP = 'profile.jpg';
+    static $defaultAuthotPP = 'default-author.png';
+
     static $diskName = 'public';
 
     static $systemTypes = [
-        'profile' => ['png', 'jpg', 'jpeg', 'gif'],
+        'profile' => ['png', 'jpg', 'jpeg'],
+        'author' => ['png', 'jpg', 'jpeg']
     ];
 
     private static function isValidType(String $type) {
@@ -20,7 +23,12 @@ class FileController extends Controller
     }
     
     private static function defaultAsset(String $type) {
-        return asset($type . '/' . self::$defaultPP);
+        if ($type === 'profile') {
+            return asset($type . '/' . self::$defaultPP);
+
+        }else if ($type === 'author') {
+            return asset($type, '/', self::$defaultAuthotPP);
+        }
     }
     
     private static function getFileName (String $type, int $id) {
@@ -30,8 +38,8 @@ class FileController extends Controller
             case 'profile':
                 $fileName = User::find($id)->profile_picture;
                 break;
-            case 'post':
-                // other models
+            case 'author':
+                $fileName = Author::find($is)->picture;
                 break;
             }
     
@@ -56,7 +64,6 @@ class FileController extends Controller
     }
 
     function upload(Request $request) {
-
         // Parameters
         $file = $request->file('file');
         $type = $request->type;
@@ -78,6 +85,11 @@ class FileController extends Controller
             $user->profile_picture = $fileName;
             $user->save();
             return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
+        }else if ($type === 'author') {
+            $author = Author::find($id);
+            $author->picture = $fileName;
+            $author->save();
+            return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
         }
 
         return redirect()->back();
@@ -95,6 +107,13 @@ class FileController extends Controller
             $user->profile_picture = null;
             $user->save();
             return redirect()->back()->with('image_success', 'Profile picture removed successfully.');
+        }else if ($type === 'author') {
+            $author = Author::find($id);
+            if ($author->picture && Storage::disk(self::$diskName)->exists($type . '/' . $author->picture)) {
+                Storage::disk(self::$diskName)->delete($type . '/' . $author->picture);
+            }
+            $author->picture = null;
+            $author->save();
         }
     
         return redirect()->back();

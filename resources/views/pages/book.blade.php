@@ -85,7 +85,7 @@
                     <p> {{ $review->user->name }} | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}</p>
                 </div>
                 <p class="review-comment">{{ $review->comment }}</p>
-                @if (Auth::check() && Auth::id() == $review->user_id)
+                @if (Auth::check() && Auth::id() === $review->user_id)
                     <form method="POST" action="{{ route('reviews.delete', $review->id) }}" style="display:inline;">
                         @csrf
                         @method('DELETE')
@@ -99,7 +99,7 @@
                         <label for="rating">Rating:</label>
                         <select name="rating" id="rating" required>
                             @for ($i = 1; $i <= 5; $i++)
-                            <option value="{{ $i }}" {{ $i == $review->rating ? 'selected' : '' }}>{{ $i }}</option>
+                            <option value="{{ $i }}" {{ $i === $review->rating ? 'selected' : '' }}>{{ $i }}</option>
                             @endfor
                         </select>
                         <label for="comment">Comment:</label>

@@ -4,6 +4,8 @@ body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
 }
 
   .fullHeight{
@@ -17,7 +19,7 @@ body {
     background: linear-gradient(to right, #432616 0%, #432616 28%, #9a7b4f 91%, #9a7b4f 100%);
     padding: 1em;
     height: 3.5em;
-  }
+    }
 
   main > header h1 {
     margin: 0 1em;
@@ -62,7 +64,7 @@ body {
   }
   
 input::placeholder {
- color: #ddd;
+ color: rgb(194, 194, 194);
 }
 
 button:hover,
@@ -528,7 +530,7 @@ footer a:hover {
 }
 
 
-.bookFormH2{
+.bookFormH2,.authorFormH2{
   margin: auto;
   width:fit-content;
   font-size: 3em;
@@ -602,4 +604,8 @@ footer a:hover {
 
 .payment h1 {
   padding: 20px;
+}
+
+.mrgLeft2 {
+  margin-left: 2em;
 }
