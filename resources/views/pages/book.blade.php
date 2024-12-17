@@ -41,9 +41,11 @@
             <p><span class="bookPrice">{{ $book->price }}€</span></p>
             <div class="bookPageActions">
                 <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
-                <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
-                    <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
-                </button>
+                @auth
+                    <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
+                        <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
+                    </button>
+                @endauth
             </div>
         </div>
     </div>

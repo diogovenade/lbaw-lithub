@@ -23,6 +23,6 @@
             <button class="wishlist-heart filled-heart" data-book-id="{{ $item->book->id }}">
                 <i class="fa-heart fa-solid"></i>
             </button>
-            <button class="add-to-cart">Add to cart</button>
+            <button id="add-to-cart-button" data-book-id="{{ $item->book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
     </div>
 </div>

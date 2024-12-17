@@ -11,10 +11,16 @@ use Illuminate\Support\Facades\Auth;
 class WishlistController extends Controller
 {
     public function view() {
+        $user = Auth::user();
+
+        if (!$user) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $wishlist = Wishlist::where('user_id', Auth::id())->with('book')->get()->sortByDesc(function ($item) {
             return $item->book->stock;
         });
-        $user = Auth::user();
+
         return view('pages.wishlist', compact('wishlist', 'user'));
     }
 
