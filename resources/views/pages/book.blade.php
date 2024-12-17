@@ -111,6 +111,8 @@
             </div>
             @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
             <button id="add-review-button">Add Review</button>
+            @else
+            <p><strong>You can only review a purchased and delivered book.</strong></p>
             @endif
             @endforeach
         </div>
@@ -120,6 +122,8 @@
             <p>No reviews yet!</p>
             @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
             <button id="add-review-button">Add Review</button>
+            @else
+            <p><strong>You can only review a purchased and delivered book.</strong></p>
             @endif
         </div>
     @endif

@@ -72,6 +72,11 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
+
     public static function searchUsers($query)
     {
         return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])->where('is_admin','=',false)

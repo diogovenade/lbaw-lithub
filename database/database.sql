@@ -128,6 +128,8 @@ CREATE TABLE notification (
    id SERIAL PRIMARY KEY,
    is_order_notification BOOLEAN NOT NULL,
    date TIMESTAMP WITH TIME ZONE NOT NULL,
+   is_read BOOLEAN NOT NULL DEFAULT FALSE,
+   notification_message TEXT NOT NULL,
    user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
    order_id INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
    book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
@@ -321,8 +323,8 @@ EXECUTE FUNCTION prevent_duplicate_reviews();
 CREATE OR REPLACE FUNCTION create_order_notification()
 RETURNS TRIGGER AS $$
 BEGIN
-   INSERT INTO notification (is_order_notification, date, user_id, order_id)
-   VALUES (TRUE, NOW(), NEW.user_id, NEW.id);
+   INSERT INTO notification (is_order_notification, date, notification_message, user_id, order_id)
+   VALUES (TRUE, NOW(), 'Order ' || NEW.id || ' has been ' || NEW.status || '.', NEW.user_id, NEW.id);
    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;

@@ -19,6 +19,8 @@ use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\AuthorListController;
 use App\Http\Controllers\ReviewController;
 
+use App\Http\Controllers\NotificationController;
+
 
 
 /*
@@ -123,3 +125,7 @@ Route::controller(OrderController::class)->group(function () {
 Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
 Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
 Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+
+// Notifications
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');
