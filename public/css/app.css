@@ -564,6 +564,39 @@ footer a:hover {
   padding: 20px;
 }
 
-.filled-heart {
+.wishlist-heart.filled-heart .fa-heart {
   color: red;
+}
+
+.wishlist-heart .fa-heart {
+  color: black;
+}
+
+.wishlist-heart {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5em;
+}
+
+.wishlist-heart:hover, .wishlist-heart:focus {
+  background: none;
+  color: red;
+}
+
+.bookInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bookActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bookPageActions {
+  display: flex;
+  align-items: center;
 }

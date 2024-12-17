@@ -26,6 +26,7 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        <script src="{{url('js/wishlist.js')}}"></script>
         @stack('scripts')
     </head>
     <body>

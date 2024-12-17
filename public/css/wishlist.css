@@ -30,26 +30,14 @@
     padding-left: 20px;
 }
 
-.wishlist-item-remove {
-    display: flex;
-    justify-content: center;
-}
-
 .wishlist a:hover {
     color: black;
     font-size: larger;
     transition: 1s;
 }
 
-.remove-button {
-    background: none;
-    border: none;
-    color: black;
-    cursor: pointer;
-    font-size: 1.5em;
-}
-
-.remove-button:hover, .remove-button:focus {
-    background: none;
-    color: black;
+.wishlist-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }

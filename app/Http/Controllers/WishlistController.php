@@ -17,4 +17,33 @@ class WishlistController extends Controller
         $user = Auth::user();
         return view('pages.wishlist', compact('wishlist', 'user'));
     }
+
+    public function add($bookId) {
+        $userId = Auth::id();
+        $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $bookId)->first();
+        if (!$inWishlist) {
+            Wishlist::create([
+                'user_id' => $userId,
+                'book_id' => $bookId
+            ]);
+        }
+
+        return response()->json(['success' => true]);
+    }
+
+    public function remove($bookId)
+    {
+        $userId = Auth::id();
+        
+        $inWishlist = Wishlist::where('user_id', $userId)
+                            ->where('book_id', $bookId)
+                            ->first();
+
+        if ($inWishlist) {
+            $inWishlist->delete();
+        }
+
+        return response()->json(['success' => true]);
+    }
+
 }

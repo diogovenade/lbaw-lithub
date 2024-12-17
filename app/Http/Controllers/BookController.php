@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Wishlist;
+
  
 
 class BookController extends Controller
@@ -14,13 +16,18 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
-        if (!Auth::check() || !Auth::user()->is_admin ){ //Not authenticated or an average user
-            return view('pages.book', compact('book', 'avgRating'));
+        $inWishlist = false;
+
+        if (Auth::check()) {
+            $userId = Auth::id();
+            $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $id)->exists();
         }
-        else
-        {
-            $this->authorize('editBook',$book);
-            return redirect(route('EditBookForm',['id' => $id]));
+
+        if (!Auth::check() || !Auth::user()->is_admin) {
+            return view('pages.book', compact('book', 'avgRating', 'inWishlist'));
+        } else {
+            $this->authorize('editBook', $book);
+            return redirect(route('EditBookForm', ['id' => $id]));
         }
     }
 

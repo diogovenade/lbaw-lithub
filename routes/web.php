@@ -128,4 +128,6 @@ Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('revi
 
 Route::controller(WishlistController::class)->group(function () {
     Route::get('/wishlist', 'view')->name('wishlist.view');
+    Route::post('/wishlist/add/{book}', 'add')->name('wishlist.add');
+    Route::post('/wishlist/remove/{book}', 'remove')->name('wishlist.remove');
 });

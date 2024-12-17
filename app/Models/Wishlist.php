@@ -11,6 +11,8 @@ class Wishlist extends Model
     protected $table = 'wish_list';
     public $timestamps = false;
 
+    public $incrementing = false;
+
     protected $fillable = [
         'user_id',
         'book_id',
@@ -24,4 +26,12 @@ class Wishlist extends Model
         return $this->belongsTo(Book::class, 'book_id');
     }
 
+
+    protected function setKeysForSaveQuery($query)
+    {
+        $query->where('user_id', $this->getAttribute('user_id'))
+              ->where('book_id', $this->getAttribute('book_id'));
+
+        return $query;
+    }
 }

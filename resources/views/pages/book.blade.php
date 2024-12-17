@@ -39,7 +39,12 @@
                  ({{ $book->reviews->count() }})
             </p>
             <p><span class="bookPrice">{{ $book->price }}€</span></p>
-            <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+            <div class="bookPageActions">
+                <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+                <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
+                    <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
+                </button>
+            </div>
         </div>
     </div>
 

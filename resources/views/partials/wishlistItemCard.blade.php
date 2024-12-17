@@ -1,4 +1,4 @@
-<div class="wishlist-item">
+<div class="wishlist-item" data-context="wishlist">
     <a href="{{url('/books/' . $item->book->id )}}">
         @php
             $imagePath = public_path('images/covers/' . $item->book->isbn . '.jpg');
@@ -20,11 +20,9 @@
         </p>
     </div>
     <div class="wishlist-actions">
-        <div class="wishlist-item-remove">
-            <button class="remove-button"><i class="fa-heart fa-solid filled-heart"></i></button>
-        </div>
-        <div class="wishlist-item-add">
+            <button class="wishlist-heart filled-heart" data-book-id="{{ $item->book->id }}">
+                <i class="fa-heart fa-solid"></i>
+            </button>
             <button class="add-to-cart">Add to cart</button>
-        </div>
     </div>
 </div>
