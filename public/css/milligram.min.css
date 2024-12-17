@@ -157,3 +157,11 @@ img {
 .resize-none {
     resize: none;
 }
+
+.grid-col-span-2{
+    grid-column: span 2;
+}
+
+.margin-2{
+    margin: 2em
+}

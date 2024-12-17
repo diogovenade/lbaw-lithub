@@ -520,26 +520,26 @@ VALUES
 -----------------------------------------
 INSERT INTO author (name, biography, picture)
 VALUES 
-('Isaac Asimov', 'Famous science fiction author, known for works like Foundation.', 'asimov.jpg'),
-('J.K. Rowling', 'Author of the Harry Potter series.', 'rowling.jpg'),
-('George Orwell', 'Known for dystopian novels such as 1984 and Animal Farm.', 'orwell.jpg'),
-('Agatha Christie', 'The Queen of Mystery, creator of Hercule Poirot.', 'christie.jpg'),
-('J.R.R. Tolkien', 'Fantasy author, known for The Lord of the Rings.', 'tolkien.jpg'),
-('Stephen King', 'Master of horror with novels like It and The Shining.', 'king.jpg'),
-('Harper Lee', 'Author of To Kill a Mockingbird.', 'lee.jpg'),
-('Ernest Hemingway', 'Famous for works like The Old Man and the Sea.', 'hemingway.jpg'),
-('Jane Austen', 'Author known for novels like Pride and Prejudice.', 'austen.jpg'),
-('Mark Twain', 'Known for The Adventures of Tom Sawyer and Huckleberry Finn.', 'twain.jpg'),
-('Charles Dickens', 'Notable works include A Tale of Two Cities and Oliver Twist.', 'dickens.jpg'),
-('Virginia Woolf', 'Known for Mrs. Dalloway and A Room of One’s Own.', 'woolf.jpg'),
-('F. Scott Fitzgerald', 'Author of The Great Gatsby.', 'fitzgerald.jpg'),
-('Emily Brontë', 'Author of Wuthering Heights.', 'bronte.jpg'),
-('Leo Tolstoy', 'Known for epic novels like War and Peace.', 'tolstoy.jpg'),
-('Gabriel Garcia Marquez', 'Known for One Hundred Years of Solitude.', 'marquez.jpg'),
-('H.G. Wells', 'Pioneer of science fiction with works like The War of the Worlds.', 'wells.jpg'),
-('Mary Shelley', 'Author of Frankenstein, one of the earliest sci-fi novels.', 'shelley.jpg'),
-('Arthur Conan Doyle', 'Creator of Sherlock Holmes.', 'doyle.jpg'),
-('J.D. Salinger', 'Author of The Catcher in the Rye.', 'salinger.jpg');
+('Isaac Asimov', 'Famous science fiction author, known for works like Foundation.', '1.jpg'),
+('J.K. Rowling', 'Author of the Harry Potter series.', '2.jpg'),
+('George Orwell', 'Known for dystopian novels such as 1984 and Animal Farm.', '3.jpg'),
+('Agatha Christie', 'The Queen of Mystery, creator of Hercule Poirot.', '4.jpg'),
+('J.R.R. Tolkien', 'Fantasy author, known for The Lord of the Rings.', '5.jpg'),
+('Stephen King', 'Master of horror with novels like It and The Shining.', '6.jpg'),
+('Harper Lee', 'Author of To Kill a Mockingbird.', '7.jpg'),
+('Ernest Hemingway', 'Famous for works like The Old Man and the Sea.', '8.jpg'),
+('Jane Austen', 'Author known for novels like Pride and Prejudice.', '9.jpg'),
+('Mark Twain', 'Known for The Adventures of Tom Sawyer and Huckleberry Finn.', '10.jpg'),
+('Charles Dickens', 'Notable works include A Tale of Two Cities and Oliver Twist.', '11.jpg'),
+('Virginia Woolf', 'Known for Mrs. Dalloway and A Room of One’s Own.', '12.jpg'),
+('F. Scott Fitzgerald', 'Author of The Great Gatsby.', '13.jpg'),
+('Emily Brontë', 'Author of Wuthering Heights.', '14.jpg'),
+('Leo Tolstoy', 'Known for epic novels like War and Peace.', '15.jpg'),
+('Gabriel Garcia Marquez', 'Known for One Hundred Years of Solitude.', '16.jpg'),
+('H.G. Wells', 'Pioneer of science fiction with works like The War of the Worlds.', '17.jpg'),
+('Mary Shelley', 'Author of Frankenstein, one of the earliest sci-fi novels.', '18.jpg'),
+('Arthur Conan Doyle', 'Creator of Sherlock Holmes.', '19.jpg'),
+('J.D. Salinger', 'Author of The Catcher in the Rye.', '20.jpg');
 
 -----------------------------------------
 -- Insert sample data for country (10 entries)

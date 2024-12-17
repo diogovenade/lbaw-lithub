@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
         data.data.forEach(author => {
             // Create the <a> element to wrap the article
             const link = document.createElement('a');
-            link.href = `/authors/${author.id}`; // Set the href attribute dynamically
+            link.href = `/editAuthor/${author.id}`; // Set the href attribute dynamically
         
             // Create the <article> container for the book details
             const resultItemContainer = document.createElement('article');

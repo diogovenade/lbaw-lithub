@@ -39,7 +39,7 @@ class FileController extends Controller
                 $fileName = User::find($id)->profile_picture;
                 break;
             case 'author':
-                $fileName = Author::find($is)->picture;
+                $fileName = Author::find($id)->picture;
                 break;
             }
     
@@ -69,7 +69,6 @@ class FileController extends Controller
         $type = $request->type;
         $id = $request->id;
         $extension = $file->getClientOriginalExtension();
-
         if (!in_array($extension, ['jpg', 'jpeg', 'png', 'gif'])) {
             return redirect()->back()->with('image_error', 'Invalid file format. Only jpg, jpeg, png, and gif are allowed.');
         }

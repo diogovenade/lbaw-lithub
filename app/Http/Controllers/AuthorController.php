@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\FileController;
 use App\Models\Author;
 use Illuminate\Http\Request;
@@ -50,10 +51,46 @@ class AuthorController extends Controller
         $fileController->upload($request);
         return redirect()->route('Admin.Page')->with('success', 'Author added successfully.');
 
-    }catch (e){
+        }catch (e){
+            return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
+        }
+        return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
     }
-    return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
 
-}
+    public function editAuthor(Request $request) {
+        try {
+            $request->validate([
+                'file' => 'nullable|image|mimes:jpg,png,jpeg',
+                'name' => 'required|string|max:250',
+                'biography' => 'required|string|max:2000'
+            ]);
+
+            $author =  Author::findOrFail($request->author_id);
+            $this->authorize('edit',$author);
+
+            DB::beginTransaction();
+            $author->update([
+                'name' => e($request->name),
+                'biography' => e($request->biography),
+            ]);
+
+            DB::commit();
+
+            if ($request->hasFile('file')) {
+                $fileController = new FileController();
+                $request->merge([
+                    'type' => 'author',
+                    'id' => $author->id
+                ]);
+                $fileController->remove($request);
+                $fileController->upload($request);
+                \Log::alert("File handled");
+
+            }
+            return redirect()->to(session('Admin.Page'))->with('success', 'Author edited successfully!');
+        } catch (e) {
+            return redirect()->route('Admin.Page')->with('error', 'An error occurred while editing the author.');
+        }
+    }
 
 }

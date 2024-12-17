@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Http\Controllers\FileController;
 
 class Author extends Model
 {
@@ -24,9 +25,9 @@ class Author extends Model
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function books()
-{
-    return $this->belongsToMany(Book::class, 'authorship', 'author_id', 'book_id');
-}
+    {
+        return $this->belongsToMany(Book::class, 'authorship', 'author_id', 'book_id');
+    }
 
 
     /**
