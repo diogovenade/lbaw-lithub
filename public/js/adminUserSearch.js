@@ -62,7 +62,6 @@
                   userIdInput.type = 'hidden';
                   userIdInput.name = 'user_id';
                   userIdInput.value = user.id;
-          
                   const blockUserButton = document.createElement('button');
                   blockUserButton.type = 'button';
                   blockUserButton.classList.add('block-user-btn');
@@ -75,6 +74,26 @@
                   blockUserForm.appendChild(userIdInput);
                   blockUserForm.appendChild(blockUserButton);
           
+
+                  // Promote User Form
+                  const promoteUserForm = document.createElement('form');
+                  promoteUserForm.method = 'POST';
+                  promoteUserForm.action = 'togglePromoteUser';
+                  promoteUserForm.classList.add('promote-user-form');
+          
+                  const promoteUserButton = document.createElement('button');
+                  promoteUserButton.type = 'button';
+                  promoteUserButton.classList.add('promote-user-btn');
+                  if (user.is_admin){
+                    promoteUserButton.textContent = 'Remove Admin';
+                  }else{
+                    promoteUserButton.textContent = 'Promote to Admin';
+                  }
+          
+                  promoteUserForm.appendChild(userIdInput.cloneNode());
+                  promoteUserForm.appendChild(promoteUserButton);
+
+
                   // Ban User Button
                   const banUserForm = document.createElement('form');
                   banUserForm.method = 'POST';
@@ -85,12 +104,13 @@
                   banUserButton.type = 'button';
                   banUserButton.classList.add('ban-user-btn');
                   banUserButton.textContent = 'Ban User';
-                  banUserForm.appendChild(userIdInput);
+                  banUserForm.appendChild(userIdInput.cloneNode());
                   banUserForm.appendChild(banUserButton);
           
                   // Append all actions to the action section
                   actionSection.appendChild(activeOrdersLink);
                   actionSection.appendChild(blockUserForm);
+                  actionSection.appendChild(promoteUserForm);
                   actionSection.appendChild(banUserForm);
           
                   // Assemble the user card
@@ -108,6 +128,7 @@
                 userResultsContainer.appendChild(noUserMessage);
             }
         handleBlock();
+        handlePromote();
         handleBan();
         if (data.pagination && data.pagination.last_page !== 1) {
           const { current_page, last_page } = data.pagination;
@@ -160,8 +181,8 @@
 
     function handleBlock(){
       const blockButtons = document.querySelectorAll('.block-user-btn');
-
-    blockButtons.forEach(button => {
+      
+      blockButtons.forEach(button => {
         button.addEventListener('click', function (e) {
             e.preventDefault(); // Prevent the default action of the button (form submission)
             
@@ -175,8 +196,36 @@
             }
 
             if (confirmBlock) {
-                // Find the form associated with this block action
                 const blockForm = button.closest('.block-user-form');
+                const csrfToken  = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = '_token';
+                csrfInput.value = csrfToken;
+                blockForm.appendChild(csrfInput);
+
+                blockForm.submit();
+            }
+        });
+    });
+    }
+
+    function handlePromote() {
+      const promoteButtons = document.querySelectorAll('.promote-user-btn');
+
+      promoteButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            let confirmPromote;
+            if (button.textContent === 'Promote to Admin'){
+              confirmPromote = confirm(`Are you sure you want to promote the user to admin?`);
+            }else{
+              confirmPromote = confirm(`Are you sure you want remove admin status from the user?`);
+            }
+
+            if (confirmPromote) {
+                const promoteForm = button.closest('.promote-user-form');
                 const csrfToken  = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
                 const csrfInput = document.createElement('input');
                         csrfInput.type = 'hidden';
@@ -184,8 +233,7 @@
                         csrfInput.value = csrfToken;
                         blockForm.appendChild(csrfInput);
 
-                // Submit the form to block the user
-                blockForm.submit();
+                promoteForm.submit();
             }
         });
     });

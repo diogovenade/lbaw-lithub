@@ -16,14 +16,8 @@ class BookController extends Controller
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
         $inWishlist = false;
-
-
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return view('pages.book', compact('book', 'avgRating', 'inWishlist'));
-        } else {
-            $this->authorize('editBook', $book);
-            return redirect(route('EditBookForm', ['id' => $id]));
-        }
+        $isAdmin = Auth::check() && Auth::user()->is_admin;
+        return view('pages.book', compact('book', 'avgRating', 'inWishlist','isAdmin'));
     }
 
     public function editBook(Request $request)
