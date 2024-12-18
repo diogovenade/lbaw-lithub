@@ -40,7 +40,6 @@ class OrderController extends Controller
         try {
             DB::beginTransaction();
         
-            // Your database operations go here.
             $newStatus = $request->orderStatus;
             $order = Order::findOrFail($request->orderId);
             $order->status = $newStatus;
@@ -65,7 +64,6 @@ class OrderController extends Controller
             }
             $order->save();
         
-            // Commit the transaction if everything is fine.
             DB::commit();
 
         } catch (\Exception $e) {

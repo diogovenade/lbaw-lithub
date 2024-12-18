@@ -22,6 +22,8 @@ use App\Http\Controllers\AuthorListController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 
+use App\Http\Controllers\NotificationController;
+
 
 
 /*
@@ -155,3 +157,6 @@ Route::controller(RecoverPasswordController::class)->group(function () {
     Route::get('/recoverpassword/reset/{token}', 'showResetForm')->name('recoverpassword.showresetform');
     Route::post('/recoverpassword/reset', 'reset')->name('recoverpassword.reset');
 });
+// Notifications
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');

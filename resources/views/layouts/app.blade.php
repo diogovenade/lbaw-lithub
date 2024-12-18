@@ -74,6 +74,10 @@
                                 <i class="fa-solid fa-heart fa-lg"></i>
                                 <span>Wish</span>
                             </a>
+                            <a class="button iconButton" href="{{ route('notifications.index') }}">
+                                <i class="fa-solid fa-bell fa-lg"></i>
+                                <span class="circle-badge">{{ Auth::user()->notifications()->where('is_read', false)->count() }}</span>
+                            </a>
                         @endif
                             <a class="button iconButton" href="{{url('logout')}}">
                                 <i class="fa-solid fa-circle-xmark fa-lg"></i>
