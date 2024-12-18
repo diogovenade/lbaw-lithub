@@ -134,8 +134,7 @@ Route::controller(WishlistController::class)->group(function () {
     Route::post('/wishlist/remove/{book}', 'remove')->name('wishlist.remove');
 });
 
-Route::post('/send', [MailController::class, 'send']);
-
 Route::controller(RecoverPasswordController::class)->group(function () {
     Route::get('/recoverpassword', 'view')->name('recoverpassword');
+    Route::post('/recoverpassword/send', 'send')->name('recoverpassowrd.send');
 });
