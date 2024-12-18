@@ -28,12 +28,13 @@
         Login
     </button>
     <a class="button button-outline" href="{{ route('register') }}">Register</a>
+
+    <a class="recover-password" href="{{ route('recoverpassword')}}">Recover password</a>
+    
     @if (session('success'))
         <p class="success">
             {{ session('success') }}
         </p>
     @endif
-
-    <a class="recover-password" href="{{ route('recoverpassword')}}">Recover password</a>
 </form>
 @endsection

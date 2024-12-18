@@ -137,4 +137,6 @@ Route::controller(WishlistController::class)->group(function () {
 Route::controller(RecoverPasswordController::class)->group(function () {
     Route::get('/recoverpassword', 'view')->name('recoverpassword');
     Route::post('/recoverpassword/send', 'send')->name('recoverpassowrd.send');
+    Route::get('/recoverpassword/reset/{token}', 'showResetForm')->name('recoverpassword.showresetform');
+    Route::post('/recoverpassword/reset', 'reset')->name('recoverpassword.reset');
 });
