@@ -16,7 +16,7 @@ CREATE TYPE language AS ENUM ('English', 'Portuguese', 'French', 'Spanish', 'Ger
 
 CREATE TYPE binding AS ENUM ('Hard cover', 'Soft cover', 'Saddle stitching', 'Spiral binding', 'Wire binding');
 
-CREATE TYPE payment_type AS ENUM ('Transfer', 'Card', 'MBWay');
+CREATE TYPE payment_type AS ENUM ('Transfer', 'Card', 'MBWay', 'PayPal');
 -----------------------------------------
 -- Tables
 -----------------------------------------

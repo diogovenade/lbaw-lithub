@@ -23,6 +23,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PayPalController;
 
 
 
@@ -131,6 +132,9 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/checkout', 'checkout')->name('cart.checkout');
     Route::get('/cart/payment', 'showPaymentForm')->name('cart.payment');
     Route::post('/cart/payment', 'showPaymentForm')->name('cart.payment.process');
+    Route::post('/cart/paypal', [PayPalController::class, 'createPayment'])->name('cart.paypal');
+Route::get('/cart/paypal/success', [PayPalController::class, 'executePayment'])->name('cart.paypal.success');
+Route::get('/cart/paypal/cancel', [PayPalController::class, 'cancelPayment'])->name('cart.paypal.cancel');
 });
 
 // Order
