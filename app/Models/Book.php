@@ -151,7 +151,6 @@ class Book extends Model
     
         return $booksQuery->paginate(20);
     }
-    }
 
     public static function adminSearchBook($query, $booksToInclude)
     {
@@ -178,4 +177,5 @@ class Book extends Model
     }
 
     return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);
+}
 }
