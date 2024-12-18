@@ -97,11 +97,6 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     font-weight: 800;
 }
 
-.bookInfo{
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-}
-
 .authorCard {
     display: flex;
     padding: 2em;

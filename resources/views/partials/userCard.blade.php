@@ -8,5 +8,10 @@
         <a><button>Block User</button></a>
         <a><button>Ban User</button></a>
 
+        <form method="POST" action="{{ route('user.delete', ['id' => $user->id]) }}" style="display:inline;" id="delete-user-form-{{ $user->id }}">
+            @csrf
+            @method('DELETE')
+            <button type="button" class="delete-user" data-user-id="{{ $user->id }}">Delete User</button>
+        </form>
     </section>
 </article>

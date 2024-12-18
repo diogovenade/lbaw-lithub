@@ -18,6 +18,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\AuthorListController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\WishlistController;
 
 
 
@@ -56,6 +57,7 @@ Route::controller(UserController::class)->group(function () {
 
     Route::post('/file/upload', [FileController::class, 'upload']);
     Route::post('/file/remove', [FileController::class, 'remove']);
+    Route::delete('/user/{id}', [UserController::class, 'deleteUser'])->name('user.delete');
 });
 
 //Book
@@ -137,3 +139,10 @@ Route::controller(OrderController::class)->group(function () {
 Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
 Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
 Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+
+
+Route::controller(WishlistController::class)->group(function () {
+    Route::get('/wishlist', 'view')->name('wishlist.view');
+    Route::post('/wishlist/add/{book}', 'add')->name('wishlist.add');
+    Route::post('/wishlist/remove/{book}', 'remove')->name('wishlist.remove');
+});

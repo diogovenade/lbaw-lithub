@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Models\Wishlist;
 
 class BookController extends Controller
 {
@@ -14,15 +15,14 @@ class BookController extends Controller
     {
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
-        if (!Auth::check() || !Auth::user()->is_admin ){ //Not authenticated or an average user
-            return view('pages.book', compact('book', 'avgRating'));
-        }
-        else
-        {
-            $this->authorize('editBook',$book);
-            session()->put('previous_url', url()->previous());
+        $inWishlist = false;
 
-            return redirect(route('EditBookForm',['id' => $id]));
+
+        if (!Auth::check() || !Auth::user()->is_admin) {
+            return view('pages.book', compact('book', 'avgRating', 'inWishlist'));
+        } else {
+            $this->authorize('editBook', $book);
+            return redirect(route('EditBookForm', ['id' => $id]));
         }
     }
 

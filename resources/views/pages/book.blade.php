@@ -39,7 +39,14 @@
                  ({{ $book->reviews->count() }})
             </p>
             <p><span class="bookPrice">{{ $book->price }}€</span></p>
-            <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+            <div class="bookPageActions">
+                <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+                @auth
+                    <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
+                        <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
+                    </button>
+                @endauth
+            </div>
         </div>
     </div>
 
@@ -82,7 +89,14 @@
                             @endfor
                         </span>
                     </p>
-                    <p> {{ $review->user->name }} | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}</p>
+                    <p>
+                        @if (is_null($review->user_id))
+                            Anonymous
+                        @else
+                            {{ $review->user->name }}
+                        @endif
+                        | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}
+                    </p>
                 </div>
                 <p class="review-comment">{{ $review->comment }}</p>
                 @if (Auth::check() && Auth::id() === $review->user_id)

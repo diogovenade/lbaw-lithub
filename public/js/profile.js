@@ -118,3 +118,9 @@ function initializeProfilePage() {
 }
 
 document.addEventListener('DOMContentLoaded', initializeProfilePage);
+
+document.getElementById('delete-account').addEventListener('click', function () {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone')) {
+        document.getElementById('delete-account-form').submit();
+    }
+});
