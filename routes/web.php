@@ -1,6 +1,8 @@
 <?php
 use App\Http\Controllers\CartItemController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\MainPageController;
+use App\Http\Controllers\Auth\RecoverPasswordController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AboutPageController;
@@ -130,4 +132,10 @@ Route::controller(WishlistController::class)->group(function () {
     Route::get('/wishlist', 'view')->name('wishlist.view');
     Route::post('/wishlist/add/{book}', 'add')->name('wishlist.add');
     Route::post('/wishlist/remove/{book}', 'remove')->name('wishlist.remove');
+});
+
+Route::post('/send', [MailController::class, 'send']);
+
+Route::controller(RecoverPasswordController::class)->group(function () {
+    Route::get('/recoverpassword', 'view')->name('recoverpassword');
 });

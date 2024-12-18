@@ -33,5 +33,7 @@
             {{ session('success') }}
         </p>
     @endif
+
+    <a class="recover-password" href="{{ route('recoverpassword')}}">Recover password</a>
 </form>
 @endsection
