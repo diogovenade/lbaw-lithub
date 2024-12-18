@@ -346,12 +346,18 @@ input#adminSearchbar {
     justify-content: left;
 }
 
+.checkout-details input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 4em;
+}
+
 .order-item {
     border: 1px solid #ddd;
     border-radius: 15px;
     background: linear-gradient(135deg, #ffffff, #f3f4f6);
     box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-    width: 320px;
+    width: 20%;
     padding: 20px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
@@ -572,6 +578,34 @@ footer a:hover {
   width: 250px;
   height: 450px;
   object-fit: contain;
+}
+
+.bookCard {
+  border-radius: 20px;
+  background-color: rgba(100, 65, 23, 0.1);
+  margin-bottom: 1em;
+  justify-content: center;
+}
+
+.bookCard > a {
+  margin: 1em 1em 0.5em 1em;
+}
+
+.bookCard .bookInfo {
+  margin: 0em 1em;
+}
+
+.bookCard img.bookCardInfo {
+  width: 260px;
+  height: 450px;
+  object-fit: cover;
+}
+
+#bookdetails .top-section .top-left img {
+  padding: 2em;
+  margin-left: 2em;
+  background: rgba(100, 65, 23, 0.1);
+  border-radius: 20px;
 }
 
 .flex-align-center{

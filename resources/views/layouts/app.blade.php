@@ -76,7 +76,13 @@
                             </a>
                             <a class="button iconButton" href="{{ route('notifications.index') }}">
                                 <i class="fa-solid fa-bell fa-lg"></i>
-                                <span class="circle-badge">{{ Auth::user()->notifications()->where('is_read', false)->count() }}</span>
+                                @php
+                                    $number = Auth::user()->notifications()->where('is_read', false)->count();
+                                @endphp
+
+                                @if ($number != 0)
+                                    <span class="circle-badge">{{ $number }}</span>
+                                @endif
                             </a>
                         @endif
                             <a class="button iconButton" href="{{url('logout')}}">
