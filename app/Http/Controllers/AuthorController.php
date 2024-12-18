@@ -84,7 +84,6 @@ class AuthorController extends Controller
                 ]);
                 $fileController->remove($request);
                 $fileController->upload($request);
-                \Log::alert("File handled");
 
             }
             return redirect()->to(session('Admin.Page'))->with('success', 'Author edited successfully!');

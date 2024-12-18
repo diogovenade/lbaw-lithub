@@ -42,4 +42,9 @@ class UserPolicy
         return Book::where('id', $id)->exists();
     }
 
+    public function blockUser(User $admin, $id): bool{
+        $user = User::find($id);
+        return $admin->is_admin && isset($user);
+    }
+
 }

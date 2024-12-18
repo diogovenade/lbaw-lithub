@@ -44,20 +44,6 @@ class SearchController extends Controller
             return redirect('/');
         }
     }
-    
-    
-    
-
-    public function searchUsers(Request $request) {
-        $query  = trim($request->input('query'));
-        if (!Auth::check() || !Auth::user()->is_admin)
-        {
-            return redirect('/');
-        }
-        $users = User::searchUsers($query);
-        return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
-
-    }
 
     public function adminAuthorSearch(Request $request)
     {
@@ -111,4 +97,41 @@ class SearchController extends Controller
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
+
+    public function AdminUserSearch(Request $request) {
+        try {
+            $request->validate([
+                'query' => 'nullable|string|max:255',
+                'usersToInclude' => 'required|string|in:Normal,All,Blocked',  // Acceptable values: Normal, All, Blocked
+                'page' => 'nullable|integer|min:1'
+            ]);
+
+            $query = trim($request->input('query'));
+            $usersToInclude = $request->input('usersToInclude');
+            $users = User::searchUsers($query, $usersToInclude,Auth::id());
+
+
+
+
+
+            return response()->json([
+                'data' => $users->items(),  // Users data for the current page
+                'pagination' => [
+                    'total' => $users->total(), // Total number of users
+                    'per_page' => $users->perPage(), // Number of users per page
+                    'current_page' => $users->currentPage(), // Current page number
+                    'last_page' => $users->lastPage(), // Total number of pages
+                    'next_page_url' => $users->nextPageUrl(), // URL for the next page (if exists)
+                    'prev_page_url' => $users->previousPageUrl(), // URL for the previous page (if exists)
+                ]
+            ]);
+
+        }catch(e){
+            \Log::alert("e->getMessage()");
+
+            \Log::alert(e->getMessage());
+            return response()->json([]);
+        }
+    }
+
 }

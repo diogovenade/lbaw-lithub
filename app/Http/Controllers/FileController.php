@@ -97,7 +97,6 @@ class FileController extends Controller
     public function remove(Request $request) {
         $id = $request->id;
         $type = $request->type;
-    
         if ($type === 'profile') {
             $user = User::find($id);
             if ($user->profile_picture && Storage::disk(self::$diskName)->exists($type . '/' . $user->profile_picture)) {

@@ -9,7 +9,6 @@ use App\Models\Category;
 class CategoryController extends Controller
 {
     public function api_search(Request $request) {
-
         $genre = $request->input('genre');
         $selected = explode(",", $request->input('selected'));
         $genres = Category::where('name', 'ilike', '%' . $genre . '%');

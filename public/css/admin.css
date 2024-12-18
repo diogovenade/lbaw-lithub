@@ -89,7 +89,6 @@
 
 #manageBooksWrapper input, #manageBooksWrapper input::placeholder, #manageBooksWrapper select{
     color: black;
-    border-color: gray;
 }
 
 #authorForm{

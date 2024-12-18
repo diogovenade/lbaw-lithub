@@ -50,6 +50,9 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{user}', 'show')->name('user.profile');
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
     Route::get('/admin','showAdmin')->name('Admin.Page');
+    Route::post('/toggleBlockUser','toggleBlock')->name('Admin.blockUser');
+    Route::post('/banUser','ban')->name('Admin.banUser');
+
 
     Route::post('/file/upload', [FileController::class, 'upload']);
     Route::post('/file/remove', [FileController::class, 'remove']);
@@ -73,10 +76,9 @@ Route::controller(AboutPageController::class)->group(function () {
 // Search
 Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
-    Route::get('/searchUsers','searchUsers')->name('searchUsers');
     Route::post('/admin-book-search','adminBookSearch')->name('admin.Book.Search');
     Route::post('/admin-author-search','adminAuthorSearch')->name('admin.Author.Search');
-
+    Route::get('/userSearch','AdminUserSearch')->name('admin.search.authors');
     Route::post('/admin-book-list','adminBookList')->name('admin.Book.List');
 
 });
@@ -127,7 +129,7 @@ Route::controller(CartItemController::class)->group(function () {
 
 // Order
 Route::controller(OrderController::class)->group(function () {
-    Route::get('/activeOrders/{id}','list')->name('activeOrders.list');
+    Route::get('/active-orders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
 });
 

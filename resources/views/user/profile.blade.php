@@ -81,12 +81,12 @@
 
             <div class="profile-section">
                 <label for="new_password">New Password</label>
-                <input id="new_password" type="password" name="new_password" placeholder="Change your password">
+                <input id="new_password" type="password" name="new_password" placeholder="Change your password" autocomplete="new_password">
             </div>
 
             <div class="profile-section">
                 <label for="confirm_new_password">Confirm New Password</label>
-                <input id="confirm_new_password" type="password" name="new_password_confirmation" placeholder="Confirm new password">
+                <input id="confirm_new_password" type="password" name="new_password_confirmation" placeholder="Confirm new password" autocomplete="confirm_new_password">
             </div>
 
             <button type="submit">Save Changes</button>

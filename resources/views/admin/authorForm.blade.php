@@ -15,6 +15,7 @@
         <h2 class="authorFormH2">Edit Author</h2>
         <form id="authorForm" method="POST" action="{{ route('EditAuthor') }}" enctype="multipart/form-data">
             <input type="hidden" name="author_id" value="{{$author->id}}">
+            <p>If you wish to keep the picture please keep this blank</p>
     @else
         <h2 class="authorFormH2">Add Author</h2>
         <form id="authorForm" method="POST" action="{{ route('AddAuthor') }}" enctype="multipart/form-data">

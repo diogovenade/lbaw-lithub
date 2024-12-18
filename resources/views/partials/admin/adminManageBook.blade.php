@@ -1,6 +1,6 @@
 <section id="manageBooksWrapper" class="adminBodyOption">
     @push('scripts')
-        <script src="{{ asset('js/adminSearch.js') }}"></script>
+        <script src="{{ asset('js/adminBookSearch.js') }}" defer></script>
     @endpush
     <nav class="disp-flex-column">
         <button onclick="window.location.href='{{route('AddBookForm')}}';">Add Book</button>
@@ -10,7 +10,7 @@
     </nav>
     <section>
         <div>
-            <form method="POST" class="adminSearch" id ="adminBookSearchForm">
+            <form method="" class="adminSearch search-form" id ="adminBookSearchForm">
                 @csrf
                 <div class="adminSearchOption">
                     <span> <input type="radio" name="booksToInclude" value="Visible" checked>Visible</span>
@@ -32,7 +32,7 @@
         </div>
         <div id="adminBookSearchResults">
         </div>
-        <div id="paginationContainer"></div>
+        <div id="bookPaginationContainer"></div>
 
         
     </section>

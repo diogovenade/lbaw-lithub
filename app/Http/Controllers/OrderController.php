@@ -9,26 +9,10 @@ use Illuminate\Http\Request;
 class OrderController extends Controller
 {
     public function list($id) {
-        if(!Auth::check()) {
-            return redirect('/');
-
-        }else{
-            $user = Auth::user();
-            if (!(($user->is_admin) || ((strval($user->id) === $id))))
-            {
-                return redirect('/');
-            }
-            $desiredUser = User::findOrFail($id);
-            $orders = Order::activeOrders(intval($id));
-            if ($user->is_admin)
-            {
-                return view('pages.currentOrdersAdmin',compact('orders','desiredUser'));
-
-            }else{
-                return redirect('/');
-            }
-
-        }
+        $this->authorize('list',$id,OrderPolicy::class);
+        $desiredUser = User::findOrFail($id);
+        $orders = Order::activeOrders(intval($id));
+        return view('pages.currentOrdersAdmin',compact('orders','desiredUser'));
     }
 
     public function cancel(Request $request, Order $order)

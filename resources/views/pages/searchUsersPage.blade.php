@@ -10,7 +10,7 @@
             <input name="query" type="text" placeholder="Enter username or email" required>
             <button type="submit">Search</button>
         </form>
-        @if(!$users->isEmpty())
+        @if(isset($users) && !$users->isEmpty())
             <section class="userGrid">
                 @each('partials.userCard', $users, 'user')
             </section>

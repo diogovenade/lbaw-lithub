@@ -46,6 +46,10 @@ body{
     color:#606c76
 }
 
+#searchbar{
+    color: white;
+}
+
 input[type='email'],input[type='password'],input[type='search'],input[type='text'],input:not([type]),select{
     -webkit-appearance:none;
     background-color:transparent;

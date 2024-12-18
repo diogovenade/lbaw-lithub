@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Gate;
 // use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use App\Policies\SearchPolicy;
+use App\Policies\OrderPolicy;
+
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -14,7 +16,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        //
+        Order::class => OrderPolicy::class,
     ];
 
     /**
@@ -24,5 +26,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
         Gate::define('adminSearch', [SearchPolicy::class, 'adminSearch']);
+        Gate::define('list', [OrderPolicy::class, 'list']);
+
     }
 }

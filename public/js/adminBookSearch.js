@@ -4,10 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const bookResultsContainer = document.getElementById('adminBookSearchResults');
     let booksToInclude = document.querySelector('input[name="booksToInclude"]:checked').value;
     let adminSearchType = document.getElementById('adminSearchType');
-    const paginationContainer = document.getElementById('paginationContainer');
+    const paginationContainer = document.getElementById('bookPaginationContainer');
     const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
     fetchAdminBookAll(booksToInclude, 1);
-
     form.addEventListener('submit',function(e) {
         e.preventDefault();
 
@@ -28,7 +27,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     });
-
     function fetchAdminAuthorSearchResults(query, page=1){
         if (query.length === 0){
             alert("Please provide author name")
@@ -52,7 +50,6 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error fetching search results:', error); // Handle any errors
         });
     }
-
     function fetchAdminBookSearchResults(query, booksToInclude, page=1){
         if (query.length === 0){
             return fetchAdminBookAll(booksToInclude,page);
@@ -77,7 +74,6 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error fetching search results:', error); // Handle any errors
         });
     }
-
     function fetchAdminBookAll(booksToInclude, page=1){
         const data = new FormData();
         data.append('booksToInclude', booksToInclude);
@@ -99,12 +95,10 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error fetching search results:', error); // Handle any errors
         });
     }
-
-
     function updateAuthorSearchResults(data) {
         bookResultsContainer.innerHTML = '';
         if (data.data.length === 0) {
-            bookResultsContainer.innerHTML = "<section class='centerMenu'><h2>No results found</h3></section>";
+            bookResultsContainer.innerHTML = `<section class='centerMenu'><h2>No Author found for: ${searchBar.value}</h3></section>??`;
             return;
         }
         data.data.forEach(author => {
@@ -131,11 +125,10 @@ document.addEventListener('DOMContentLoaded', function () {
             bookResultsContainer.appendChild(link);
         });
     }
-
     function updateBookSearchResults(data) {
         bookResultsContainer.innerHTML = ''; // Clear previous results
         if (data.data.length === 0) {
-            bookResultsContainer.innerHTML = "<section class='centerMenu'><h2>No results found</h3></section>";
+            bookResultsContainer.innerHTML = `<section class='centerMenu'><h2>No Book found for: ${searchBar.value}</h3></section>`;
             return;
         }
         data.data.forEach(book => {
@@ -169,7 +162,6 @@ document.addEventListener('DOMContentLoaded', function () {
             bookResultsContainer.appendChild(link);
         });
     }
-    
     function updatePagination(data) {
         paginationContainer.innerHTML = ''; // Clear previous pagination links
         

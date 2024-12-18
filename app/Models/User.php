@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Http\Controllers\FileController;
+use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable
 {
@@ -72,11 +73,21 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
-    public static function searchUsers($query)
-    {
-        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])->where('is_admin','=',false)
-            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
-            ->get();
+    public static function searchUsers($query, $usersToInclude, $currentUserId)
+    {   
+        $res = User::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
+            ->where('id', '<>', $currentUserId)
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)]);
+        
+        if ($usersToInclude === 'Blocked') {
+            // Filter for Blocked users
+            $res = $res->where('is_blocked', true);
+        } elseif ($usersToInclude === 'Normal') {
+            // Filter for non-banned (normal) users
+            $res = $res->where('is_blocked', false);
+        }
+
+        return $res->paginate(15);
     }
 
     public function getProfileImage()
