@@ -133,8 +133,8 @@ Route::controller(CartItemController::class)->group(function () {
     Route::get('/cart/payment', 'showPaymentForm')->name('cart.payment');
     Route::post('/cart/payment', 'showPaymentForm')->name('cart.payment.process');
     Route::post('/cart/paypal', [PayPalController::class, 'createPayment'])->name('cart.paypal');
-Route::get('/cart/paypal/success', [PayPalController::class, 'executePayment'])->name('cart.paypal.success');
-Route::get('/cart/paypal/cancel', [PayPalController::class, 'cancelPayment'])->name('cart.paypal.cancel');
+    Route::get('/cart/paypal/success', [PayPalController::class, 'executePayment'])->name('cart.paypal.success');
+    Route::get('/cart/paypal/cancel', [PayPalController::class, 'cancelPayment'])->name('cart.paypal.cancel');
 });
 
 // Order

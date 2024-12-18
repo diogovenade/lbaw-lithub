@@ -24,7 +24,6 @@ class PayPalController extends Controller
             return $item->book->price * $item->quantity;
         });
 
-        // Store address, zip_code, and phone in the session
         session([
             'address' => $request->address,
             'zip_code' => $request->zip_code,
@@ -71,9 +70,21 @@ class PayPalController extends Controller
             DB::transaction(function () use ($request) {
                 $userId = Auth::id();
                 $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
-                $totalAmount = $cartItems->sum(function ($item) {
-                    return $item->book->price * $item->quantity;
-                });
+
+                if ($cartItems->isEmpty()) {
+                    throw new \Exception('Your cart is empty.');
+                }
+                
+                $totalAmount = 0;
+                foreach ($cartItems as $item) {
+                    if ($item->book->stock < $item->quantity) {
+                        throw new \Exception('Insufficient stock for book: ' . $item->book->title);
+                    }
+                    $discountedPrice = $item->book->discount 
+                        ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                        : $item->book->price;
+                    $totalAmount += $discountedPrice * $item->quantity;
+                }
 
                 $address = session('address');
                 $zip_code = session('zip_code');
@@ -81,7 +92,6 @@ class PayPalController extends Controller
 
                 $payment = Payment::create([
                     'payment_type' => 'PayPal',
-                    'amount' => $totalAmount,
                 ]);
 
                 $order = Order::create([
@@ -95,12 +105,16 @@ class PayPalController extends Controller
                 ]);
 
                 foreach ($cartItems as $item) {
+                    $discountedPrice = $item->book->discount 
+                        ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                        : $item->book->price;
+        
                     $order->orderBooks()->create([
                         'book_id' => $item->book->id,
                         'quantity' => $item->quantity,
-                        'book_price' => $item->book->price,
+                        'book_price' => $discountedPrice,
                     ]);
-
+        
                     $item->book->decrement('stock', $item->quantity);
                     $item->delete();
                 }
