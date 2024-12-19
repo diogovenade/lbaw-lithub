@@ -1,6 +1,8 @@
 <?php
 use App\Http\Controllers\CartItemController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\MainPageController;
+use App\Http\Controllers\Auth\RecoverPasswordController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AboutPageController;
@@ -19,6 +21,9 @@ use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\AuthorListController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
+
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PayPalController;
 
 
 
@@ -127,6 +132,9 @@ Route::controller(CartItemController::class)->group(function () {
     Route::post('/cart/checkout', 'checkout')->name('cart.checkout');
     Route::get('/cart/payment', 'showPaymentForm')->name('cart.payment');
     Route::post('/cart/payment', 'showPaymentForm')->name('cart.payment.process');
+    Route::post('/cart/paypal', [PayPalController::class, 'createPayment'])->name('cart.paypal');
+    Route::get('/cart/paypal/success', [PayPalController::class, 'executePayment'])->name('cart.paypal.success');
+    Route::get('/cart/paypal/cancel', [PayPalController::class, 'cancelPayment'])->name('cart.paypal.cancel');
 });
 
 // Order
@@ -146,3 +154,13 @@ Route::controller(WishlistController::class)->group(function () {
     Route::post('/wishlist/add/{book}', 'add')->name('wishlist.add');
     Route::post('/wishlist/remove/{book}', 'remove')->name('wishlist.remove');
 });
+
+Route::controller(RecoverPasswordController::class)->group(function () {
+    Route::get('/recoverpassword', 'view')->name('recoverpassword');
+    Route::post('/recoverpassword/send', 'send')->name('recoverpassowrd.send');
+    Route::get('/recoverpassword/reset/{token}', 'showResetForm')->name('recoverpassword.showresetform');
+    Route::post('/recoverpassword/reset', 'reset')->name('recoverpassword.reset');
+});
+// Notifications
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');

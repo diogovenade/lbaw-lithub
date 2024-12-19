@@ -17,12 +17,12 @@ class BookController extends Controller
         $avgRating = $book->averageRating();
         $inWishlist = false;
 
-
-        if (!Auth::check() || !Auth::user()->is_admin) {
+        if (Auth::check() && !Auth::user()->is_admin) {
+            $userId = Auth::id();
+            $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $id)->exists();
             return view('pages.book', compact('book', 'avgRating', 'inWishlist'));
         } else {
-            $this->authorize('editBook', $book);
-            return redirect(route('EditBookForm', ['id' => $id]));
+            return view('pages.book', compact('book', 'avgRating'));
         }
     }
 

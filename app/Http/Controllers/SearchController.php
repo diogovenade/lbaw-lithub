@@ -21,7 +21,7 @@ class SearchController extends Controller
         // Convert genres input to an array
         $genresInput = $request->input('genres', []);
         $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
-
+    
         // Language Input
         $languagesInput = $request->input('languages', []);
         $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
@@ -33,8 +33,7 @@ class SearchController extends Controller
         // Date filters
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
-    
-    
+        
         if ($query === '') {
             return redirect('/');
         }
@@ -42,24 +41,22 @@ class SearchController extends Controller
         if ($type === 'Books') {
             $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
             return view('pages.searchPage', [
-                'books' => $books,
-                'type' => 'Books',
-                'query' => $query,
-                'orderBy' => $orderBy
+                'books' => $books, 
+                'type' => 'Books', 
+                'query' => $query
             ]);
         } elseif ($type === 'Authors') {
             $authors = Author::searchAuthors($query);
             return view('pages.searchPage', [
-                'authors' => $authors,
-                'type' => 'Authors',
-                'query' => $query,
-                'orderBy' => $orderBy
+                'authors' => $authors, 
+                'type' => 'Authors', 
+                'query' => $query
             ]);
         } else {
             return redirect('/');
         }
     }
-    
+
     
     public function searchUsers(Request $request) {
         $query  = trim($request->input('query'));

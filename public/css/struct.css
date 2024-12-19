@@ -81,7 +81,6 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     min-width: 10em;
     width: 20%;
     display: grid;
-    grid-template-rows: 1fr 3em 2em;
 }
 
 .align-text-right{
@@ -100,9 +99,10 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 .authorCard {
     display: flex;
     padding: 2em;
-    border: 1px solid #543727;
+    border-radius: 20px;
     margin: 2em;
     height: 10em;
+  background-color: rgba(100, 65, 23, 0.1);
 }
 
 .authorCard .authorCardDetail {
@@ -114,8 +114,13 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     height: 150px;
 }
 
-#loginForm, #registerForm{
-    margin: auto;
+#loginForm, #registerForm, #resetpasswordForm{
+    margin: 2em auto;
+    width: 20em;
+}
+
+.recover-password {
+    display: flex;
 }
 
 .centerMenu{
@@ -148,120 +153,4 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 
 .withHeader > *{
     height: calc(100vh - 5.5em);
-}
-
-
-.hidden {
-    display: none;
-}
-
-button.hidden {
-    display: inline-block; /* Allow buttons to reappear when toggled */
-}
-
-.lateral-menu {
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 5em); /* Adjust height to fit below the header (modify 5em as needed) */
-    width: 250px; /* Sidebar width */
-    background: #9a7b4f; /* Sidebar background color */
-    border-right: 1px solid #ccc; /* Optional border for separation */
-    overflow: hidden; /* Prevent horizontal overflow */
-    position: relative; /* Establish a positioning context for child elements */
-}
-
-.lateral-menu section {
-    flex-grow: 1;
-    overflow-y: auto; /* Enable vertical scrolling for the content */
-    padding: 1em;
-    padding-bottom: 70px; /* Prevent content from overlapping the buttons */
-}
-
-#apply-filters {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #9a7b4f; /* Match sidebar background */
-    padding: 1em;
-    display: flex;
-    justify-content: space-evenly;
-    border-top: 1px solid #ccc; /* Optional border for separation */
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for visual effect */
-    z-index: 1;
-}
-
-.apply-button,
-.reset-button {
-    padding: 0em 2em;
-    cursor: pointer;
-    white-space: nowrap; /* Prevent button text from wrapping */
-    background-color: #000000;
-    text-align: center; 
-    justify-content: center;
-    align-items: center;
-}
-
-.dropdown-btn {
-    width: 150px;           /* Set a fixed width */
-    height: 40px;           /* Set a fixed height */
-    padding: 0;             /* Remove default padding */
-    text-align: center;     /* Center text horizontally */
-    display: flex;          /* Use flexbox for alignment */
-    justify-content: center;/* Center content horizontally */
-    align-items: center;    /* Center content vertically */
-    cursor: pointer;        /* Add pointer cursor */
-    font-size: 0.7em;         /* Standardize font size */
-    background-color: #543727; /* Example background color */
-    color: #fff;            /* Text color */
-    border: none;           /* Remove default border */
-    border-radius: 4px;     /* Optional rounded corners */
-    margin-bottom: 10px;    /* Add spacing between buttons */
-    white-space: nowrap;    /* Prevent text wrapping */
-    padding-left: 2px;        /* Add a slight left padding to push the buttons to the right */
-    width: 100%;   
-}
-
-.dropdown-btn:hover {
-    background-color: #6a4836; /* Slightly darker background on hover */
-}
-
-.filter-wrapper label {
-    display: flex;
-    align-items: center;
-    font-size: 0.85em;      /* Slightly smaller font size */
-    padding: -1px 0;         /* Reduce vertical spacing between options */
-    cursor: pointer;        /* Pointer cursor for better UX */
-}
-
-.filter-wrapper input[type="checkbox"] {
-    width: 12px;            /* Small checkbox size */
-    height: 12px;           /* Small checkbox size */
-    margin-right: 4px;      /* Smaller space between checkbox and label text */
-}
-
-/* Dropdown content spacing */
-.dropdown-content {
-    padding: 4px 0;         /* Minimal padding for dropdown content */
-}
-
-#order-by-filter {
-    display: flex;
-    justify-content: center;  /* Center the dropdown */
-    align-items: center;      /* Vertically center */
-    margin-bottom: 20px;
-}
-
-#orderForm {
-    display: flex;
-    justify-content: center;  /* Center the form */
-    align-items: center;
-    width: 100%;
-}
-
-#orderBy {
-    width: auto;             /* Allow the dropdown to take its natural width */
-    min-width: 140px;        /* Set a minimum width */
-    font-size: 14px;         /* Make font slightly smaller */
-    padding: 5px 10px;       /* Add padding for better click area */
 }

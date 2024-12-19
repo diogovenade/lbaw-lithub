@@ -84,6 +84,7 @@ class Book extends Model
     }
 
     
+
     public static function searchBooks(
         $query, 
         $orderBy = '', 
@@ -96,35 +97,35 @@ class Book extends Model
     ) {
         $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)]);
     
-        // Check for the apply_filters flag
-        $applyFilters = request()->input('apply_filters', false);
-    
-        // If both genres and languages are empty and apply_filters is true, return no results
-        if ($applyFilters && (empty(array_filter($genres)) || empty(array_filter($languages)))) {
-            return collect([]);
-        }
-    
-        // Include all genres if none are explicitly selected
+        // Genre filtering
         if (!empty($genres)) {
-            $booksQuery->whereHas('categories', function ($q) use ($genres) {
+            $booksQuery->whereHas('categories', function($q) use ($genres) {
                 $q->whereIn('id', $genres);
             });
         }
     
-        // Include all languages if none are explicitly selected
+        // Language filtering
         if (!empty($languages)) {
             $booksQuery->whereIn('language', $languages);
         }
     
-        // Apply price filters
-        if ($minPrice !== null) $booksQuery->where('price', '>=', $minPrice);
-        if ($maxPrice !== null) $booksQuery->where('price', '<=', $maxPrice);
+        // Apply price filters if set
+        if ($minPrice !== null) {
+            $booksQuery->where('price', '>=', $minPrice);
+        }
+        if ($maxPrice !== null) {
+            $booksQuery->where('price', '<=', $maxPrice);
+        }
     
         // Apply date filters
-        if ($startDate) $booksQuery->where('pub_date', '>=', $startDate);
-        if ($endDate) $booksQuery->where('pub_date', '<=', $endDate);
+        if ($startDate) {
+            $booksQuery->where('pub_date', '>=', $startDate);
+        }
+        if ($endDate) {
+            $booksQuery->where('pub_date', '<=', $endDate);
+        }
     
-        // Apply ordering
+        // Apply ordering based on the $orderBy parameter
         switch ($orderBy) {
             case 'price_asc':
                 $booksQuery->orderBy('price', 'asc');
@@ -150,10 +151,6 @@ class Book extends Model
     
         return $booksQuery->paginate(20);
     }
-    
-        
-
-    
 
     public static function adminSearchBook($query, $booksToInclude)
     {

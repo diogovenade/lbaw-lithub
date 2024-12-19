@@ -232,11 +232,6 @@ a.button:focus {
   display: flex;
 }
 
-.disp-flex-gap-2 {
-  display: flex;
-  column-gap: 1em;
-}
-
 .disp-flex-between {
   display: flex;
   justify-content: space-between;
@@ -346,12 +341,18 @@ input#adminSearchbar {
     justify-content: left;
 }
 
+.checkout-details input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 4em;
+}
+
 .order-item {
     border: 1px solid #ddd;
     border-radius: 15px;
     background: linear-gradient(135deg, #ffffff, #f3f4f6);
     box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-    width: 320px;
+    width: 20%;
     padding: 20px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
@@ -448,7 +449,7 @@ footer a:hover {
   color:#e9c594;
 }
 
-#loginForm input, #registerForm input, #checkout-form input {
+#loginForm input, #registerForm input, #checkout-form input, #resetpasswordForm input {
   border: 2px solid #432616;
 }
 
@@ -574,6 +575,34 @@ footer a:hover {
   object-fit: contain;
 }
 
+.bookCard {
+  border-radius: 20px;
+  background-color: rgba(100, 65, 23, 0.1);
+  margin-bottom: 1em;
+  justify-content: center;
+}
+
+.bookCard > a {
+  margin: 1em 1em 0.5em 1em;
+}
+
+.bookCard .bookInfo {
+  margin: 0em 1em;
+}
+
+.bookCard img.bookCardInfo {
+  width: 260px;
+  height: 450px;
+  object-fit: cover;
+}
+
+#bookdetails .top-section .top-left img {
+  padding: 2em;
+  margin-left: 2em;
+  background: rgba(100, 65, 23, 0.1);
+  border-radius: 20px;
+}
+
 .flex-align-center{
   display: flex;
   justify-content: center;
@@ -606,6 +635,42 @@ footer a:hover {
 
 .payment h1 {
   padding: 20px;
+}
+
+.container h1 {
+  text-align: center;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin: 10px auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  max-width: 700px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.notification-item:hover {
+  background-color: #f1f1f1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.delete-notification-button {
+  background: none;
+  border: none;
+  color: red;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.delete-notification-button:hover {
+  color: darkred;
 }
 
 .mrgLeft2 {
@@ -649,14 +714,54 @@ footer a:hover {
   align-items: center;
 }
 
-.searchQuery {
-  margin-bottom: 0;
+#adminUserSearchForm .disp-flex-gap-2, .userCard .disp-flex-gap-2{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  background-color: #C8AD7E;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-form#orderForm {
-  margin-left: auto; /* Pushes the form to the right */
+.custom-radio {
+  display: flex;
+  align-items: center;
 }
 
-.d-flex {
-  width: 100%; /* Ensure the container takes full width */
+.custom-radio input[type="radio"] {
+  display: none;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #5D4037;
+  transition: color 0.3s;
+  font-size: 16px;
+}
+
+.radio-label:before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8B4513;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-label:before {
+  background-color: #8B4513;
+  box-shadow: inset 0 0 0 4px #C8AD7E;
+}
+
+.radio-label:hover {
+  color: #3E2723;
+}
+
+.radio-label:hover:before {
+  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
 }
