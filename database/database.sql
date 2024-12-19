@@ -174,16 +174,18 @@ CREATE INDEX user_notification ON notification USING hash (user_id);
 ALTER TABLE book 
 ADD COLUMN tsvector TSVECTOR; 
 --Create a function to automatically update ts_vector. 
-CREATE FUNCTION book_search_update() 
+CREATE OR REPLACE FUNCTION book_search_update() 
 RETURNS TRIGGER AS $$ 
 BEGIN 
    IF TG_OP = 'INSERT' THEN 
-      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn::text), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C')); 
-   END IF; 
-   
-   IF TG_OP = 'UPDATE' THEN 
+      NEW.tsvector := setweight(to_tsvector('english', COALESCE(NEW.title, '')), 'A') || 
+                      setweight(to_tsvector('english', COALESCE(NEW.isbn::text, '')), 'A') || 
+                      setweight(to_tsvector('english', COALESCE(NEW.synopsis, '')), 'C'); 
+   ELSIF TG_OP = 'UPDATE' THEN 
       IF (NEW.title <> OLD.title OR NEW.synopsis <> OLD.synopsis OR NEW.isbn::text <> OLD.isbn::text) THEN 
-         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C'));
+         NEW.tsvector := setweight(to_tsvector('english', COALESCE(NEW.title, '')), 'A') || 
+                         setweight(to_tsvector('english', COALESCE(NEW.isbn::text, '')), 'A') || 
+                         setweight(to_tsvector('english', COALESCE(NEW.synopsis, '')), 'C');
       END IF; 
    END IF; 
    RETURN NEW; 

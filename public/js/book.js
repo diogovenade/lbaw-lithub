@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const editBookButton = document.getElementById('edit-book-button');
+
+    if (editBookButton) {
+        editBookButton.addEventListener('click', function () {
+            const bookId = this.dataset.bookId;
+            window.location.href = `/editBook/${bookId}`;
+        });
+    }
+
     const addToCartButton = document.querySelectorAll('#add-to-cart-button');
 
     addToCartButton.forEach(button => {

@@ -72,7 +72,6 @@ label {
     display:block;
     font-size:1.6rem;
     font-weight:700;
-    margin-bottom:.5rem
 }
 
 input[type='checkbox'] {
@@ -87,13 +86,6 @@ a {
 a:focus,
 a:hover {
     color: #404c56;
-}
-
-
-.button,
-button,
-li {
-    margin-bottom: 1.0rem;
 }
 
 input,
