@@ -12,6 +12,8 @@ use App\Models\OrderBook;
 class Order extends Model
 {
     use HasFactory;
+    public $timestamps  = false;
+
     protected $fillable = [
         'status',
         'shipping_date',

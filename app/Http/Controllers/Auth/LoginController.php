@@ -36,6 +36,15 @@ class LoginController extends Controller
         ]);
  
         if (Auth::attempt($credentials, $request->filled('remember'))) {
+
+            $user = Auth::user();
+        
+            if ($user->is_blocked) {  // Adjust 'blocked' based on your schema
+                Auth::logout();  // Log out the user immediately
+                return back()->withErrors([
+                    'email' => 'Your account has been blocked.',
+                ]);
+            }
             $request->session()->regenerate();
  
             return redirect()->intended('/');

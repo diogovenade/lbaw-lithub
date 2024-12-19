@@ -167,3 +167,7 @@ Route::controller(RecoverPasswordController::class)->group(function () {
 // Notifications
 Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
 Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');
+
+Route::get('/help', function () {
+    return view('pages.help');
+});
