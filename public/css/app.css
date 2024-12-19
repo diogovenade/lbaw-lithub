@@ -70,7 +70,6 @@ input::placeholder {
 button:hover,
 a.button:hover,
 a.button.button-outline:hover,
-button:focus,
 a.button:focus {
   background-color: #e9c594;
   border: 0;
@@ -284,8 +283,16 @@ input#adminSearchbar {
   margin: 0 1em;
 }
 
-  .bookGrid, .searchBookGrid{
+  .bookGrid {
     padding: 1em 0.5em 1em 2em;
+  }
+
+  .searchGridWrapper .bookGrid {
+    padding: 0em 1em;
+  }
+
+  .searchGridWrapper .bookCard {
+    width: 25%;
   }
 
   #searchIcon, #adminSearchIcon{
@@ -591,10 +598,11 @@ footer a:hover {
 }
 
 .bookCard img.bookCardInfo {
-  width: 260px;
+  width: 100%;
   height: 450px;
   object-fit: cover;
 }
+
 
 #bookdetails .top-section .top-left img {
   padding: 2em;
@@ -730,20 +738,21 @@ footer a:hover {
   align-items: center;
 }
 
-.custom-radio input[type="radio"] {
+.custom-radio input[type="radio"], .custom-checkbox input[type="checkbox"] {
   display: none;
 }
 
-.radio-label {
+.radio-label, .checkbox-label {
   display: flex;
   align-items: center;
   cursor: pointer;
-  color: #5D4037;
+  color: #3b1e15;
   transition: color 0.3s;
   font-size: 16px;
+  margin: 5px 0;
 }
 
-.radio-label:before {
+.radio-label:before, .checkbox-label:before {
   content: '';
   width: 20px;
   height: 20px;
@@ -753,15 +762,104 @@ footer a:hover {
   transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-.custom-radio input[type="radio"]:checked + .radio-label:before {
+.custom-radio input[type="radio"]:checked + .radio-label:before, 
+.custom-checkbox input[type="checkbox"]:checked + .checkbox-label:before {
   background-color: #8B4513;
   box-shadow: inset 0 0 0 4px #C8AD7E;
 }
 
-.radio-label:hover {
+.radio-label:hover, .checkbox-label:hover {
   color: #3E2723;
 }
 
-.radio-label:hover:before {
+.radio-label:hover:before, .checkbox-label:hover:before {
   box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+}
+
+.searchQuery {
+  margin-bottom: 0;
+}
+
+form#orderForm {
+  margin-left: auto; 
+}
+
+.d-flex {
+  width: 100%;
+}
+
+/* Custom scrollbar for WebKit browsers */
+*::-webkit-scrollbar {
+  width: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: antiquewhite;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #432616;
+  border-radius: 10px;
+  border: 3px solid antiquewhite;
+}
+
+
+
+
+/* Style for the sidebar header */
+.sideBarHeader {
+  font-size: 24px;
+  color: #3b1e15;
+  text-align: center;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sideBarHeader ins {
+  text-decoration: none;
+  border-bottom: 2px solid #8B4513;
+  padding-bottom: 5px;
+}
+
+.form-select {
+  display: inline-block;
+  height: 30px;
+  width: 160px;
+  font-size: 14px;
+  border: 2px solid #8B4513;
+  border-radius: 5px;
+  padding: 5px;
+  color: #5D4037;
+  background-color: #F5F5F5;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-select:hover {
+  border-color: #3E2723;
+  box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #8B4513;
+  box-shadow: 0 0 5px rgba(139, 69, 19, 0.8);
+}
+
+input[type="number"], input[type="date"] {
+  width: 100%;
+  padding: 5px;
+  margin: 5px 0;
+  box-sizing: border-box;
+  border: 2px solid #8B4513;
+  border-radius: 5px;
+  background-color: #F5F5F5;
+  color: #5D4037;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="number"]:focus, input[type="date"]:focus {
+  outline: none;
+  border-color: #8B4513;
+  box-shadow: 0 0 5px rgba(139, 69, 19, 0.8);
 }

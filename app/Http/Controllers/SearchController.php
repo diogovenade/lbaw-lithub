@@ -41,16 +41,19 @@ class SearchController extends Controller
         if ($type === 'Books') {
             $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
             return view('pages.searchPage', [
-                'books' => $books, 
-                'type' => 'Books', 
-                'query' => $query
+                'books' => $books,
+                'type' => 'Books',
+                'query' => $query,
+                'orderBy' => $orderBy
             ]);
         } elseif ($type === 'Authors') {
             $authors = Author::searchAuthors($query);
             return view('pages.searchPage', [
-                'authors' => $authors, 
-                'type' => 'Authors', 
-                'query' => $query
+                'authors' => $authors,
+                'type' => 'Authors',
+                'query' => $query,
+                'orderBy' => $orderBy
+
             ]);
         } else {
             return redirect('/');
