@@ -4,19 +4,26 @@
         
 <!-- Order By Filter -->
 <div id="order-by-filter" class="filter-wrapper" style="margin-bottom: 20px; text-align: center;">
-    <form method="GET" id="orderForm" class="mb-0">
-        <input type="hidden" name="q" value="{{ $query }}">
-        <input type="hidden" name="searchType" value="{{ $type }}">
-        <select id="orderBy" name="orderBy" class="form-select" style="display: inline-block; height: 30px; width: 160px; font-size: 14px;" onchange="document.getElementById('orderForm').submit();">
-            <option value="" {{ request('orderBy') === '' ? 'selected' : '' }}>Order By</option>
-            <option value="price_asc" {{ request('orderBy') === 'price_asc' ? 'selected' : '' }}>Price (Low to High)</option>
-            <option value="price_desc" {{ request('orderBy') === 'price_desc' ? 'selected' : '' }}>Price (High to Low)</option>
-            <option value="title_asc" {{ request('orderBy') === 'title_asc' ? 'selected' : '' }}>Title (A-Z)</option>
-            <option value="title_desc" {{ request('orderBy') === 'title_desc' ? 'selected' : '' }}>Title (Z-A)</option>
-            <option value="pub_date_asc" {{ request('orderBy') === 'pub_date_asc' ? 'selected' : '' }}>Publish Date (Oldest)</option>
-            <option value="pub_date_desc" {{ request('orderBy') === 'pub_date_desc' ? 'selected' : '' }}>Publish Date (Newest)</option>
-        </select>
-    </form>
+<form method="GET" id="orderForm" class="mb-0">
+    <input type="hidden" name="q" value="{{ $query }}">
+    <input type="hidden" name="searchType" value="{{ $type }}">
+    <input type="hidden" name="genres" value="{{ request('genres') }}">
+    <input type="hidden" name="languages" value="{{ request('languages') }}">
+    <input type="hidden" name="min_price" value="{{ request('min_price') }}">
+    <input type="hidden" name="max_price" value="{{ request('max_price') }}">
+    <input type="hidden" name="start_date" value="{{ request('start_date') }}">
+    <input type="hidden" name="end_date" value="{{ request('end_date') }}">
+    <select id="orderBy" name="orderBy" class="form-select" style="display: inline-block; height: 30px; width: 160px; font-size: 14px;" onchange="document.getElementById('orderForm').submit();">
+        <option value="" {{ request('orderBy') === '' ? 'selected' : '' }}>Order By</option>
+        <option value="price_asc" {{ request('orderBy') === 'price_asc' ? 'selected' : '' }}>Price (Low to High)</option>
+        <option value="price_desc" {{ request('orderBy') === 'price_desc' ? 'selected' : '' }}>Price (High to Low)</option>
+        <option value="title_asc" {{ request('orderBy') === 'title_asc' ? 'selected' : '' }}>Title (A-Z)</option>
+        <option value="title_desc" {{ request('orderBy') === 'title_desc' ? 'selected' : '' }}>Title (Z-A)</option>
+        <option value="pub_date_asc" {{ request('orderBy') === 'pub_date_asc' ? 'selected' : '' }}>Publish Date (Oldest)</option>
+        <option value="pub_date_desc" {{ request('orderBy') === 'pub_date_desc' ? 'selected' : '' }}>Publish Date (Newest)</option>
+    </select>
+</form>
+
 </div>
 
 
