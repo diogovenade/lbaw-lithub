@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Gate;
 // use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use App\Policies\SearchPolicy;
+use App\Policies\UserPolicy;
 use App\Policies\OrderPolicy;
 
 
@@ -27,6 +28,7 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
         Gate::define('adminSearch', [SearchPolicy::class, 'adminSearch']);
         Gate::define('list', [OrderPolicy::class, 'list']);
+        Gate::define('toggleAdmin',[UserPolicy::class,'toggleAdmin']);
 
     }
 }

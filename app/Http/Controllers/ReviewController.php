@@ -29,7 +29,8 @@ class ReviewController extends Controller
 
     public function delete(Review $review)
     {
-        if (Auth::id() === $review->user_id) {
+
+        if (Auth::id() === $review->user_id || Auth::user()->is_admin) {
             $review->delete();
             return redirect()->back()->with('success', 'Review deleted successfully!');
         }

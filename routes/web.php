@@ -95,6 +95,7 @@ Route::controller(UserController::class)->group(function () {
 
 
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
+    Route::post('/togglePromoteUser', 'toggleAdmin')->name('toggleAdmin');
     Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');
 });
@@ -136,9 +137,11 @@ Route::controller(OrderController::class)->group(function () {
 });
 
 // Reviews
-Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
-Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+Route::controller(ReviewController::class)->group(function () {
+    Route::post('/reviews', 'store')->name('reviews.store');
+    Route::delete('/reviews/{review}','delete')->name('reviews.delete');
+    Route::put('/reviews/{review}', 'update')->name('reviews.update');    
+});
 
 
 Route::controller(WishlistController::class)->group(function () {

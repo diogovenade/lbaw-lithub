@@ -231,7 +231,7 @@
                         csrfInput.type = 'hidden';
                         csrfInput.name = '_token';
                         csrfInput.value = csrfToken;
-                        blockForm.appendChild(csrfInput);
+                        promoteForm.appendChild(csrfInput);
 
                 promoteForm.submit();
             }

@@ -125,7 +125,15 @@
                             <button type="submit">Submit</button>
                             <button type="button" class="cancel-button">Cancel</button>
                     </form>
+                @elseif (Auth::check() && Auth::user()->is_admin)
+                    <form class="remove-user-form" method="POST" action="/reviews/{{$review->id}}">
+                        <input type="hidden" name="user_id" value="{{Auth::id()}}" >
+                        @csrf
+                        @method('DELETE')
+                        <button class="remove-review-btn" type="submit">Remove Review</button>
+                    </form>
                 @endif
+                
             </div>
             @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
             <button id="add-review-button">Add Review</button>

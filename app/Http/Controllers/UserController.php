@@ -175,7 +175,7 @@ class UserController extends Controller
             $request->validate([
                 'user_id' => 'required|exists:users,id',
                 ]);
-            $this->authorize('blockUser',Auth::user(), $request->id);
+            $this->authorize('banUser',Auth::user(), $request->user_id);
             $user = User::find($request->user_id);
             $filecontroller = new FileController;
             $request2 = new Request();
@@ -195,6 +195,25 @@ class UserController extends Controller
             \Log::error("Error banning user:");
             \Log::error(e->getMessage());
             return redirect()->route('Admin.Page')->with('failure', 'Error baning or unblocking user');
+        }
+    }
+
+    public function toggleAdmin(Request $request){ 
+        try {
+            $request->validate([
+                'user_id' => 'required|exists:users,id',
+                ]);
+            $this->authorize('toggleAdmin', $request->user_id);
+            $user = User::find($request->user_id);
+            $user->is_admin = !$user->is_admin;
+            $user->save();
+            $message = "{$user->name} is now admin";
+            if (!$user->is_admin){
+                $message = "{$user->name} is no longer admin";
+            }
+            return redirect()->route('Admin.Page')->with('success', $message);
+        } catch (e) {
+            return redirect()->route('Admin.Page')->with('failure', 'Error toggling admin status');
         }
     }
 }
