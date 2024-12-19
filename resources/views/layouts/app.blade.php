@@ -19,9 +19,6 @@
         <link href="{{ url('css/struct.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         @stack('styles')
-        @livewireStyles
-
-
 
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
@@ -45,15 +42,6 @@
                         </select>
                         <input type="text" id="searchbar" placeholder="Search..." name="q">
                         <button id='searchIcon' type="submit"><i class="fa-solid fa-magnifying-glass fa-lg"></i></button>
-                        <select id="orderBy" name="orderBy">
-                            <option value="">Order By</option>
-                            <option value="price_asc">Price (Low to High)</option>
-                            <option value="price_desc">Price (High to Low)</option>
-                            <option value="title_asc">Title (A-Z)</option>
-                            <option value="title_desc">Title (Z-A)</option>
-                            <option value="pub_date_asc">Publish Date (Oldest)</option>
-                            <option value="pub_date_desc">Publish Date (Newest)</option>
-                        </select>
                     </div>
                 </form>
                 @if (Auth::check())

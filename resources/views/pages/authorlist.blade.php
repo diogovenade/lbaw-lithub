@@ -26,7 +26,7 @@
         <div class="author-card">
             <div class="author-image">
                 <!-- Dynamically use the author's profile picture -->
-                <img src="{{ asset('images/author/' . $author->id . '.jpg') }}" alt="Picture of {{ $author->name }}" onerror="this.onerror=null;this.src='{{ asset('images/default-author.png') }}';">
+                <img src="{{ url('author/' . $author->picture) }}" alt="Picture of {{ $author->name }}" onerror="this.onerror=null;this.src='{{ asset('images/default-author.png') }}';">
             </div>
             <div class="author-info">
                 <h2 class="author-name">{{ $author->name }}</h2>

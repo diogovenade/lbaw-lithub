@@ -11,7 +11,7 @@
 <article id="author-details">
     <div class="hero-section">
         <div class="author-image">
-            <img src="{{ asset('images/author/' . $author->id . '.jpg') }}" 
+            <img src="{{ url('author/' . $author->picture) }}" 
                  alt="Picture of {{ $author->name }}" 
                  onerror="this.onerror=null;this.src='{{ asset('images/default-author.png') }}';">
         </div>

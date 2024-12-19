@@ -611,7 +611,11 @@ VALUES
 (9780062851653, 'Circe', 14.99, 150, '2018-04-10', 6.0, 9.0, 1.5, 'Hard cover', 'English', 2, NULL, 'Circe, a powerful witch from Greek mythology, tells her story of love, exile, and the transformation of her own identity.'),
 (9781524748244, 'The Seven Husbands of Evelyn Hugo', 12.99, 120, '2017-06-13', 5.5, 8.5, 1.4, 'Hard cover', 'English', 3, NULL, 'An aging Hollywood star tells the story of her life, including her seven marriages, to a young journalist who uncovers shocking truths.'),
 (9781400079955, 'The Light We Lost', 9.99, 90, '2017-04-04', 5.6, 8.4, 1.3, 'Soft cover', 'English', 4, NULL, 'Two lovers, separated by time and circumstance, reflect on their passionate relationship and the paths their lives took after they parted ways.'),
-(9780735210066, 'The Silent Patient', 13.99, 100, '2019-02-05', 5.7, 8.5, 1.6, 'Hard cover', 'English', 5, NULL, 'A psychotherapist tries to uncover why his patient, a famous painter, shot her husband and then stopped speaking entirely, unraveling a dark secret.'); 
+(9780735210066, 'The Silent Patient', 13.99, 100, '2019-02-05', 5.7, 8.5, 1.6, 'Hard cover', 'English', 5, NULL, 'A psychotherapist tries to uncover why his patient, a famous painter, shot her husband and then stopped speaking entirely, unraveling a dark secret.'),
+(9780747538493, 'Harry Potter and the Chamber of Secrets', 16.99, 180, '1998-07-02', 6.0, 9.0, 1.6, 'Soft cover', 'English', 2, NULL, 'Harry returns for his second year at Hogwarts and faces new challenges, including a dangerous creature and a mystery involving the Chamber of Secrets.'),
+(9780747542155, 'Harry Potter and the Prisoner of Azkaban', 17.99, 170, '1999-07-08', 6.0, 9.0, 1.7, 'Soft cover', 'English', 2, NULL, 'Harry learns of the escape of Sirius Black, a dangerous prisoner, and must uncover the truth about his past while navigating dangerous new magical threats.'),
+(9780747551003, 'Harry Potter and the Order of the Phoenix', 19.99, 150, '2003-06-21', 6.4, 9.3, 2.0, 'Hard cover', 'English', 2, NULL, 'Harry returns to Hogwarts for his fifth year, where he must face new challenges, including the Ministry of Magic, the return of Lord Voldemort, and the rise of the Order of the Phoenix.'),
+(9780747581086, 'Harry Potter and the Half-Blood Prince', 20.99, 140, '2005-07-16', 6.4, 9.3, 2.1, 'Hard cover', 'English', 2, NULL, 'Harry uncovers important secrets about Voldemort’s past and works to destroy the Dark Lord while facing tragic losses and dangers at Hogwarts.');
 
 
 
