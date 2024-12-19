@@ -104,7 +104,7 @@
                 @foreach($purchaseHistory as $order)
                     <li class="order-item">
                         <div class="order-header">
-                            @foreach (['Order ID' => $order->id, 'Date' => $order->created_at, 'Status' => $order->status, 'Price' => '$' . number_format($order->amount, 2)] as $key => $value)
+                            @foreach (['Date' => $order->created_at, 'Status' => $order->status, 'Price' => '$' . number_format($order->amount, 2)] as $key => $value)
                             <strong>{{ $key }}:</strong> {{ $value }}<br>
                             @endforeach
                         </div>

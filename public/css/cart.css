@@ -38,24 +38,15 @@
 }
 
 .table th, .table td {
-    border: 2px solid #bbb;
+    border: 1px solid #ddd;
     padding: 8px;
-    text-align: center;
 }
 
 .table th {
-    color: #321505;
-    background-color: #9a7b4f;
-}
-
-.table td:nth-child(2) {
+    background-color: #f2f2f2;
     text-align: left;
 }
 
-.table .text-end {
+.text-end {
     text-align: right;
-}
-
-.checkout-details {
-    margin-top: 1em;
 }

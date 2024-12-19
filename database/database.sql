@@ -16,7 +16,7 @@ CREATE TYPE language AS ENUM ('English', 'Portuguese', 'French', 'Spanish', 'Ger
 
 CREATE TYPE binding AS ENUM ('Hard cover', 'Soft cover', 'Saddle stitching', 'Spiral binding', 'Wire binding');
 
-CREATE TYPE payment_type AS ENUM ('Transfer', 'Card', 'MBWay', 'PayPal');
+CREATE TYPE payment_type AS ENUM ('Transfer', 'Card', 'MBWay');
 -----------------------------------------
 -- Tables
 -----------------------------------------
@@ -129,8 +129,6 @@ CREATE TABLE notification (
    id SERIAL PRIMARY KEY,
    is_order_notification BOOLEAN NOT NULL,
    date TIMESTAMP WITH TIME ZONE NOT NULL,
-   is_read BOOLEAN NOT NULL DEFAULT FALSE,
-   notification_message TEXT NOT NULL,
    user_id INTEGER REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
    order_id INTEGER REFERENCES orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
    book_id INTEGER REFERENCES book(id) ON UPDATE CASCADE ON DELETE CASCADE
@@ -174,18 +172,16 @@ CREATE INDEX user_notification ON notification USING hash (user_id);
 ALTER TABLE book 
 ADD COLUMN tsvector TSVECTOR; 
 --Create a function to automatically update ts_vector. 
-CREATE OR REPLACE FUNCTION book_search_update() 
+CREATE FUNCTION book_search_update() 
 RETURNS TRIGGER AS $$ 
 BEGIN 
    IF TG_OP = 'INSERT' THEN 
-      NEW.tsvector := setweight(to_tsvector('english', COALESCE(NEW.title, '')), 'A') || 
-                      setweight(to_tsvector('english', COALESCE(NEW.isbn::text, '')), 'A') || 
-                      setweight(to_tsvector('english', COALESCE(NEW.synopsis, '')), 'C'); 
-   ELSIF TG_OP = 'UPDATE' THEN 
+      NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn::text), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C')); 
+   END IF; 
+   
+   IF TG_OP = 'UPDATE' THEN 
       IF (NEW.title <> OLD.title OR NEW.synopsis <> OLD.synopsis OR NEW.isbn::text <> OLD.isbn::text) THEN 
-         NEW.tsvector := setweight(to_tsvector('english', COALESCE(NEW.title, '')), 'A') || 
-                         setweight(to_tsvector('english', COALESCE(NEW.isbn::text, '')), 'A') || 
-                         setweight(to_tsvector('english', COALESCE(NEW.synopsis, '')), 'C');
+         NEW.tsvector =( setweight(to_tsvector('english',NEW.title), 'A') || setweight(to_tsvector('english',NEW.isbn), 'A') || setweight(to_tsvector('english',NEW.synopsis), 'C'));
       END IF; 
    END IF; 
    RETURN NEW; 
@@ -326,8 +322,8 @@ EXECUTE FUNCTION prevent_duplicate_reviews();
 CREATE OR REPLACE FUNCTION create_order_notification()
 RETURNS TRIGGER AS $$
 BEGIN
-   INSERT INTO notification (is_order_notification, date, notification_message, user_id, order_id)
-   VALUES (TRUE, NOW(), 'Order ' || NEW.id || ' has been ' || NEW.status || '.', NEW.user_id, NEW.id);
+   INSERT INTO notification (is_order_notification, date, user_id, order_id)
+   VALUES (TRUE, NOW(), NEW.user_id, NEW.id);
    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
