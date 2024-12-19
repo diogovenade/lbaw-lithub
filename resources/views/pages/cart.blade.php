@@ -82,7 +82,7 @@
         </table>
 
         <div class="checkout mt-4">
-            <form id="checkout-form" method="POST" action="{{ route('cart.payment') }}">
+            <form id="checkout-form" method="POST" action="{{ route('cart.paypal') }}">
                 @csrf
                 <div class="checkout-details mb-3">
                     <label for="address">Shipping Address:</label>
