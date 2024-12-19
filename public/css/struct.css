@@ -100,9 +100,10 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 .authorCard {
     display: flex;
     padding: 2em;
-    border: 1px solid #543727;
+    border-radius: 20px;
     margin: 2em;
     height: 10em;
+    background-color: rgba(100, 65, 23, 0.1);
 }
 
 .authorCard .authorCardDetail {
@@ -114,8 +115,13 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     height: 150px;
 }
 
-#loginForm, #registerForm{
-    margin: auto;
+#loginForm, #registerForm, #resetpasswordForm{
+    margin: 2em auto;
+    width: 20em;
+}
+
+.recover-password {
+    display: flex;
 }
 
 .centerMenu{

@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const addToCartButton = document.querySelector('#add-to-cart-button');
+    const addToCartButton = document.querySelectorAll('#add-to-cart-button');
 
-    if (addToCartButton) {
-        addToCartButton.addEventListener('click', function (event) {
+    addToCartButton.forEach(button => {
+        button.addEventListener('click', function (event) {
             event.preventDefault();
 
             const bookId = this.dataset.bookId;
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     alert('An error occurred while adding the book to the cart.');
                 });
         });
-    }
+    });
 
     // Function to update cart count dynamically
     function updateCartCount() {

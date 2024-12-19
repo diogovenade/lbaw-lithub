@@ -19,9 +19,6 @@
         <link href="{{ url('css/struct.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         @stack('styles')
-        @livewireStyles
-
-
 
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
@@ -76,6 +73,16 @@
                             <a class="button iconButton" href="{{route('wishlist.view')}}">
                                 <i class="fa-solid fa-heart fa-lg"></i>
                                 <span>Wish</span>
+                            </a>
+                            <a class="button iconButton" href="{{ route('notifications.index') }}">
+                                <i class="fa-solid fa-bell fa-lg"></i>
+                                @php
+                                    $number = Auth::user()->notifications()->where('is_read', false)->count();
+                                @endphp
+
+                                @if ($number != 0)
+                                    <span class="circle-badge">{{ $number }}</span>
+                                @endif
                             </a>
                         @endif
                             <a class="button iconButton" href="{{url('logout')}}">

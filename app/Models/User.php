@@ -90,13 +90,18 @@ class User extends Authenticatable
         return $res->paginate(15);
     }
 
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
+
     public function getProfileImage()
     {
         return FileController::get('profile', $this->id);
     }
 
     
-public function hasReceivedBook($bookId)
+    public function hasReceivedBook($bookId)
     {
         return $this->orders()
                     ->whereHas('orderBooks', function ($query) use ($bookId) {
