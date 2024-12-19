@@ -39,14 +39,18 @@
                  ({{ $book->reviews->count() }})
             </p>
             <p><span class="bookPrice">{{ $book->price }}€</span></p>
-            <div class="bookPageActions">
-                <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
-                @auth
-                    <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
-                        <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
-                    </button>
-                @endauth
-            </div>
+            @if (Auth::check() && Auth::user()->is_admin)
+                <button id="edit-book-button" data-book-id="{{$book->id}}">Edit book</button>
+            @else
+                <div class="bookPageActions">
+                    <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+                    @auth
+                        <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
+                            <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
+                        </button>
+                    @endauth
+                </div>
+            @endif
         </div>
     </div>
 
