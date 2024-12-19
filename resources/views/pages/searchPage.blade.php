@@ -7,7 +7,16 @@
         @if (($type === 'Authors' && $authors->isEmpty()) || ($type === 'Books' && $books->isEmpty()) )
             @include('partials.searchNotFound', ['message' => 'No Results found for "' . $query . '"'])
         @else
-            <h2 class="searchQuery">Results for: {{$query}}</h2>
+        <div class="row mb-3">
+    <div class="col-md-6">
+        <h2 class="searchQuery mb-0">Results for: {{$query}}</h2>
+    </div>
+    <div class="col-md-6 d-flex justify-content-md-end">
+        <!-- Order By Dropdown -->
+        
+    </div>
+</div>
+
             @if ($type === 'Authors')
                 <section class="authorGrid">
                     @each('partials.authorCard', $authors, 'author')
@@ -16,7 +25,7 @@
             @elseif ($type === 'Books')
                 <section class="bookGrid">
                     @each('partials.bookCard', $books, 'book')
-                    {{$books->appends(['genres' => $selectedGenres ?? []])->links('pagination::bootstrap-4')}}
+                    {{$books->appends(['genres' => $selectedGenres ?? [], 'orderBy' => $orderBy])->links('pagination::bootstrap-4')}}
                 </section>
             @endif
         @endif

@@ -2,6 +2,25 @@
     <section>
         <h3 class="sideBarHeader"><ins>Filters</ins></h3>
         
+<!-- Order By Filter -->
+<div id="order-by-filter" class="filter-wrapper" style="margin-bottom: 20px; text-align: center;">
+    <form method="GET" id="orderForm" class="mb-0">
+        <input type="hidden" name="q" value="{{ $query }}">
+        <input type="hidden" name="searchType" value="{{ $type }}">
+        <select id="orderBy" name="orderBy" class="form-select" style="display: inline-block; height: 30px; width: 160px; font-size: 14px;" onchange="document.getElementById('orderForm').submit();">
+            <option value="" {{ request('orderBy') === '' ? 'selected' : '' }}>Order By</option>
+            <option value="price_asc" {{ request('orderBy') === 'price_asc' ? 'selected' : '' }}>Price (Low to High)</option>
+            <option value="price_desc" {{ request('orderBy') === 'price_desc' ? 'selected' : '' }}>Price (High to Low)</option>
+            <option value="title_asc" {{ request('orderBy') === 'title_asc' ? 'selected' : '' }}>Title (A-Z)</option>
+            <option value="title_desc" {{ request('orderBy') === 'title_desc' ? 'selected' : '' }}>Title (Z-A)</option>
+            <option value="pub_date_asc" {{ request('orderBy') === 'pub_date_asc' ? 'selected' : '' }}>Publish Date (Oldest)</option>
+            <option value="pub_date_desc" {{ request('orderBy') === 'pub_date_desc' ? 'selected' : '' }}>Publish Date (Newest)</option>
+        </select>
+    </form>
+</div>
+
+
+
         <!-- Genre Filter -->
 <div id="genre-filter" class="filter-wrapper">
     <button class="dropdown-btn hidden">Select Genres</button>
@@ -60,35 +79,31 @@
     </div>
 </div>
 
-<!-- Apply Filters Button -->
+<!-- Apply & Reset Filters Button -->
 <div id="apply-filters" class="filter-wrapper" style="margin-top: 20px;">
-    <button id="apply-all-filters" class="apply-button hidden">Apply Filters</button>
-</div>
-
-<!-- Reset Filters Button -->
-<div id="reset-filters" class="filter-wrapper" style="margin-top: 20px;">
-    <button id="reset-all-filters" class="reset-button hidden">Reset Filters</button>
+    <button id="apply-all-filters" class="apply-button hidden">Apply</button>
+    <button id="reset-all-filters" class="reset-button hidden">Reset</button>
 </div>
  
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
     const dropdownBtns = document.querySelectorAll('.dropdown-btn');
     const dropdownContents = document.querySelectorAll('.dropdown-content');
     const applyFiltersBtn = document.getElementById('apply-all-filters');
     const resetFiltersBtn = document.getElementById('reset-all-filters');
 
-    // Initially hide all dropdown buttons
-    dropdownBtns.forEach(btn => btn.classList.add('hidden'));
-    applyFiltersBtn.classList.add('hidden');
-    resetFiltersBtn.classList.add('hidden');
+    // Open dropdowns based on URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const openFilters = urlParams.getAll('open_filters[]');
 
-    // Reveal buttons on click
-    document.addEventListener('click', function (event) {
-        if (event.target.matches('.dropdown-btn.hidden')) {
-            event.target.classList.remove('hidden');
-        }
-    });
+    if (openFilters.length > 0) {
+        openFilters.forEach(index => {
+            if (dropdownBtns[index]) {
+                dropdownBtns[index].classList.remove('hidden');
+                dropdownContents[index].classList.remove('hidden');
+            }
+        });
+    }
 
     // Toggle dropdown visibility
     dropdownBtns.forEach((btn, index) => {
@@ -101,8 +116,19 @@ document.addEventListener('DOMContentLoaded', function () {
     applyFiltersBtn.addEventListener('click', function () {
         const url = new URL(window.location.href);
 
-        // Add the "apply_filters" flag
-        url.searchParams.set('apply_filters', 'true');
+        // Track open filters by their indices
+        const openFilterIndices = Array.from(dropdownContents)
+            .map((content, index) => (!content.classList.contains('hidden') ? index : null))
+            .filter(index => index !== null);
+
+        if (openFilterIndices.length > 0) {
+            url.searchParams.delete('open_filters[]');
+            openFilterIndices.forEach(index => {
+                url.searchParams.append('open_filters[]', index);
+            });
+        } else {
+            url.searchParams.delete('open_filters[]');
+        }
 
         // Handle genres
         const selectedGenres = Array.from(document.querySelectorAll('.genre-checkbox'))
@@ -160,10 +186,16 @@ document.addEventListener('DOMContentLoaded', function () {
         url.searchParams.delete('max_price');
         url.searchParams.delete('start_date');
         url.searchParams.delete('end_date');
+        url.searchParams.delete('orderBy');  // Remove the orderBy parameter
+
+        // Reset "Order By" to the default option
+        const orderBySelect = document.getElementById('orderBy');
+        orderBySelect.value = ''; // Set to "Order By" option
 
         // Reload page without any filters
         window.location.href = url;
     });
+
 });
 
 

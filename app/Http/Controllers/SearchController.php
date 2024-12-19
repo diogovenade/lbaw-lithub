@@ -22,41 +22,31 @@ class SearchController extends Controller
         $genresInput = $request->input('genres', []);
         $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
     
-        // Language Input
-        $languagesInput = $request->input('languages', []);
-        $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
-        
-        // Price filters
-        $minPrice = $request->input('min_price');
-        $maxPrice = $request->input('max_price');
-    
-        // Date filters
-        $startDate = $request->input('start_date');
-        $endDate = $request->input('end_date');
-        
         if ($query === '') {
             return redirect('/');
         }
         
         if ($type === 'Books') {
-            $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
+            $books = Book::searchBooks($query, $orderBy, $genres);
             return view('pages.searchPage', [
-                'books' => $books, 
-                'type' => 'Books', 
-                'query' => $query
+                'books' => $books,
+                'type' => 'Books',
+                'query' => $query,
+                'orderBy' => $orderBy
             ]);
         } elseif ($type === 'Authors') {
             $authors = Author::searchAuthors($query);
             return view('pages.searchPage', [
-                'authors' => $authors, 
-                'type' => 'Authors', 
-                'query' => $query
+                'authors' => $authors,
+                'type' => 'Authors',
+                'query' => $query,
+                'orderBy' => $orderBy
             ]);
         } else {
             return redirect('/');
         }
     }
-
+    
     
     public function searchUsers(Request $request) {
         $query  = trim($request->input('query'));

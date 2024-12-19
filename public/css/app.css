@@ -648,3 +648,15 @@ footer a:hover {
   display: flex;
   align-items: center;
 }
+
+.searchQuery {
+  margin-bottom: 0;
+}
+
+form#orderForm {
+  margin-left: auto; /* Pushes the form to the right */
+}
+
+.d-flex {
+  width: 100%; /* Ensure the container takes full width */
+}
