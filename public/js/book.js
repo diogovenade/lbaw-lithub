@@ -1,17 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const editBookButton = document.getElementById('edit-book-button');
+    const addToCartButton = document.querySelector('#add-to-cart-button');
 
-    if (editBookButton) {
-        editBookButton.addEventListener('click', function () {
-            const bookId = this.dataset.bookId;
-            window.location.href = `/editBook/${bookId}`;
-        });
-    }
-
-    const addToCartButton = document.querySelectorAll('#add-to-cart-button');
-
-    addToCartButton.forEach(button => {
-        button.addEventListener('click', function (event) {
+    if (addToCartButton) {
+        addToCartButton.addEventListener('click', function (event) {
             event.preventDefault();
 
             const bookId = this.dataset.bookId;
@@ -43,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     alert('An error occurred while adding the book to the cart.');
                 });
         });
-    });
+    }
 
     // Function to update cart count dynamically
     function updateCartCount() {

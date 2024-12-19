@@ -39,18 +39,14 @@
                  ({{ $book->reviews->count() }})
             </p>
             <p><span class="bookPrice">{{ $book->price }}€</span></p>
-            @if (Auth::check() && Auth::user()->is_admin)
-                <button id="edit-book-button" data-book-id="{{$book->id}}">Edit book</button>
-            @else
-                <div class="bookPageActions">
-                    <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
-                    @auth
-                        <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
-                            <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
-                        </button>
-                    @endauth
-                </div>
-            @endif
+            <div class="bookPageActions">
+                <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>
+                @auth
+                    <button class="wishlist-heart {{ $inWishlist ? 'filled-heart' : '' }}" data-book-id="{{ $book->id }}">
+                        <i class="fa-heart {{ $inWishlist ? 'fa-solid' : 'fa-regular' }}"></i>
+                    </button>
+                @endauth
+            </div>
         </div>
     </div>
 
@@ -76,21 +72,29 @@
         </div>
     </div>
 
-    <div class="reviews">
-    <h3>Reviews</h3>
     @if ($book->reviews->isNotEmpty())
-        @foreach ($book->reviews as $review)
-            <div class="single_review" data-review-id="{{ $review->id }}">
+        <div class="reviews">
+            <h3>Reviews</h3>
+            @foreach ($book->reviews as $review)
+            <div class ="single_review" data-review-id="{{ $review->id }}">
                 <div class="review_info">
                     <p>
                         <span class="star-rating">
                             @for ($i = 1; $i <= 5; $i++)
-                                <span class="{{ $i <= floor($review->rating) ? 'star-filled' : 'star' }}">&#9733;</span>
+                                @if ($i <= floor($review->rating))
+                                    <span class="star-filled">&#9733;</span>
+                                @else
+                                    <span class="star">&#9733;</span>
+                                @endif
                             @endfor
                         </span>
                     </p>
                     <p>
-                        {{ is_null($review->user_id) ? 'Anonymous' : $review->user->name }}
+                        @if (is_null($review->user_id))
+                            Anonymous
+                        @else
+                            {{ $review->user->name }}
+                        @endif
                         | {{ \Carbon\Carbon::parse($review->date)->format('Y-m-d') }}
                     </p>
                 </div>
@@ -102,40 +106,37 @@
                         <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
                     </form>
                     <button type="button" class="edit-button" data-review-id="{{ $review->id }}">Edit</button>
-
+                    
                     <form method="POST" action="{{ route('reviews.update', $review->id) }}" class="edit-form">
                         @csrf
                         @method('PUT')
                         <label for="rating">Rating:</label>
                         <select name="rating" id="rating" required>
                             @for ($i = 1; $i <= 5; $i++)
-                                <option value="{{ $i }}" {{ $i === $review->rating ? 'selected' : '' }}>{{ $i }}</option>
+                            <option value="{{ $i }}" {{ $i === $review->rating ? 'selected' : '' }}>{{ $i }}</option>
                             @endfor
                         </select>
                         <label for="comment">Comment:</label>
-                        <textarea name="comment" rows="4">{{ $review->comment }}</textarea>
-                        <button type="submit">Submit</button>
-                        <button type="button" class="cancel-button">Cancel</button>
+                            <textarea name="comment" rows="4">{{ $review->comment }}</textarea>
+                            <button type="submit">Submit</button>
+                            <button type="button" class="cancel-button">Cancel</button>
                     </form>
                 @endif
             </div>
-        @endforeach
-    @else
-        <p>No reviews yet!</p>
-    @endif
-
-    @if (Auth::check() && !Auth::user()->is_admin)
-        @if (Auth::user()->hasReceivedBook($book->id))
-            @if (!$book->reviews->contains('user_id', Auth::id()))
-                <button id="add-review-button">Add Review</button>
-            @else
-                <p><strong>You have already reviewed this book.</strong></p>
+            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
+            <button id="add-review-button">Add Review</button>
             @endif
-        @else
-            <p><strong>You can only review a purchased and delivered book.</strong></p>
-        @endif
+            @endforeach
+        </div>
+    @else
+        <div class="reviews">
+            <h3>Reviews</h3>
+            <p>No reviews yet!</p>
+            @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()) && Auth::user()->hasReceivedBook($book->id))
+            <button id="add-review-button">Add Review</button>
+            @endif
+        </div>
     @endif
-</div>
 
     @if (Auth::check() && !Auth::user()->is_admin && !$book->reviews->contains('user_id', Auth::id()))
     <div id="reviewModal" class="modal">
