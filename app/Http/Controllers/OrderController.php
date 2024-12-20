@@ -13,6 +13,15 @@ class OrderController extends Controller
         $this->authorize('list',$id,OrderPolicy::class);
         $desiredUser = User::findOrFail($id);
         $orders = Order::activeOrders(intval($id));
+
+        foreach ($orders as $order) {
+            $total = 0;
+            foreach ($order->order_Books as $orderBook) {
+                $total += $orderBook->quantity * $orderBook->book_price;
+            }
+            $order->total = $total;
+        } 
+
         return view('pages.currentOrdersAdmin',compact('orders','desiredUser'));
     }
 

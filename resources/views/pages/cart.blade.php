@@ -35,23 +35,12 @@
                 </tr>
             </thead>
             <tbody>
-                @php $total = 0; @endphp
                 @foreach ($cart as $item)
-                    @php $itemTotal = $item->book->price * $item->quantity; @endphp
                     <tr data-id="{{ $item->id }}">
                         <td>
-                            @php
-                                $imagePath = public_path('images/covers/' . $item->book->isbn . '.jpg');
-                            @endphp
-                            @if (file_exists($imagePath))
-                                <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
-                                    <img src="{{ asset('images/covers/' . $item->book->isbn . '.jpg') }}" alt="{{ $item->book->title }}" style="width: 60px; height: auto;">
-                                </a>
-                            @else
-                                <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
-                                    <img src="{{ asset('images/covers/noBookCover.jpg') }}" alt="No Cover" style="width: 60px; height: auto;">
-                                </a>
-                            @endif
+                            <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
+                                <img src="{{ asset($item->cover) }}" style="width: 60px; height: auto;">
+                            </a>
                         </td>
                         <td>
                             <a href="{{ route('book.show', ['id' => $item->book->id]) }}">
@@ -65,12 +54,11 @@
                                 <button class="btn btn-sm btn-outline-secondary quantity-increment">+</button>
                             </div>
                         </td>
-                        <td data-price="{{ $item->book->price }}">${{ number_format($itemTotal, 2) }}</td>
+                        <td data-price="{{ $item->book->price }}">${{ number_format($item->total, 2) }}</td>
                         <td>
                             <button class="btn btn-danger btn-sm remove-button"><i class="fas fa-trash-alt"></i></button>
                         </td>
                     </tr>
-                    @php $total += $itemTotal; @endphp
                 @endforeach
             </tbody>
             <tfoot>

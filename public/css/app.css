@@ -576,12 +576,6 @@ footer a:hover {
   text-align: center;
 }
 
-.bookCard img.bookCardInfo {
-  width: 250px;
-  height: 450px;
-  object-fit: contain;
-}
-
 .bookCard {
   border-radius: 20px;
   background-color: rgba(100, 65, 23, 0.1);
@@ -601,6 +595,12 @@ footer a:hover {
   width: 100%;
   height: 450px;
   object-fit: cover;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+article.bookCard:hover {
+  transition: 1s;
+  box-shadow: 0 0 0 4px rgba(139, 69, 19, 0.2);
 }
 
 
@@ -788,7 +788,6 @@ form#orderForm {
   width: 100%;
 }
 
-/* Custom scrollbar for WebKit browsers */
 *::-webkit-scrollbar {
   width: 12px;
 }
@@ -803,10 +802,6 @@ form#orderForm {
   border: 3px solid antiquewhite;
 }
 
-
-
-
-/* Style for the sidebar header */
 .sideBarHeader {
   font-size: 24px;
   color: #3b1e15;

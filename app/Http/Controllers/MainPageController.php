@@ -15,6 +15,8 @@ class MainPageController extends Controller
 
         foreach ($books as $book) {
             $book->in_wishlist = in_array($book->id, $wishlist);
+            $path = 'images/covers/' . $book->isbn . '.jpg';
+            $book->cover = file_exists(public_path($path)) ? url($path) : url('images/covers/noBookCover.jpg');
         }
 
         return view('pages.mainpage', ['books' => $books]);

@@ -16,6 +16,9 @@ class BookController extends Controller
         $book = Book::findOrFail($id);
         $avgRating = $book->averageRating();
         $inWishlist = false;
+        
+        $path = 'images/covers/' . $book->isbn . '.jpg';
+        $book->cover = file_exists(public_path($path)) ? url($path) : url('images/covers/noBookCover.jpg');
 
         if (Auth::check() && !Auth::user()->is_admin) {
             $userId = Auth::id();

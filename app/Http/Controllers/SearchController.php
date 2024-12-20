@@ -40,6 +40,14 @@ class SearchController extends Controller
         
         if ($type === 'Books') {
             $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
+            
+            foreach ($books as $book) {
+                $path = 'images/covers/' . $book->isbn . '.jpg';
+                $book->cover = file_exists(public_path($path)) 
+                    ? asset($path) 
+                    : asset('images/covers/noBookCover.jpg');
+            }
+
             return view('pages.searchPage', [
                 'books' => $books,
                 'type' => 'Books',
@@ -48,12 +56,19 @@ class SearchController extends Controller
             ]);
         } elseif ($type === 'Authors') {
             $authors = Author::searchAuthors($query);
+
+            foreach ($authors as $author) {
+                $path = 'author/' . $author->picture;
+                $author->cover = file_exists(public_path($path)) 
+                    ? asset($path) 
+                    : asset('author/default-author.png');
+            }
+
             return view('pages.searchPage', [
                 'authors' => $authors,
                 'type' => 'Authors',
                 'query' => $query,
                 'orderBy' => $orderBy
-
             ]);
         } else {
             return redirect('/');

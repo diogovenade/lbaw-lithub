@@ -30,11 +30,7 @@
                     <a href="{{ route('book.show', $book->id) }}">
                         <!-- Book Cover -->
                         <div class="book-cover">
-                            @php
-                                $bookCoverPath = 'images/covers/' . $book->isbn . '.jpg';
-                                $coverExists = file_exists(public_path($bookCoverPath));
-                            @endphp
-                            <img src="{{ $coverExists ? asset($bookCoverPath) : asset('images/covers/noBookCover.jpg') }}" 
+                            <img src="{{ $book->cover }}" 
                                  alt="{{ $book->title }} Cover">
                         </div>
                         
@@ -51,11 +47,8 @@
                         <!-- Star Rating in a New Row -->
                         <div class="book-rating">
                             <span class="star-rating">
-                                @php
-                                    $avgRating = $book->reviews->avg('rating');
-                                @endphp
                                 @for ($i = 1; $i <= 5; $i++)
-                                    @if ($i <= floor($avgRating))
+                                    @if ($i <= floor($book->avgRating))
                                         <span class="star-filled">&#9733;</span>
                                     @else
                                         <span class="star">&#9733;</span>
