@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\OrderBook;
-
+use Illuminate\Support\Facades\Auth;
 
 
 class Order extends Model
@@ -64,5 +64,30 @@ class Order extends Model
             ->where('status','!=','Delivered')
             ->where('status','!=','Cancelled')
             ->get();
+    }
+
+    public static function adminOrderSearch(string $ordersToInclude) {
+        $res = Order::where('user_id', '<>', Auth::id());
+        if ($ordersToInclude === 'Pending')
+        {
+            $res = $res->where('status', 'Pending');
+        
+        }else if ($ordersToInclude === 'Shipped')
+        {
+            $res = $res->where('status', 'Shipped');
+        }
+        else if($ordersToInclude == 'Delivered')
+        {
+            $res = $res->where('status', 'Delivered');
+        }
+        else if($ordersToInclude == 'Active')
+        {
+            $res = $res->where('status', 'Active');
+        }
+        else if($ordersToInclude == 'Canceled')
+        {
+            $res = $res->where('status', 'Canceled');
+        }
+        return $res->orderByRaw('created_at DESC');
     }
 }

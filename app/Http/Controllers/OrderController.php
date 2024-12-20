@@ -26,8 +26,6 @@ class OrderController extends Controller
         if ($order->status !== 'Delivered' && $order->status !== 'Cancelled') {
             $order->status = 'Cancelled';
             $order->save();
-
-            // Optionally, restock items or notify the user
         }
 
         return redirect()->back()->with('success', 'Order has been cancelled.');

@@ -80,10 +80,8 @@ class User extends Authenticatable
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)]);
         
         if ($usersToInclude === 'Blocked') {
-            // Filter for Blocked users
             $res = $res->where('is_blocked', true);
         } elseif ($usersToInclude === 'Normal') {
-            // Filter for non-banned (normal) users
             $res = $res->where('is_blocked', false);
         }
 

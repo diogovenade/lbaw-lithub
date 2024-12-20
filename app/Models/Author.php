@@ -10,7 +10,7 @@ class Author extends Model
 {
     use HasFactory;
 
-    protected $table = 'author'; // Explicitly define table name
+    protected $table = 'author';
     public $timestamps = false; // Disable default timestamps
 
     protected $fillable = [

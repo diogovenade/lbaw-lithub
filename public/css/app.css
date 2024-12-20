@@ -237,6 +237,16 @@ a.button:focus {
   justify-content: space-between;
 }
 
+.disp-flex-column{
+  display: flex;
+  flex-direction: column;
+}
+
+.disp-flex-column-gap-2{
+  display: flex;
+  column-gap: 1em;
+}
+
 input.searchbar {
   margin: 0 1em;
   width: 90%;
@@ -453,7 +463,7 @@ footer a:hover {
   border: 2px solid #432616;
 }
 
-.searchUser {
+.searchUser, .searchOrder{
   padding: 2em;
 }
 
@@ -569,13 +579,14 @@ footer a:hover {
   text-align: center;
 }
 
+
 .bookCard img.bookCardInfo {
   width: 250px;
   height: 450px;
   object-fit: contain;
 }
 
-.bookCard {
+.bookCard, .orderCard {
   border-radius: 20px;
   background-color: rgba(100, 65, 23, 0.1);
   margin-bottom: 1em;
@@ -607,11 +618,6 @@ footer a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.disp-flex-column{
-  display: flex;
-  flex-direction: column;
 }
 
 .searchbarWraper{
@@ -764,4 +770,12 @@ footer a:hover {
 
 .radio-label:hover:before {
   box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+}
+
+.marg-h-1{
+  margin: 0 1em;
+}
+
+.width-auto {
+  width: auto;
 }

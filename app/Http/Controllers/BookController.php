@@ -101,7 +101,7 @@ class BookController extends Controller
         DB::rollBack();
         \Log::error('Debugging data: ', ['Exception: ' => $e->getMessage()]);
 
-        return redirect('/') //$e->getMessage
+        return redirect('/')
             ->with('error', 'An error occurred while updating the book.');
     }
     }

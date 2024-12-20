@@ -44,16 +44,15 @@ class UserPolicy
 
     public function blockUser(User $admin, $id): bool{
         $user = User::find($id);
-        return $admin->is_admin && isset($user) && $admin->id !== $user->id;
+        return $admin->is_admin && isset($user) && $admin->id !== $id;
     }
 
     public function banUser(User $admin, $id): bool{
         $user = User::find($id);
-        return $admin->is_admin && isset($user) && $admin->id !== $user->id;
+        return $admin->is_admin && isset($user) && $admin->id !== $id;
     }
 
     public function toggleAdmin(User $admin, Int $id): bool{
-        return true;
         $user = User::find($id);
         return $admin->is_admin && isset($user) && $admin->id !== $id;
     }

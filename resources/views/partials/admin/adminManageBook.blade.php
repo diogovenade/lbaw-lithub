@@ -9,6 +9,7 @@
         <button>Remove Category</button>
     </nav>
     <section>
+        <h3>Books:</h3>
         <div>
             <form method="" class="adminSearch search-form" id ="adminBookSearchForm">
                 @csrf
@@ -32,7 +33,7 @@
         </div>
         <div id="adminBookSearchResults">
         </div>
-        <div id="bookPaginationContainer"></div>
+        <div id="bookPaginationContainer" class="pagination"></div>
 
         
     </section>

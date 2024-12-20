@@ -73,7 +73,6 @@ class FileController extends Controller
             return redirect()->back()->with('image_error', 'Invalid file format. Only jpg, jpeg, png, and gif are allowed.');
         }
     
-        // Hashing
         $fileName = $file->hashName(); // generate a random unique id
     
         // Save in correct folder and disk

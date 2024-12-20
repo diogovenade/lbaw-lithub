@@ -162,7 +162,7 @@ class Book extends Model
         }else if ($booksToInclude === 'Visible'){
             $books->where('is_sold',true);
         }
-        return $books->paginate(20);
+        return $books->paginate(15);
     }
 
     public static function adminListBook($booksToInclude)
