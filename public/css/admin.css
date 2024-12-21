@@ -87,7 +87,8 @@
     justify-content:center;
 }
 
-#manageBooksWrapper input, #manageBooksWrapper input::placeholder, #manageBooksWrapper select{
+#manageBooksWrapper input, #manageBooksWrapper input::placeholder, #manageBooksWrapper select,
+#manageOrdersWrapper input, #manageOrdersWrapper input::placeholder, #manageOrdersWrapper select{
     color: black;
 }
 
@@ -118,3 +119,11 @@
     margin-left: 3em;
 }
 
+.leftSpaced{
+    
+    margin: auto auto auto 1em;
+}
+
+.orderCard > div  {
+    margin: auto;
+}

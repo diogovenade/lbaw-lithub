@@ -119,11 +119,21 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     text-align: center;
 }
 
+.orderCard {
+    padding: 0 2em;
+    margin: 1.5em;
+    border-color: #164243;
+    border-style: solid;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
 .userCard {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2em;
+    padding: 0 2em;
     margin: 1.5em;
     border-color: #164243;
     border-style: solid;

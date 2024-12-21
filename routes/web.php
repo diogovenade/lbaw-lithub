@@ -87,7 +87,7 @@ Route::controller(SearchController::class)->group(function () {
     Route::post('/admin-author-search','adminAuthorSearch')->name('admin.Author.Search');
     Route::get('/userSearch','AdminUserSearch')->name('admin.search.authors');
     Route::post('/admin-book-list','adminBookList')->name('admin.Book.List');
-
+    Route::post('/admin-order-search','adminOrderSearch')->name('admin.Order.Search');
 });
 
  
@@ -100,6 +100,7 @@ Route::controller(UserController::class)->group(function () {
 
 
     Route::post('/deleteUser/{id}', 'deleteUser')->name('deleteUser');
+    Route::post('/togglePromoteUser', 'toggleAdmin')->name('toggleAdmin');
     Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/user/{id}/edit', [UserController::class, 'update'])->name('admin.user.update');
 });
@@ -144,9 +145,11 @@ Route::controller(OrderController::class)->group(function () {
 });
 
 // Reviews
-Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-Route::delete('/reviews/{review}', [ReviewController::class, 'delete'])->name('reviews.delete');
-Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+Route::controller(ReviewController::class)->group(function () {
+    Route::post('/reviews', 'store')->name('reviews.store');
+    Route::delete('/reviews/{review}','delete')->name('reviews.delete');
+    Route::put('/reviews/{review}', 'update')->name('reviews.update');    
+});
 
 
 Route::controller(WishlistController::class)->group(function () {
@@ -164,3 +167,7 @@ Route::controller(RecoverPasswordController::class)->group(function () {
 // Notifications
 Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
 Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');
+
+Route::get('/help', function () {
+    return view('pages.help');
+});

@@ -47,7 +47,7 @@
                         <button type="submit" class="action-button">Submit</button>
                     </div>
                 </form>
-                @if ($user->profile_picture)
+                @if (isset($user->profile_picture))
                 <form method="POST" action="/file/remove" enctype="multipart/form-data" class="modal-form">
                     @csrf
                     <input name="id" type="number" value="{{ $user->id }}" hidden>

@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\OrderBook;
-
+use Illuminate\Support\Facades\Auth;
 
 
 class Order extends Model
 {
     use HasFactory;
+    public $timestamps  = false;
+
     protected $fillable = [
         'status',
         'shipping_date',
@@ -62,5 +64,21 @@ class Order extends Model
             ->where('status','!=','Delivered')
             ->where('status','!=','Cancelled')
             ->get();
+    }
+
+    public static function adminOrderSearch(string $ordersToInclude) {
+        $res = Order::where('user_id', '<>', Auth::id());
+        if ($ordersToInclude === 'Pending')
+        {
+            $res = $res->where('status', 'Pending');
+        
+        }else if ($ordersToInclude === 'Shipped')
+        {
+            $res = $res->where('status', 'Shipped');
+        }
+        else{
+            $res = $res->whereRaw('status IN (?, ?)', ['Shipped', 'Pending']);
+        }
+        return $res->orderByRaw('created_at DESC');
     }
 }

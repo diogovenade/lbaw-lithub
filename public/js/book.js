@@ -75,4 +75,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Initialize the cart count on page load (in case there are items already in the cart)
     updateCartCount();
+    handleRemoveReview();
+
 });
+
+function handleRemoveReview(){
+    let reviews = document.querySelectorAll('.remove-review-btn');
+    reviews.forEach(button => {
+        button.addEventListener('click',function (e) {
+            e.preventDefault();
+
+            let confirmBan;
+            confirmBan = confirm("Are you sure you want to delete this review?");
+            console.log(button)
+            if (confirmBan) {
+                const removeReviewForm = button.closest('.remove-user-form');
+                removeReviewForm.submit();
+            }
+        })
+    });
+}

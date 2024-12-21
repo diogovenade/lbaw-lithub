@@ -26,6 +26,7 @@ class BookController extends Controller
         } else {
             return view('pages.book', compact('book', 'avgRating','isAdmin'));
         }
+
     }
 
     public function editBook(Request $request)
@@ -106,9 +107,9 @@ class BookController extends Controller
         return redirect()->to(session('previous_url'))->with('success', 'Book edited successfully!');
     }catch(\Exception $e) {
         DB::rollBack();
-        \Log::debug('Debugging data: ', ['Exception: ' => $e->getMessage()]);
+        \Log::error('Debugging data: ', ['Exception: ' => $e->getMessage()]);
 
-        return redirect('/') //$e->getMessage
+        return redirect('/')
             ->with('error', 'An error occurred while updating the book.');
     }
     }

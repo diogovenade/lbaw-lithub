@@ -26,8 +26,6 @@ class OrderController extends Controller
         if ($order->status !== 'Delivered' && $order->status !== 'Cancelled') {
             $order->status = 'Cancelled';
             $order->save();
-
-            // Optionally, restock items or notify the user
         }
 
         return redirect()->back()->with('success', 'Order has been cancelled.');
@@ -39,10 +37,12 @@ class OrderController extends Controller
             return redirect('/');
         }
         try {
-            DB::beginTransaction();
         
             $newStatus = $request->orderStatus;
             $order = Order::findOrFail($request->orderId);
+            if ($newStatus !== $order->status)
+            {
+            DB::beginTransaction();
             $order->status = $newStatus;
             if ($newStatus === 'Pending')
             {
@@ -66,12 +66,26 @@ class OrderController extends Controller
             $order->save();
         
             DB::commit();
+            }
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Order status updated successfully',
+                ]);
+            }
+            return redirect()->route('activeOrders.list',['id'=>$order->user->id])->with('success', 'Order status updated successfully');;
 
         } catch (\Exception $e) {
             DB::rollBack();
-            throw $e;
-        }
-        return redirect()->route('activeOrders.list',['id'=>$order->user->id]);
-    }
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'An error occurred while updating the order status',
+                    'error' => $e->getMessage()
+                ], 500);
+            }
     
+            return redirect()->back()->with('error', 'An error occurred while updating the order status');
+        }
+    }
 }

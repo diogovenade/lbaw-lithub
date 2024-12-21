@@ -17,18 +17,14 @@
             });
             const data = await response.json();
 
-            // Render users
             if (data.data.length) {
-              // Clear the container
               userResultsContainer.innerHTML = '';
           
               data.data.forEach(user => {
-                  // Create the main article element
                   const userCard = document.createElement('article');
                   userCard.setAttribute('data-id', user.id);
                   userCard.classList.add('userCard');
           
-                  // Create the user info container
                   const userInfo = document.createElement('div');
                   userInfo.classList.add('userInfo');
           
@@ -117,7 +113,6 @@
                   userCard.appendChild(userInfo);
                   userCard.appendChild(actionSection);
           
-                  // Append the user card to the container
                   userResultsContainer.appendChild(userCard);
               });
             } else {
@@ -184,10 +179,9 @@
       
       blockButtons.forEach(button => {
         button.addEventListener('click', function (e) {
-            e.preventDefault(); // Prevent the default action of the button (form submission)
+            e.preventDefault();
             
             
-            // Ask for user confirmation before blocking
             let confirmBlock;
             if (button.textContent === 'Block User'){
               confirmBlock = confirm(`Are you sure you want to block the user?`);
@@ -231,7 +225,7 @@
                         csrfInput.type = 'hidden';
                         csrfInput.name = '_token';
                         csrfInput.value = csrfToken;
-                        blockForm.appendChild(csrfInput);
+                        promoteForm.appendChild(csrfInput);
 
                 promoteForm.submit();
             }
@@ -244,15 +238,12 @@
 
     banButtons.forEach(button => {
         button.addEventListener('click', function (e) {
-            e.preventDefault(); // Prevent the default action of the button (form submission)
-            
-            
-            // Ask for user confirmation before blocking
+            e.preventDefault();
+                        
             let confirmBan;
               confirmBan = confirm(`Are you sure you want to ban the user? THIS ACTION CANNOT BE REVERTED`);
 
             if (confirmBan) {
-                // Find the form associated with this block action
                 const banForm = button.closest('.ban-user-form');
                 const csrfToken  = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
                 const csrfInput = document.createElement('input');
@@ -260,8 +251,6 @@
                         csrfInput.name = '_token';
                         csrfInput.value = csrfToken;
                         banForm.appendChild(csrfInput);
-
-                // Submit the form to block the user
                 banForm.submit();
             }
         });
@@ -269,10 +258,9 @@
     }
 
     form.addEventListener('submit', function (e) {
-        e.preventDefault(); // Prevent default form submission behavior
+        e.preventDefault();
     
         usersToInclude = document.querySelector('input[name="usersToInclude"]:checked').value;
     
-        // Fetch user starting from page 1
         fetchUsers(1);
     });
