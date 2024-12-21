@@ -38,7 +38,13 @@
                 </span>
                  ({{ $book->reviews->count() }})
             </p>
-            <p><span class="bookPrice">{{ $book->price }}€</span></p>
+            @if ($book->discount && $book->discount->percentage > 0)
+                <span class="bookPrice" style="text-decoration: line-through;">{{ $book->price }}€</span>
+                <span class="bookPrice">{{ number_format($book->price * (1 - $book->discount->percentage / 100), 2) }}€</span>
+                <span class="discountPercentage">(-{{ $book->discount->percentage }}%)</span>
+            @else
+                <span class="bookPrice">{{ $book->price }}€</span>
+            @endif
             <div class="bookPageActions">
                 @if ($isAdmin)
                     <a href="/editBook/{{str($book->id)}}"><button id="edit-book-button" data-book-id="{{ $book->id }}" >Edit Book</button></a>

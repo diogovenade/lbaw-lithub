@@ -46,9 +46,10 @@ class BookController extends Controller
             'binding' => 'required|string',
             'synopsis' => 'required|string',
             'stock'     => 'required|numeric|min:0',
-            'discount_percentage' => 'nullable|numeric|min:0|max:100',
             'price'     => 'required|numeric|min:0.01',
             'is_sold'   => 'nullable|boolean',
+            'discount_percentage' => 'nullable|numeric|min:0|max:100',
+            'discount_end_date' => 'nullable|date|after_or_equal:today',
         ]);
 
 
@@ -86,15 +87,36 @@ class BookController extends Controller
             'thickness' => $request->thickness,
             'binding'   => e($request->binding),
             'synopsis'  => e($request->synopsis),
-            'discount_percentage' => $request->discount_percentage,
             'price'     => $request->price,
             'stock'     => $request->stock,
             'is_sold'   => $request->is_sold ?? false,
+            
         ]);
+        if ($request->filled('discount_percentage') && $request->filled('discount_end_date')) {
+            Log::info('Updating discount', [
+                'book_id' => $book->id,
+                'discount_percentage' => $request->discount_percentage,
+                'discount_end_date' => $request->discount_end_date,
+            ]);
+    
+            $discount = $book->discount()->updateOrCreate([], [
+                'percentage' => $request->discount_percentage,
+                'end_date' => $request->discount_end_date,
+                'start_date' => now(),
+            ]);
+            $book->discount()->associate($discount);
+    
+            Log::info('Discount updated', ['book_id' => $book->id]);
+        } else {
+            Log::info('Removing discount', ['book_id' => $book->id]);
+            $book->discount()->dissociate();
+        }
+        $book->save();
         $book->publisher_id = $request->editor;
         $book->save();
         $book->authors()->sync($request->authors);
         $book->categories()->sync($request->genres);
+
         DB::commit();
         if ($request->hasFile('cover')) {
             $coverPath = public_path() . '/images/covers/' . $request->isbn . '.jpg';
