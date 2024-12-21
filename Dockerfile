@@ -15,3 +15,9 @@ COPY docker_run.sh /docker_run.sh
 
 # Start command
 CMD sh /docker_run.sh
+
+# Install cron
+RUN apt-get update && apt-get install -y cron
+
+# Start command
+CMD sh /docker_run.sh
