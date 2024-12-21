@@ -97,16 +97,28 @@
 
     <div class="purchase-history">
         <h2>Purchase History</h2>
-        @if($purchaseHistory->isEmpty())
+        @php
+            $filteredPurchaseHistory = $purchaseHistory->filter(function($order) {
+                return $order->status !== 'Cancelled';
+            });
+        @endphp
+        @if($filteredPurchaseHistory->isEmpty())
             <p>No purchase history available.</p>
         @else
             <ul class="order-list">
-                @foreach($purchaseHistory as $order)
+                @foreach($filteredPurchaseHistory as $order)
                     <li class="order-item">
                         <div class="order-header">
                             @foreach (['Order ID' => $order->id, 'Date' => $order->created_at, 'Status' => $order->status, 'Price' => '$' . number_format($order->amount, 2)] as $key => $value)
                             <strong>{{ $key }}:</strong> {{ $value }}<br>
                             @endforeach
+                            @if($order->status !== 'Delivered')
+                                <form method="POST" action="{{ route('order.cancel', $order->id) }}" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this order?');">Cancel Order</button>
+                                </form>
+                            @endif
                         </div>
                         <div class="order-books">
                             <strong>Books:</strong>
