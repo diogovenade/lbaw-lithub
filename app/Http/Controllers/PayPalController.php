@@ -16,11 +16,21 @@ class PayPalController extends Controller
 {
     public function createPayment(Request $request)
     {
-        $request->validate([
-            'address' => 'required|string|max:255',
-            'zip_code' => 'required|regex:/^\d{4}(-\d{3})?$/', 
-            'phone' => 'required|regex:/^\+?[0-9]{10,15}$/',
-        ]);
+        $request->validate(
+            [
+                'address' => 'required|string|max:255',
+                'zip_code' => 'required|regex:/^\d{4}(-\d{3})?$/',
+                'phone' => 'required|regex:/^\+?[0-9]{10,15}$/',
+            ],
+            [
+                'address.required' => 'Please provide your shipping address to proceed.',
+                'address.regex' => 'The address must not be longer than 255 chracters.',
+                'zip_code.required' => 'A valid zip code is required for shipping purposes.',
+                'zip_code.regex' => 'The zip code format is invalid. Use 4 digits followed by - and 3 digits. Ex: "0000-123".',
+                'phone.required' => 'Your phone number is required for order confirmation and delivery updates.',
+                'phone.regex' => 'The phone number must be between 10 to 15 digits and can include a + at the start. Ex: "+351123456789".',
+            ]
+        );
 
         $paypal = new PayPalClient;
         $paypal->setApiCredentials(config('paypal'));
@@ -29,8 +39,13 @@ class PayPalController extends Controller
 
         $cartItems = CartItem::where('user_id', Auth::id())->with('book')->get();
         $totalAmount = $cartItems->sum(function ($item) {
-            return $item->book->price * $item->quantity;
+            $discountedPrice = $item->book->discount 
+                ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                : $item->book->price;
+            return $discountedPrice * $item->quantity;
         });
+
+        $totalAmount = round($totalAmount, 2);
 
         session([
             'address' => $request->address,
@@ -61,6 +76,8 @@ class PayPalController extends Controller
                 }
             }
         }
+
+        Log::error('PayPal response error', ['response' => $response]);
 
         return redirect()->route('cart.view')->with('error', 'Something went wrong.');
     }
@@ -136,7 +153,7 @@ class PayPalController extends Controller
             return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
         }
 
-        return redirect()->route('cart.view')->with('error', 'Payment failed.');
+        return redirect()->route('cart.view')->with('error', 'Payment failed. Please try again.');
     }
 
     public function cancelPayment()

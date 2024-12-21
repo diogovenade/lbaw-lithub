@@ -1,4 +1,20 @@
 @extends('layouts.bookForm')
+@section('content')
+{{-- Display Success Message --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <p>{{ session('success') }}</p>
+        </div>
+    @endif
+    
+{{-- Display Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
     @section('top-left')
         @if (isset($book))
@@ -55,6 +71,12 @@
             <label>Price:</label>
             <input type="number" id="price" name="price" step="0.01" min="0.01" value="{{$book->price ?? null}}" required>
 
+            <label>Discount:</label>
+            <div class="disp-flex-gap-2">
+                <input type="number" id="discount_percentage" name="discount_percentage" step="5" min="0" max="100" value="{{$book->discount->percentage ?? null}}" placeholder="Percentage">
+                <input type="date" id="discount_end_date" name="discount_end_date" value="{{$book->discount->end_date ?? null}}" min="{{date('Y-m-d')}}" placeholder="End Date">
+            </div>
+            
             <label>Stock:</label>
             <input type="number" id="stock" name="stock" step="1" min="0" value="{{$book->stock ?? null}}" required>
 

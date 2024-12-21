@@ -10,7 +10,25 @@
 <link href="{{ url('css/admin.css') }}" rel="stylesheet">    
 @endpush
 
+@section('content')
+
 <section>
+
+{{-- Display Success Message --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <p>{{ session('success') }}</p>
+        </div>
+    @endif
+    
+{{-- Display Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
     @if (isset($author))
         <h2 class="authorFormH2">Edit Author</h2>
         <form id="authorForm" method="POST" action="{{ route('EditAuthor') }}" enctype="multipart/form-data">
@@ -23,22 +41,20 @@
     <section id="ImageFormWrapper" class="top-section margin-2">
         @if (isset($author))
             <p>If you wish to keep the picture please keep this blank</p>
-        @endif
-        @if (!isset($author))
-            <img id="authorImage" src="/author/default-author.png" class="obj-fit-sd" height="200px" width="900px">
-        @else
         <img id="authorImage" src="{{$author->getProfileImage()}}" class="obj-fit-sd" height="200px" width="900px">
-        @endif
-        <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateImage(event)">
-    </section>
-    <section id="authorFormName" >
-        <h3>Name:</h3>
-        <input type="text" name="name" class="border-box" value="{{$author->name ?? ''}}" required placeholder="Author name">
-    </section>
-    <section id="authorFormBiography">
-        <h3>Biography:</h3>
-        <textarea name="biography" class="resize-none" required placeholder="Authors Biography" >@if(isset($author)){{ $author->biography }}@endif</textarea>
-    </section>
+    @endif
+    <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateImage(event)">
+</section>
+
+<section id="authorFormName">
+    <h3>Name:</h3>
+    <input type="text" name="name" class="border-box" value="{{ old('name', $author->name ?? '') }}" required placeholder="Author name">
+</section>
+
+<section id="authorFormBiography">
+    <h3>Biography:</h3>
+    <textarea name="biography" class="resize-none" required placeholder="Authors Biography">@if(isset($author)){{ old('biography', $author->biography) }}@endif</textarea>
+</section>
     <div class="mrgLeft2 grid-col-span-2">
         <button type="submit">@if (isset($author)) Edit Author @else Add Author @endif</button>
         <button type="button" onclick="window.location.href='{{ url()->previous() }}';" class="btn btn-secondary">Cancel</button>

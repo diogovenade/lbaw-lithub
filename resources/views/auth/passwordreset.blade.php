@@ -2,15 +2,21 @@
 
 @section('content')
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
+{{-- Display Success Message --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <p>{{ session('success') }}</p>
+        </div>
+    @endif
+    
+{{-- Display Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
             @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+                <p>{{ $error }}</p>
             @endforeach
-        </ul>
-    </div>
-@endif
+        </div>
+    @endif
 
 <form id="resetpasswordForm" method="POST" action="{{ route('recoverpassword.reset') }}">
     @csrf

@@ -8,6 +8,7 @@ use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Models\Wishlist;
+use App\Models\Notification;
 
 class BookController extends Controller
 {
@@ -47,6 +48,8 @@ class BookController extends Controller
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
             'is_sold'   => 'nullable|boolean',
+            'discount_percentage' => 'nullable|numeric|min:0|max:100',
+            'discount_end_date' => 'nullable|date|after_or_equal:today',
         ]);
 
 
@@ -87,11 +90,26 @@ class BookController extends Controller
             'price'     => $request->price,
             'stock'     => $request->stock,
             'is_sold'   => $request->is_sold ?? false,
+            
         ]);
+        if ($request->filled('discount_percentage') && $request->filled('discount_end_date')) {
+    
+            $discount = $book->discount()->updateOrCreate([], [
+                'percentage' => $request->discount_percentage,
+                'end_date' => $request->discount_end_date,
+                'start_date' => now(),
+            ]);
+            $book->discount()->associate($discount);
+
+        } else {
+            $book->discount()->dissociate();
+        }
+        $book->save();
         $book->publisher_id = $request->editor;
         $book->save();
         $book->authors()->sync($request->authors);
         $book->categories()->sync($request->genres);
+
         DB::commit();
         if ($request->hasFile('cover')) {
             $coverPath = public_path() . '/images/covers/' . $request->isbn . '.jpg';
@@ -132,6 +150,26 @@ class BookController extends Controller
             'synopsis' => 'required|string',
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
+        ], [
+            'cover.required' => 'Please upload a cover image.',
+            'cover.image' => 'The cover must be an image file.',
+            'cover.mimes' => 'The cover must be a JPG image.',
+            'title.required' => 'Please enter the book title.',
+            'title.max' => 'The title can be a maximum of 250 characters.',
+            'authors.required' => 'At least one author is required.',
+            'isbn.required' => 'Please provide a 13-digit ISBN number.',
+            'isbn.regex' => 'The ISBN must be exactly 13 digits.',
+            'language.required' => 'Please specify the language of the book.',
+            'editor.required' => 'Please enter the publisher name.',
+            'pubdate.required' => 'Please provide the publication date.',
+            'genres.required' => 'At least one genre is required.',
+            'width.required' => 'Please specify the book width.',
+            'height.required' => 'Please specify the book height.',
+            'thickness.required' => 'Please specify the book thickness.',
+            'binding.required' => 'Please specify the type of binding.',
+            'synopsis.required' => 'Please provide a synopsis of the book.',
+            'stock.required' => 'Please specify the stock quantity.',
+            'price.required' => 'Please specify the book price.',
         ]);
 
         $existingBook = Book::where('isbn', $request->isbn)

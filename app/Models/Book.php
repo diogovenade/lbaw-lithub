@@ -66,9 +66,14 @@ class Book extends Model
         return $this->hasMany(Review::class);
     }
 
+
     public function getCoverImage()
     {
         return FileController::get('cover', $this->id);
+    }
+    public function discount()
+    {
+        return $this->belongsTo(Discount::class);
     }
 
     public function averageRating()
