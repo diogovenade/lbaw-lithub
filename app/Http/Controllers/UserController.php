@@ -49,6 +49,8 @@ class UserController extends Controller
             'address' => 'nullable|string|max:255',
             'new_password' => 'nullable|string|min:8|confirmed',
             'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ], [
+            'new_password.confirmed' => 'The passwords do not match.',
         ]);
 
         if ($request->has('remove_profile_picture')) {

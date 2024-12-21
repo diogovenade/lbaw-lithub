@@ -86,6 +86,7 @@ a.button:focus {
   border-radius: 10px;
   background: linear-gradient(135deg, #ffffff, #f3f4f6);
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  
 }
 
 .profile-container .close {

@@ -16,34 +16,6 @@ function hidePasswordErrorMessage() {
     }
 }
 
-function hidePasswordMismatchError() {
-    const passwordMismatchError = document.getElementById('password_mismatch-message');
-    if (passwordMismatchError) {
-        setTimeout(() => {
-            passwordMismatchError.style.display = 'none';
-        }, 5000);
-    }
-}
-
-function setupFormValidation() {
-    const form = document.getElementById('profile-form');
-    const passwordMismatchError = document.getElementById('password_mismatch-message');
-    if (form) {
-        form.addEventListener('submit', function(event) {
-            const newPassword = document.getElementById('new_password').value;
-            const confirmNewPassword = document.getElementById('confirm_new_password').value;
-
-            if (newPassword && newPassword !== confirmNewPassword) {
-                event.preventDefault();
-                passwordMismatchError.style.display = 'block';
-                hidePasswordMismatchError();
-            } else {
-                passwordMismatchError.style.display = 'none';
-            }
-        });
-    }
-}
-
 function hideImageSuccessMessage() {
     const imageSuccessMessage = document.getElementById('image-success-message');
     if (imageSuccessMessage) {
@@ -75,10 +47,8 @@ function resetModalContent() {
 function initializeProfilePage() {
     hideSuccessMessage();
     hidePasswordErrorMessage();
-    hidePasswordMismatchError();
     hideImageSuccessMessage();
     hideImageErrorMessage();
-    setupFormValidation();
 
     const profilePictureInput = document.getElementById('profile-picture-input');
     const modalProfileImage = document.getElementById('modal-profile-image');
