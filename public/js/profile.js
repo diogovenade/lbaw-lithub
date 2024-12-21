@@ -115,6 +115,21 @@ function initializeProfilePage() {
             resetModalContent();
         }
     }
+
+    const editProfileBtn = document.getElementById('edit-profile-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const profileSummary = document.querySelector('.profile-summary');
+    const profileDetails = document.querySelector('.profile-details');
+
+    editProfileBtn.addEventListener('click', function() {
+        profileSummary.style.display = 'none';
+        profileDetails.style.display = 'block';
+    });
+
+    cancelEditBtn.addEventListener('click', function() {
+        profileDetails.style.display = 'none';
+        profileSummary.style.display = 'flex';
+    });
 }
 
 document.addEventListener('DOMContentLoaded', initializeProfilePage);
