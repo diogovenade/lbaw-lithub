@@ -12,12 +12,7 @@ class Payment extends Model
     public $timestamps  = false;
 
     protected $fillable = [
-        'payment_type',
-        'iban',
-        'account_id',
-        'swift',
-        'card_number',
-        'phone',
+        'transaction_id'
     ];
 
     public function orders() // orders that use this payment information

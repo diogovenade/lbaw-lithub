@@ -5,6 +5,7 @@ use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Policies\OrderPolicy;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -16,19 +17,25 @@ class OrderController extends Controller
         return view('pages.currentOrdersAdmin',compact('orders','desiredUser'));
     }
 
-    public function cancel(Request $request, Order $order)
-    {
+    public function cancel(Request $request, Order $order) {
         if (Auth::id() !== $order->user_id) {
             abort(403);
         }
 
-
         if ($order->status !== 'Delivered' && $order->status !== 'Cancelled') {
-            $order->status = 'Cancelled';
-            $order->save();
+            DB::transaction(function () use ($order) {
+                foreach ($order->orderBooks as $orderBook) {
+                    $orderBook->book->increment('stock', $orderBook->quantity);
+                }
+
+                $order->status = 'Cancelled';
+                $order->save();
+            });
+
+            return redirect()->back()->with('success', 'Order has been cancelled.');
         }
 
-        return redirect()->back()->with('success', 'Order has been cancelled.');
+        return redirect()->back()->with('error', 'Order cannot be cancelled.');
     }
 
     public function updateActive(Request $request) {

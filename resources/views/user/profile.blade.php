@@ -3,28 +3,39 @@
 @section('title', 'Profile')
 
 @section('content')
-    <div class="profile-container">
-        @if (session('image_success'))
-            <div class="alert alert-success" id="image-success-message">
-                {{ session('image_success') }}
-            </div>
-        @endif
+    @if (session('image_success'))
+        <div class="alert alert-success" id="image-success-message">
+            {{ session('image_success') }}
+        </div>
+    @endif
 
-        @if (session('image_error'))
-            <div class="alert alert-error" id="image-error-message">
-                {{ session('image_error') }}
-            </div>
-        @endif
+    @if (session('image_error'))
+        <div class="alert alert-error" id="image-error-message">
+            {{ session('image_error') }}
+        </div>
+    @endif
 
-        @foreach (['success' => 'alert-success', 'new_password' => 'alert-error'] as $type => $class)
+    @foreach (['success' => 'alert-success', 'new_password' => 'alert-error'] as $type => $class)
         @if (session($type) || $errors->has($type))
         <div class="alert {{ $class }}" id="{{ $type }}-message">
             {{ session($type) ?? $errors->first($type) }}
         </div>
         @endif
-        @endforeach
+    @endforeach
 
-        <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
+    <div class="profile-summary">
+        <div class="profile-picture">
+            <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
+        </div>
+        <div class="profile-info">
+            <h2>{{ $user->name }}</h2>
+            <h3>{{ $user->email}}</h3>
+            <button type="button" class="btn btn-primary" id="edit-profile-btn">Edit</button>
+        </div>
+    </div>
+
+    <div class="profile-container profile-details" style="display: none;">
+        <span class="close" id="cancel-edit-btn">&times;</span>
 
         <div class="profile-picture">
             <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
@@ -33,7 +44,6 @@
 
         <div id="profilePictureModal" class="modal">
             <div class="modal-content">
-                <span class="close">&times;</span>
                 <h2>Change Profile Picture</h2>
                 <div class="modal-profile-picture">
                     <img id="modal-profile-image" src="{{ $user->getProfileImage() }}" alt="Profile Picture">
@@ -97,16 +107,28 @@
 
     <div class="purchase-history">
         <h2>Purchase History</h2>
-        @if($purchaseHistory->isEmpty())
+        @php
+            $filteredPurchaseHistory = $purchaseHistory->filter(function($order) {
+                return $order->status !== 'Cancelled';
+            })->sortByDesc('created_at');
+        @endphp
+        @if($filteredPurchaseHistory->isEmpty())
             <p>No purchase history available.</p>
         @else
             <ul class="order-list">
-                @foreach($purchaseHistory as $order)
+                @foreach($filteredPurchaseHistory as $order)
                     <li class="order-item">
                         <div class="order-header">
                             @foreach (['Order ID' => $order->id, 'Date' => $order->created_at, 'Status' => $order->status, 'Price' => '$' . number_format($order->amount, 2)] as $key => $value)
                             <strong>{{ $key }}:</strong> {{ $value }}<br>
                             @endforeach
+                            @if($order->status !== 'Delivered')
+                                <form method="POST" action="{{ route('order.cancel', $order->id) }}" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this order?');">Cancel Order</button>
+                                </form>
+                            @endif
                         </div>
                         <div class="order-books">
                             <strong>Books:</strong>
