@@ -8,6 +8,7 @@ use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Models\Wishlist;
+use App\Models\Notification;
 
 class BookController extends Controller
 {
@@ -95,11 +96,6 @@ class BookController extends Controller
             
         ]);
         if ($request->filled('discount_percentage') && $request->filled('discount_end_date')) {
-            Log::info('Updating discount', [
-                'book_id' => $book->id,
-                'discount_percentage' => $request->discount_percentage,
-                'discount_end_date' => $request->discount_end_date,
-            ]);
     
             $discount = $book->discount()->updateOrCreate([], [
                 'percentage' => $request->discount_percentage,
@@ -107,10 +103,8 @@ class BookController extends Controller
                 'start_date' => now(),
             ]);
             $book->discount()->associate($discount);
-    
-            Log::info('Discount updated', ['book_id' => $book->id]);
+
         } else {
-            Log::info('Removing discount', ['book_id' => $book->id]);
             $book->discount()->dissociate();
         }
         $book->save();

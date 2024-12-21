@@ -351,6 +351,28 @@ FOR EACH ROW
 WHEN (OLD.status IS DISTINCT FROM NEW.status)
 EXECUTE FUNCTION create_order_notification();
 
+CREATE OR REPLACE FUNCTION create_discount_notification()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.discount_id IS NOT NULL AND (OLD.discount_id IS DISTINCT FROM NEW.discount_id) THEN
+        INSERT INTO notification (user_id, is_order_notification, date, notification_message, book_id)
+        SELECT user_id, FALSE, NOW(), 
+               'The book "' || NEW.title || '" has a ' || d.percentage || '% discount!', NEW.id
+        FROM wish_list
+        JOIN discount d ON d.id = NEW.discount_id
+        WHERE book_id = NEW.id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_create_discount_notification
+AFTER UPDATE OF discount_id ON book
+FOR EACH ROW
+WHEN (OLD.discount_id IS DISTINCT FROM NEW.discount_id AND NEW.discount_id IS NOT NULL)
+EXECUTE FUNCTION create_discount_notification();
+
+
 
 
 
