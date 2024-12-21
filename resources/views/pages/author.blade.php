@@ -30,7 +30,7 @@
                     <a href="{{ route('book.show', $book->id) }}">
                         <!-- Book Cover -->
                         <div class="book-cover">
-                            <img src="{{ $book->cover }}" 
+                            <img src="{{ $book->getCoverImage() }}" 
                                  alt="{{ $book->title }} Cover">
                         </div>
                         

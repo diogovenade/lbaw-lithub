@@ -37,8 +37,6 @@ class AuthorController extends Controller
         foreach ($author->books as $book) {
             $book->avgRating = $book->reviews->avg('rating');
 
-            $path = 'images/covers/' . $book->isbn . '.jpg';
-            $book->cover = file_exists(public_path($path)) ? asset($path) : asset('images/covers/noBookCover.jpg');
         }
 
         return view('pages.author', compact('author'));
@@ -74,7 +72,6 @@ class AuthorController extends Controller
             \Log::error("Error Adding Author :message", ['message' => e->getMessage]);
             return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
         }
-        return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
     }
 
     public function editAuthor(Request $request) {

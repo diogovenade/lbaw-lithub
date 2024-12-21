@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\FileController;
+
 
 class Book extends Model
 {
@@ -25,6 +27,7 @@ class Book extends Model
         'binding',
         'language',
         'is_sold',
+        'cover'
     ];
 
     public function wishUsers() // users who wish this book
@@ -61,6 +64,11 @@ class Book extends Model
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function getCoverImage()
+    {
+        return FileController::get('cover', $this->id);
     }
 
     public function averageRating()

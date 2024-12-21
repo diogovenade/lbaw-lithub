@@ -674,10 +674,11 @@ article.bookCard:hover {
 
 
 #bookdetails .top-section .top-left img {
-  padding: 2em;
-  margin-left: 2em;
+  padding: 1em;
+  margin: auto;
   background: rgba(100, 65, 23, 0.1);
   border-radius: 20px;
+  box-sizing: border-box;
 }
 
 .flex-align-center{

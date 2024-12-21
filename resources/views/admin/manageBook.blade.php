@@ -24,10 +24,10 @@
     @section('top-right')
         <label id="coverUpload" class="book-form-top-right">
             @if (isset($book))
-                <input type="file" id="coverImg" name="cover" accept=".jpg">
+                <input type="file" id="coverImg" name="cover" accept=".jpg, .png, .jpeg">
                 <label>If you don't want to change the image leave this field blank</label>
             @else
-                <input type="file" id="coverImg" name="cover" accept=".jpg">
+                <input type="file" id="coverImg" name="cover" accept=".jpg, .png, .jpeg">
             @endif
         </label>
 

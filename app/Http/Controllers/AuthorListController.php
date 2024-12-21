@@ -14,9 +14,27 @@ class AuthorListController extends Controller
     }
 
     // Filter authors by the first letter of their name
-    public function filterByLetter($letter) {
-        // Find authors whose name starts with the given letter (case insensitive)
-        $authors = Author::where('name', 'ilike', $letter . '%')->get();
-        return view('pages.authorlist', compact('authors'));
+    public function filterByLetter($letter) 
+    {
+        // Validate that the letter is a single character and alphabetic
+        $validatedLetter = strtoupper($letter); 
+        if (!ctype_alpha($validatedLetter) || strlen($validatedLetter) > 1) {
+            return redirect()->back()->with('error', 'Invalid letter provided.');
+        }
+    
+        try {
+            // Retrieve authors whose names start with the given letter
+            $authors = Author::where('name', 'ilike', $validatedLetter . '%')->get();
+    
+            // Check if authors are found
+            if ($authors->isEmpty()) {
+                return view('pages.authorlist', compact('authors'))->with('message', 'No authors found for the selected letter.');
+            }
+    
+            return view('pages.authorlist', compact('authors'));
+        } catch (\Exception $e) {
+            \Log::error("An error occurred while filtering authors :message", ['message'=>e->gerMessage()]);
+            return redirect()->back()->with('error', 'An error occurred while filtering authors.');
+        }
     }
 }

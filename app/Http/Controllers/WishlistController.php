@@ -21,11 +21,6 @@ class WishlistController extends Controller
             return $item->book->stock;
         });
 
-        foreach ($wishlist as $item) {
-            $path = 'images/covers/' . $item->book->isbn . '.jpg';
-            $item->book->cover = file_exists(public_path($path)) ? asset($path) : asset('noBookCover.jpg');
-        }
-
         return view('pages.wishlist', compact('wishlist', 'user'));
     }
 

@@ -13,7 +13,7 @@
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-                <img src="{{ $book->cover }}" width="250" height="400">
+                <img src="{{ $book->getCoverImage() }}" width="250" height="400">
 
         </div>
 

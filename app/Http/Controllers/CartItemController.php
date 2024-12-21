@@ -13,21 +13,31 @@ class CartItemController extends Controller
 {
     public function view()
     {
-        $cart = CartItem::where('user_id', Auth::id())->with('book')->get();
+        $currentUser = Auth::user();
+        if (!isset($currentUser)) {
+            return redirect('/')->with('error','Not Logged In');
+        }
+        try{
+            $this->authorize('showCartItem');
+            $cart = CartItem::where('user_id', $currentUser->id)->with('book')->get();
 
-        $total = 0;
-
-        
-        foreach ($cart as $item) {
-            $path = 'images/covers/' . $item->book->isbn . '.jpg';
-            $item->cover = file_exists(public_path($path)) ? url($path) : url('images/covers/noBookCover.jpg');
+            $total = 0;
     
-            $item->total = $item->book->price * $item->quantity;
-            $total += $item->total;
+            
+            foreach ($cart as $item) {
+                $item->cover = $item->book->getCoverImage();
+        
+                $item->total = $item->book->price * $item->quantity;
+                $total += $item->total;
+            }
+    
+            $user = Auth::user();
+            return view('pages.cart', compact('cart', 'user', 'total'));            
+        } catch (e) {
+            \Log::error("Error fetching cart item :message",['message'=>e->getMessage()]);
+            return redirect()->back()->with('error','Error fetching cart item');
         }
 
-        $user = Auth::user();
-        return view('pages.cart', compact('cart', 'user', 'total'));
     }
 
     public function add(Request $request)

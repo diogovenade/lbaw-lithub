@@ -4,18 +4,23 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Book;
 use App\Models\Author;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 class FileController extends Controller
 {
     static $defaultPP = 'profile.jpg';
     static $defaultAuthotPP = 'default-author.png';
+    static $defaultCover = 'noBookCover.jpg';
+
 
     static $diskName = 'public';
 
     static $systemTypes = [
         'profile' => ['png', 'jpg', 'jpeg'],
-        'author' => ['png', 'jpg', 'jpeg']
+        'author' => ['png', 'jpg', 'jpeg'],
+        'cover' => ['png', 'jpg', 'jpeg']
     ];
 
     private static function isValidType(String $type) {
@@ -28,22 +33,31 @@ class FileController extends Controller
 
         }else if ($type === 'author') {
             return asset($type, '/', self::$defaultAuthotPP);
+        }else if ($type === 'cover') {
+            return asset($type, '/', self::$defaultCover);
         }
+        return asset($type, '/', self::$defaultCover);
     }
     
     private static function getFileName (String $type, int $id) {
             
         $fileName = null;
-        switch($type) {
-            case 'profile':
-                $fileName = User::find($id)->profile_picture;
-                break;
-            case 'author':
-                $fileName = Author::find($id)->picture;
-                break;
-            }
+        try {
+            switch($type) {
+                case 'profile':
+                    $fileName = User::find($id)->profile_picture;
+                    break;
+                case 'author':
+                    $fileName = Author::find($id)->picture;
+                    break;
+                case 'cover':
+                    $fileName = Book::find($id)->cover;
+                }
+                return $fileName;
+        } catch (e){
+            return null;
+        }
     
-        return $fileName;
     }
     
     static function get(String $type, int $userId) {
@@ -64,58 +78,85 @@ class FileController extends Controller
     }
 
     function upload(Request $request) {
-        // Parameters
-        $file = $request->file('file');
-        $type = $request->type;
-        $id = $request->id;
-        $extension = $file->getClientOriginalExtension();
-        if (!in_array($extension, ['jpg', 'jpeg', 'png', 'gif'])) {
-            return redirect()->back()->with('image_error', 'Invalid file format. Only jpg, jpeg, png, and gif are allowed.');
-        }
-    
-        $fileName = $file->hashName(); // generate a random unique id
-    
-        // Save in correct folder and disk
-        $request->file->storeAs($type, $fileName, self::$diskName);
+        try {
+            $request->validate([
+                'file' => 'required|file',
+                'type' => 'required|string|in:cover,profile,author',
+                'id' => 'required|int|min:0',
+            ]);
 
-        if ($type === 'profile') {
-            $user = User::find($id);
-            $user->profile_picture = $fileName;
-            $user->save();
-            return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
-        }else if ($type === 'author') {
-            $author = Author::find($id);
-            $author->picture = $fileName;
-            $author->save();
-            return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
-        }
+            $file = $request->file('file');
+            $type = $request->type;
+            $id = $request->id;
+            $this->authorize('uploadImage',[$type,$id]);
+            $extension = $file->getClientOriginalExtension();
+            if (!in_array($extension, ['jpg', 'jpeg', 'png'])) {
+                return redirect()->back()->with('error', 'Invalid file format. Only jpg, jpeg and png, are allowed.');
+            }
+        
+            $fileName = $file->hashName(); // generate a random unique id
+        
+            // Save in correct folder and disk
+            $request->file->storeAs($type, $fileName, self::$diskName);
 
-        return redirect()->back();
+            if ($type === 'profile') {
+                $user = User::find($id);
+                $user->profile_picture = $fileName;
+                $user->save();
+                return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
+            }else if ($type === 'author') {
+                $author = Author::find($id);
+                $author->picture = $fileName;
+                $author->save();
+                return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
+            }else if ($type === 'cover') {
+                $user = Book::find($id);
+                $user->cover = $fileName;
+                $book->save();
+            }
+            return redirect()->back();
+
+        } catch (e){
+            \Log::error("Error uploading file :message", ['message' => e->getMessage()]);
+            return redirect()->back()->with('image_error', 'Error in uploading file');
+        }
     }
 
     public function remove(Request $request) {
-        $id = $request->id;
-        $type = $request->type;
-        if ($type === 'profile') {
-            $user = User::find($id);
-            if ($user->profile_picture && Storage::disk(self::$diskName)->exists($type . '/' . $user->profile_picture)) {
-                Storage::disk(self::$diskName)->delete($type . '/' . $user->profile_picture);
+        try{
+            $request->validate([
+                'type' => 'required|string|in:cover,profile,author',
+                'id' => 'required|int|min:0',
+            ]);
+            $id = $request->id;
+            $type = $request->type;
+            $this->authorize('uploadImage',[$type,$id]);
+            if ($type === 'profile') {
+                $user = User::find($id);
+                if ($user->profile_picture && Storage::disk(self::$diskName)->exists($type . '/' . $user->profile_picture)) {
+                    Storage::disk(self::$diskName)->delete($type . '/' . $user->profile_picture);
+                }
+                $user->profile_picture = null;
+                $user->save();
+                return redirect()->back()->with('image_success', 'Profile picture removed successfully.');
+            }else if ($type === 'author') {
+                $author = Author::find($id);
+                if ($author->picture && Storage::disk(self::$diskName)->exists($type . '/' . $author->picture)) {
+                    Storage::disk(self::$diskName)->delete($type . '/' . $author->picture);
+                }
+                $author->picture = null;
+                $author->save();
+            }else if ($type === 'cover'){
+                $book = Book::find($id);
+                if ($book->cover && Storage::disk(self::$diskName)->exists($type . '/'. $book->cover)) {
+                    Storage::disk(self::$diskName)->delete($type . '/' . $book->cover);
+                }
             }
-            $user->profile_picture = null;
-            $user->save();
-            return redirect()->back()->with('image_success', 'Profile picture removed successfully.');
-        }else if ($type === 'author') {
-            $author = Author::find($id);
-            if ($author->picture && Storage::disk(self::$diskName)->exists($type . '/' . $author->picture)) {
-                Storage::disk(self::$diskName)->delete($type . '/' . $author->picture);
-            }
-            $author->picture = null;
-            $author->save();
+        
+            return redirect()->back()->with('message','image removed successfully');
+        } catch (e){
+            \Log::error("Error removing file :message", ['message' => e->getMessage()]);
+            return redirect()->back()->with('image_error','error removing image');
         }
-    
-        return redirect()->back();
     }
-    
-    
-
 }

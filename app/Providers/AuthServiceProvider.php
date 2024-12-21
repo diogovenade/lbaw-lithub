@@ -9,6 +9,10 @@ use App\Policies\UserPolicy;
 use App\Policies\OrderPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\AuthorPolicy;
+use App\Policies\FilePolicy;
+use App\Policies\CartItemPolicy;
+
+
 
 
 class AuthServiceProvider extends ServiceProvider
@@ -35,6 +39,10 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('alter',[CategoryPolicy::class,'alter']);
         Gate::define('addAuthor',[AuthorPolicy::class,'create']);
         Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
+        Gate::define('showCartItem',[CartItemPolicy::class,'showCartItem']);
+        Gate::define('uploadImage',[FilePolicy::class,'upload']);
+
+
 
 
     }
