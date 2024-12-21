@@ -143,6 +143,7 @@ Route::controller(CartItemController::class)->group(function () {
 Route::controller(OrderController::class)->group(function () {
     Route::get('/active-orders/{id}','list')->name('activeOrders.list');
     Route::post('activeOrders/update','updateActive')->name('order.active.update');
+    Route::delete('/order/{order}', [OrderController::class, 'cancel'])->name('order.cancel');
 });
 
 // Reviews

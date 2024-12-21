@@ -77,7 +77,7 @@ a.button:focus {
   transition: all .2s ease-out, color .2s ease-out;
 }
   
-.profile-container {
+.profile-container, .profile-summary {
   width: 100%;
   max-width: 600px;
   margin: 20px auto 0;
@@ -86,8 +86,17 @@ a.button:focus {
   border-radius: 10px;
   background: linear-gradient(135deg, #ffffff, #f3f4f6);
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  
 }
 
+.profile-container .close {
+  color: #ff0000;
+}
+
+.profile-container .close:hover,
+.profile-container .close:focus {
+  color: #cc0000;
+}
 
 
 .profile-picture {
@@ -130,6 +139,53 @@ a.button:focus {
   outline: none;
   border-color: #333;
   background-color: #ffffff;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+}
+
+.profile-summary .profile-info h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.profile-summary .profile-info h3 {
+  margin: 5px 0 0;
+  font-size: 18px;
+  color: #666;
+}
+
+.profile-summary .profile-info .btn {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+.profile-summary .profile-picture {
+  margin-right: 20px;
+}
+
+.profile-summary .profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-summary .profile-info h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.profile-summary .profile-info .btn {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+
+#delete-account {
+  margin-top: 10px;
 }
 
 .alert {

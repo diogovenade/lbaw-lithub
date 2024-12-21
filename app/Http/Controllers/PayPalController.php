@@ -9,6 +9,8 @@ use App\Models\Order;
 use App\Models\Payment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class PayPalController extends Controller
 {
@@ -91,7 +93,7 @@ class PayPalController extends Controller
                 $phone = session('phone');
 
                 $payment = Payment::create([
-                    'payment_type' => 'PayPal',
+                    'transaction_id' => Str::random(13),
                 ]);
 
                 $order = Order::create([
