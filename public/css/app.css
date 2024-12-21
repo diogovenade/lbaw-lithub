@@ -720,7 +720,7 @@ footer a:hover {
   align-items: center;
 }
 
-#adminUserSearchForm .disp-flex-gap-2, .userCard .disp-flex-gap-2{
+#adminUserSearchForm .disp-flex-gap-2, .userCard .disp-flex-gap-2, .searchOrder .disp-flex-gap-2{
   display: flex;
   flex-wrap: wrap;
   gap: 15px;

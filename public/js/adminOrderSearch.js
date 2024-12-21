@@ -1,19 +1,21 @@
 const Orderform = document.getElementById('adminOrderSearchForm');
 const OrderSearchBar = document.getElementById('adminOrderSearchbar');
-let ordersToIncludeSelect = document.getElementById('orderType');
 const orderResultsContainer = document.getElementById('adminOrderSearchResults');
 const orderPaginationContainer = document.getElementById('orderPaginationContainer');
+const ordercsrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+handleSearch();
 
 
 Orderform.addEventListener('submit', function(e){
     e.preventDefault();
-    const ordersToInclude = ordersToIncludeSelect.value;
+    const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
 
     handleSearch(ordersToInclude)
     
 });
 
-async function handleSearch(ordersToInclude, page=1) {
+async function handleSearch(ordersToInclude = 'All', page=1) {
     fetchOrders(ordersToInclude, page)
     .then(orders => {
         writeOrders(orders.orders);
@@ -34,20 +36,70 @@ async function writeOrders(orders) {
         const userData = document.createElement('div');
         const orderData = document.createElement('div');
         const changeOption = document.createElement('div');
+        changeOption.classList.add('order-actions');
 
-        userData.innerHTML = `<span>User: ${order.user.name}</span><br><span>Email:${order.user.email}</span>`;
-        orderData.innerHTML = `<strong><span>Total:${order.amount}</span></strong>`
+        userData.innerHTML = `<span>User: ${order.user.name}</span><br><span>Email: ${order.user.email}</span>`;
+        orderData.innerHTML = `<span>Total: ${order.amount}€<br></span> <strong><span>Ordered on: ${order.created_at}</span></strong>`
 
-        if (order.status === 'Delivered'){
-            console.log(order);
-            changeOption.innerHTML = `<strong><span>Delivered on:${order.delivery_date}</span></strong>`
-        }
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = "";
+        form.innerHTML += `<input type="hidden" name=order_id value=${order.id}>`
+        const select = document.createElement("select");
+        select.name = "orderStatus";
+        const statuses = ["Pending", "Shipped", "Delivered", "Cancelled"];
+        statuses.forEach(status => {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            if (order.status === status) {
+                option.selected = true;
+            }
+            select.appendChild(option);
+        });
+        
+        form.appendChild(select);
+        
+        const button = document.createElement("button");
+        button.type = "submit";
+        button.textContent = "Confirm";
+        form.appendChild(button);
+        changeOption.appendChild(form);
+
+        button.addEventListener('click', function(e){
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const requestData = {
+                orderStatus: formData.get('orderStatus'),
+                orderId: formData.get('order_id'),
+            };
+            fetch('/activeOrders/update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest', //mark as AJAX
+                    'X-CSRF-Token': ordercsrfToken
+
+                },
+                body: JSON.stringify(requestData),
+            })
+            .then(response => {
+            const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
+
+                handleSearch(ordersToInclude); 
+            });
+
+        });
 
         orderCard.append(userData);
         orderCard.append(orderData);
         orderCard.append(changeOption);
         orderResultsContainer.append(orderCard)
+
+
     });
+
     
 }
 
@@ -75,11 +127,13 @@ function handlePagination() {
     document.querySelectorAll('.page-link').forEach(link => {
         link.addEventListener('click', function(event) {
             event.preventDefault(); // Prevent default link click behavior
-            const ordersToInclude = ordersToIncludeSelect.value;
 
+            const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
+
+            if (this.textContent !== '...')
+            {
             const page = new URL(this.href).searchParams.get("page"); // Get the page number from the data-page attribute
-            if (page){
-                handleSearch(ordersToInclude, page); // Call function to fetch orders for the selected page
+            handleSearch(ordersToInclude, page); // Call function to fetch orders for the selected page
             }
         });
     });

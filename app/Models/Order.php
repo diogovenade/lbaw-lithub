@@ -76,17 +76,8 @@ class Order extends Model
         {
             $res = $res->where('status', 'Shipped');
         }
-        else if($ordersToInclude == 'Delivered')
-        {
-            $res = $res->where('status', 'Delivered');
-        }
-        else if($ordersToInclude == 'Active')
-        {
-            $res = $res->where('status', 'Active');
-        }
-        else if($ordersToInclude == 'Canceled')
-        {
-            $res = $res->where('status', 'Canceled');
+        else{
+            $res = $res->whereRaw('status IN (?, ?)', ['Shipped', 'Pending']);
         }
         return $res->orderByRaw('created_at DESC');
     }

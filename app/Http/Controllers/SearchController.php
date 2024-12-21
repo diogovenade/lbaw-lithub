@@ -121,7 +121,7 @@ class SearchController extends Controller
             $page = $request->input('page');
 
             $orders = Order::adminOrderSearch($ordersToInclude);
-            $orders = $orders->with('user')->paginate(15, ['*'], 'page', $page);
+            $orders = $orders->with('user')->paginate(10, ['*'], 'page', $page);
 
             return response()->json([
                 'orders' => $orders->items(),

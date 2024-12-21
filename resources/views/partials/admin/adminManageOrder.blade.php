@@ -7,23 +7,19 @@
         <div>
             <form method="" class="disp-flex marg-h-1 search-form" id ="adminOrderSearchForm">
                 @csrf
-                <select id="orderType" class="marg-h-1 width-auto">
-                    <option value="All">All</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Shipped">Shipped</option>
-                    <option value="Delivered">Delivered</option>
-                    <option value="Canceled">Canceled</option>
-
-                </select>
-                <div class="leftSpaced">
+                <div class="leftSpaced disp-flex-gap-2">
                     <button class="button iconButton">
                         Search
                         <button id="adminSearchIcon" type="submit">
                             <i class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i>
                         </button>
                     </button>
-                    
+                    <span> <input type="radio" name="ordersToInclude" value="All" checked>All</span>
+                    <span> <input type="radio" name="ordersToInclude" value="Pending">Pending</span>
+                    <span> <input type="radio" name="ordersToInclude" value="Shipped">Shipped</span>
                 </div>
+
+                
             </form>
         </div>
         <div id="adminOrderSearchResults">
