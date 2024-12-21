@@ -43,15 +43,25 @@ class UserController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255',
-            'address' => 'nullable|string|max:255',
-            'new_password' => 'nullable|string|min:8|confirmed',
-            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ], [
-            'new_password.confirmed' => 'The passwords do not match.',
-        ]);
+        $request->validate(
+            [
+                'name' => 'required|string|max:255',
+                'email' => 'required|string|email|max:255',
+                'address' => 'nullable|string|max:255',
+                'new_password' => 'nullable|string|min:8|confirmed',
+                'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            ],
+            [
+                'name.required' => 'Please enter your full name.',
+                'email.required' => 'Your email address is required.',
+                'email.email' => 'Please provide a valid email address.',
+                'new_password.min' => 'The new password must be at least 8 characters long.',
+                'new_password.confirmed' => 'The new password and confirmation password do not match.',
+                'profile_picture.image' => 'The uploaded file must be an image.',
+                'profile_picture.mimes' => 'Only JPEG, PNG, JPG, and GIF formats are allowed for the profile picture.',
+                'profile_picture.max' => 'The profile picture must not exceed 2MB.',
+            ]
+        );
 
         if ($request->has('remove_profile_picture')) {
             if ($user->profile_picture && Storage::disk('public')->exists('images/' . $user->profile_picture)) {

@@ -50,6 +50,24 @@ class BookController extends Controller
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
             'is_sold'   => 'nullable|boolean',
+        ], [
+            'title.required' => 'Please enter the book title.',
+            'title.max' => 'The title can be a maximum of 250 characters.',
+            'authors.required' => 'At least one author is required.',
+            'isbn.required' => 'Please provide a 13-digit ISBN number.',
+            'isbn.regex' => 'The ISBN must be exactly 13 digits.',
+            'language.required' => 'Please specify the language of the book.',
+            'editor.required' => 'Please enter the publisher name.',
+            'pubdate.required' => 'Please provide the publication date.',
+            'genres.required' => 'At least one genre is required.',
+            'width.required' => 'Please specify the book width.',
+            'height.required' => 'Please specify the book height.',
+            'thickness.required' => 'Please specify the book thickness.',
+            'binding.required' => 'Please specify the type of binding.',
+            'synopsis.required' => 'Please provide a synopsis of the book.',
+            'stock.required' => 'Please specify the stock quantity.',
+            'price.required' => 'Please specify the book price.',
+            'is_sold.boolean' => 'Please specify whether the book is sold or not.',
         ]);
 
 
@@ -135,6 +153,26 @@ class BookController extends Controller
             'synopsis' => 'required|string',
             'stock'     => 'required|numeric|min:0',
             'price'     => 'required|numeric|min:0.01',
+        ], [
+            'cover.required' => 'Please upload a cover image.',
+            'cover.image' => 'The cover must be an image file.',
+            'cover.mimes' => 'The cover must be a JPG image.',
+            'title.required' => 'Please enter the book title.',
+            'title.max' => 'The title can be a maximum of 250 characters.',
+            'authors.required' => 'At least one author is required.',
+            'isbn.required' => 'Please provide a 13-digit ISBN number.',
+            'isbn.regex' => 'The ISBN must be exactly 13 digits.',
+            'language.required' => 'Please specify the language of the book.',
+            'editor.required' => 'Please enter the publisher name.',
+            'pubdate.required' => 'Please provide the publication date.',
+            'genres.required' => 'At least one genre is required.',
+            'width.required' => 'Please specify the book width.',
+            'height.required' => 'Please specify the book height.',
+            'thickness.required' => 'Please specify the book thickness.',
+            'binding.required' => 'Please specify the type of binding.',
+            'synopsis.required' => 'Please provide a synopsis of the book.',
+            'stock.required' => 'Please specify the stock quantity.',
+            'price.required' => 'Please specify the book price.',
         ]);
 
         $existingBook = Book::where('isbn', $request->isbn)

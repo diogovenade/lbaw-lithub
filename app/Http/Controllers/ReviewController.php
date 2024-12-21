@@ -14,6 +14,9 @@ class ReviewController extends Controller
             'book_id' => 'required|exists:book,id',
             'rating' => 'required|integer|min:1|max:5',
             'comment' => 'nullable|string|max:1000',
+        ], [
+            'comment.string' => 'The comment must be a valid text string.',
+            'comment.max' => 'The comment cannot exceed 1000 characters.',
         ]);
 
         Review::create([
@@ -44,12 +47,10 @@ class ReviewController extends Controller
             $request->validate([
                 'comment' => 'nullable|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',
-            ]);
-
-            $review->update([
-                'comment' => $request->comment,
-                'rating' => $request->rating,
-                'date' => now(),
+            ], [
+                'comment.string' => 'The comment must be a valid text string.',
+                'comment.max' => 'The comment cannot exceed 1000 characters.',
+                'rating.required' => 'Please provide a rating for the book.',
             ]);
 
             return redirect()->back()->with('success', 'Review updated successfully!');

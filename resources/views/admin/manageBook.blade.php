@@ -1,4 +1,20 @@
 @extends('layouts.bookForm')
+@section('content')
+{{-- Display Success Message --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <p>{{ session('success') }}</p>
+        </div>
+    @endif
+    
+{{-- Display Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
     @section('top-left')
         @if (isset($book))

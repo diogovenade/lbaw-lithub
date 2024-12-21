@@ -9,16 +9,22 @@
     <script src="{{ asset('js/adminPage.js') }}"></script>
 @endpush
 
-@if(session('message'))
-    <div class="alert alert-success">
-        {{ session('message') }}
-    </div>
-@endif
-@if(session('error'))
-    <div class="alert alert-error">
-        {{ session('message') }}
-    </div>
-@endif
+{{-- Display Success Message --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <p>{{ session('success') }}</p>
+        </div>
+    @endif
+    
+{{-- Display Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <section class="adminPageWrapper">
         <div class="disp-flex full-width adminHeader">
             <a id="manageUsersHeader" class="flex-align-center adminHeaderOptions"><div>Manage Users</div></a>

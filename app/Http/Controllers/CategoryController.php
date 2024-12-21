@@ -33,6 +33,10 @@ class CategoryController extends Controller
 
         $request->validate([
             'newCategory' => 'required|string|max:50'
+        ], [
+            'newCategory.required' => 'Please provide a category name. It cannot be empty.',
+            'newCategory.string' => 'The category name must be a valid text string.',
+            'newCategory.max' => 'The category name should not exceed 50 characters in length.'
         ]);
 
         $categoryName = trim($request->input('newCategory'));
@@ -49,7 +53,7 @@ class CategoryController extends Controller
             $category->name = $categoryName;
             $category->save();
             DB::commit();
-            return redirect(route('Admin.Page'))->with('message', 'Category added successfully.');
+            return redirect(route('Admin.Page'))->with('success', 'Category added successfully.');
         } catch (e) {
             \Log::alert(e->getMessage());
             DB::rollback();
@@ -68,6 +72,10 @@ class CategoryController extends Controller
 
         $request->validate([
             'categoryToRemove' => 'required|string|max:50'
+        ], [
+            'categoryToRemove.required' => 'Please specify the category name you want to remove.',
+            'categoryToRemove.string' => 'The category name should be a valid text string.',
+            'categoryToRemove.max' => 'The category name should not exceed 50 characters in length.'
         ]);
 
         $categoryName = trim($request->input('categoryToRemove'));
@@ -75,14 +83,14 @@ class CategoryController extends Controller
     
         if (!$existingCategory) {
             //Cancel if doesnt exists
-            return redirect(route('remCategoryForm'))->with('error', "Category doesn't exists.");
+            return redirect(route('remCategoryForm'))->with('error', "Category doesn't exist.");
         }
 
         try {
             DB::beginTransaction();
             $existingCategory->delete();
             DB::commit();
-            return redirect(route('Admin.Page'))->with('message', 'Category removed successfully.');
+            return redirect(route('Admin.Page'))->with('success', 'Category removed successfully.');
         } catch (e) {
             \Log::alert(e->getMessage());
             DB::rollback();
