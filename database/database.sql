@@ -316,6 +316,24 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_duplicate_reviews();
 
 
+CREATE OR REPLACE FUNCTION create_wishlist_notification()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.stock > 0 AND OLD.stock = 0 THEN
+        INSERT INTO notification (is_order_notification, date, notification_message, user_id, book_id)
+        SELECT FALSE, NOW(), 'The book "' || NEW.title || '" is back in stock!', user_id, NEW.id
+        FROM wish_list
+        WHERE book_id = NEW.id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_create_order_notification
+AFTER UPDATE OF stock ON book
+FOR EACH ROW
+WHEN (OLD.stock = 0 AND NEW.stock > 0)
+EXECUTE FUNCTION create_wishlist_notification();
 
 
 CREATE OR REPLACE FUNCTION create_order_notification()
@@ -352,6 +370,34 @@ FOR EACH ROW
 WHEN (OLD.discount_id IS DISTINCT FROM NEW.discount_id AND NEW.discount_id IS NOT NULL)
 EXECUTE FUNCTION create_discount_notification();
 
+
+CREATE OR REPLACE FUNCTION create_cart_notification()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.stock = 0 AND OLD.stock > 0 THEN
+        INSERT INTO notification (is_order_notification, date, notification_message, user_id, book_id)
+        SELECT FALSE, NOW(), 'Sorry! The book "' || NEW.title || '" has gone out of stock. We had to remove from your cart, but we added it to your wishlist!', user_id, NEW.id
+        FROM cart_item
+        WHERE book_id = NEW.id;
+
+        INSERT INTO wish_list (user_id, book_id)
+        SELECT user_id, NEW.id
+        FROM cart_item
+        WHERE book_id = NEW.id
+        ON CONFLICT DO NOTHING;
+
+        DELETE FROM cart_item
+        WHERE book_id = NEW.id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_create_cart_notification
+AFTER UPDATE OF stock ON book
+FOR EACH ROW
+WHEN (OLD.stock > 0 AND NEW.stock = 0)
+EXECUTE FUNCTION create_cart_notification();
 
 
 -----------------------------------------

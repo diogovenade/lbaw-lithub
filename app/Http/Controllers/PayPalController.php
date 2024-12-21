@@ -16,6 +16,12 @@ class PayPalController extends Controller
 {
     public function createPayment(Request $request)
     {
+        $request->validate([
+            'address' => 'required|string|max:255',
+            'zip_code' => 'required|regex:/^\d{4}(-\d{3})?$/', 
+            'phone' => 'required|regex:/^\+?[0-9]{10,15}$/',
+        ]);
+
         $paypal = new PayPalClient;
         $paypal->setApiCredentials(config('paypal'));
         $token = $paypal->getAccessToken();
@@ -69,58 +75,63 @@ class PayPalController extends Controller
         $response = $paypal->capturePaymentOrder($request->token);
 
         if (isset($response['status']) && $response['status'] == 'COMPLETED') {
-            DB::transaction(function () use ($request) {
-                $userId = Auth::id();
-                $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
-
-                if ($cartItems->isEmpty()) {
-                    throw new \Exception('Your cart is empty.');
-                }
-                
-                $totalAmount = 0;
-                foreach ($cartItems as $item) {
-                    if ($item->book->stock < $item->quantity) {
-                        throw new \Exception('Insufficient stock for book: ' . $item->book->title);
+            try {
+                DB::transaction(function () use ($request) {
+                    $userId = Auth::id();
+                    $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
+    
+                    if ($cartItems->isEmpty()) {
+                        throw new \Exception('Your cart is empty.');
                     }
-                    $discountedPrice = $item->book->discount 
-                        ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
-                        : $item->book->price;
-                    $totalAmount += $discountedPrice * $item->quantity;
-                }
-
-                $address = session('address');
-                $zip_code = session('zip_code');
-                $phone = session('phone');
-
-                $payment = Payment::create([
-                    'transaction_id' => Str::random(13),
-                ]);
-
-                $order = Order::create([
-                    'status' => 'Pending',
-                    'address' => $address,
-                    'zip_code' => $zip_code,
-                    'phone' => $phone,
-                    'amount' => $totalAmount,
-                    'user_id' => $userId,
-                    'payment_id' => $payment->id,
-                ]);
-
-                foreach ($cartItems as $item) {
-                    $discountedPrice = $item->book->discount 
-                        ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
-                        : $item->book->price;
-        
-                    $order->orderBooks()->create([
-                        'book_id' => $item->book->id,
-                        'quantity' => $item->quantity,
-                        'book_price' => $discountedPrice,
+                    
+                    $totalAmount = 0;
+                    foreach ($cartItems as $item) {
+                        if ($item->book->stock < $item->quantity) {
+                            throw new \Exception('Insufficient stock for book: ' . $item->book->title);
+                        }
+                        $discountedPrice = $item->book->discount 
+                            ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                            : $item->book->price;
+                        $totalAmount += $discountedPrice * $item->quantity;
+                    }
+    
+                    $address = session('address');
+                    $zip_code = session('zip_code');
+                    $phone = session('phone');
+    
+                    $payment = Payment::create([
+                        'transaction_id' => Str::random(13),
                     ]);
-        
-                    $item->book->decrement('stock', $item->quantity);
-                    $item->delete();
-                }
-            });
+    
+                    $order = Order::create([
+                        'status' => 'Pending',
+                        'created_at' => now(),
+                        'address' => $address,
+                        'zip_code' => $zip_code,
+                        'phone' => $phone,
+                        'amount' => $totalAmount,
+                        'user_id' => $userId,
+                        'payment_id' => $payment->id,
+                    ]);
+    
+                    foreach ($cartItems as $item) {
+                        $discountedPrice = $item->book->discount 
+                            ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                            : $item->book->price;
+            
+                        $order->orderBooks()->create([
+                            'book_id' => $item->book->id,
+                            'quantity' => $item->quantity,
+                            'book_price' => $discountedPrice,
+                        ]);
+            
+                        $item->book->decrement('stock', $item->quantity);
+                        $item->delete();
+                    }
+                });
+            } catch (\Exception $e) {
+                return redirect()->route('cart.view')->with('error', 'Payment failed. Please try again.');
+            }
 
             return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
         }

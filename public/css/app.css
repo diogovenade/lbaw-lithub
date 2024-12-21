@@ -207,6 +207,10 @@ a.button:focus {
   border: 1px solid #f5c6cb;
 }
 
+.alert-error p {
+  margin: 0;
+}
+
 .modal {
   display: none;
   position: fixed;
