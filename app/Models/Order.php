@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 class Order extends Model
 {
     use HasFactory;
-    public $timestamps  = false;
 
     protected $fillable = [
         'status',

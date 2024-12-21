@@ -39,8 +39,13 @@ class PayPalController extends Controller
 
         $cartItems = CartItem::where('user_id', Auth::id())->with('book')->get();
         $totalAmount = $cartItems->sum(function ($item) {
-            return $item->book->price * $item->quantity;
+            $discountedPrice = $item->book->discount 
+                ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                : $item->book->price;
+            return $discountedPrice * $item->quantity;
         });
+
+        $totalAmount = round($totalAmount, 2);
 
         session([
             'address' => $request->address,
@@ -71,6 +76,8 @@ class PayPalController extends Controller
                 }
             }
         }
+
+        Log::error('PayPal response error', ['response' => $response]);
 
         return redirect()->route('cart.view')->with('error', 'Something went wrong.');
     }

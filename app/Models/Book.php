@@ -63,6 +63,11 @@ class Book extends Model
         return $this->hasMany(Review::class);
     }
 
+    public function discount()
+    {
+        return $this->belongsTo(Discount::class);
+    }
+
     public function averageRating()
     {
         return $this->reviews()->avg('rating');
