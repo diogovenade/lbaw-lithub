@@ -110,7 +110,7 @@
         @php
             $filteredPurchaseHistory = $purchaseHistory->filter(function($order) {
                 return $order->status !== 'Cancelled';
-            });
+            })->sortByDesc('created_at');
         @endphp
         @if($filteredPurchaseHistory->isEmpty())
             <p>No purchase history available.</p>
