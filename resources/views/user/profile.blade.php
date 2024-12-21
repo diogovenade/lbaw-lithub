@@ -23,6 +23,16 @@
         @endif
     @endforeach
 
+    @if (session('password_mismatch'))
+    <div class="alert alert-error" id="password_mismatch-message">
+        {{ session('password_mismatch') }}
+    </div>
+@else
+    <div class="alert alert-error" id="password_mismatch-message" style="display: none;">
+        Passwords do not match.
+    </div>
+@endif
+
     <div class="profile-summary">
         <div class="profile-picture">
             <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">
@@ -36,8 +46,6 @@
 
     <div class="profile-container profile-details" style="display: none;">
         <span class="close" id="cancel-edit-btn">&times;</span>
-
-        <div class="alert alert-error" id="password-mismatch-error" style="display: none;">Passwords do not match!</div>
 
         <div class="profile-picture">
             <img src="{{ $user->getProfileImage() }}" alt="Profile Picture">

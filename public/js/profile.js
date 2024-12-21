@@ -8,7 +8,7 @@ function hideSuccessMessage() {
 }
 
 function hidePasswordErrorMessage() {
-    const errorMessage = document.getElementById('error-message');
+    const errorMessage = document.getElementById('new_password-message');
     if (errorMessage) {
         setTimeout(() => {
             errorMessage.style.display = 'none';
@@ -17,7 +17,7 @@ function hidePasswordErrorMessage() {
 }
 
 function hidePasswordMismatchError() {
-    const passwordMismatchError = document.getElementById('password-mismatch-error');
+    const passwordMismatchError = document.getElementById('password_mismatch-message');
     if (passwordMismatchError) {
         setTimeout(() => {
             passwordMismatchError.style.display = 'none';
@@ -27,7 +27,7 @@ function hidePasswordMismatchError() {
 
 function setupFormValidation() {
     const form = document.getElementById('profile-form');
-    const passwordMismatchError = document.getElementById('password-mismatch-error');
+    const passwordMismatchError = document.getElementById('password_mismatch-message');
     if (form) {
         form.addEventListener('submit', function(event) {
             const newPassword = document.getElementById('new_password').value;
