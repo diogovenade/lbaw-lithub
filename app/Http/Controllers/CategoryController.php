@@ -22,9 +22,9 @@ class CategoryController extends Controller
         return response()->json($genres);
     }
 
-    public function addFrom() {
+    public function addForm() {
         $this->authorize('alter');
-        $existingCategories = Category::orderBy('name', 'asc')->pluck('name');
+        $existingCategories = Category::categoryNames();
         return view('admin.addCategory',compact('existingCategories'));
     }
 
@@ -57,9 +57,37 @@ class CategoryController extends Controller
         }
     }
 
-    public function removeFrom() {
+    public function remForm() {
         $this->authorize('alter');
-        return view('pages.about');
+        $existingCategories = Category::categoryNames();
+        return view('admin.remCategory',compact('existingCategories'));
+    }
+
+    public function remove(Request $request) {
+        $this->authorize('alter');
+
+        $request->validate([
+            'categoryToRemove' => 'required|string|max:50'
+        ]);
+
+        $categoryName = trim($request->input('categoryToRemove'));
+        $existingCategory = Category::whereRaw('LOWER(name) = ?', [strtolower($categoryName)])->first();
+    
+        if (!$existingCategory) {
+            //Cancel if doesnt exists
+            return redirect(route('remCategoryForm'))->with('error', "Category doesn't exists.");
+        }
+
+        try {
+            DB::beginTransaction();
+            $existingCategory->delete();
+            DB::commit();
+            return redirect(route('Admin.Page'))->with('message', 'Category removed successfully.');
+        } catch (e) {
+            \Log::alert(e->getMessage());
+            DB::rollback();
+            return redirect(route('addCategoryForm'))->with('error', "Category doesn't exist.");
+        }
     }
 
 }

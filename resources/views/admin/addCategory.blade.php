@@ -16,7 +16,7 @@
         </form>
     </section>
     <section>
-        <h2>Existing Categories</h2>
+        <h2 class="centerMenu">Existing Categories</h2>
         <div class="category-list">
             @foreach ($existingCategories as $category)
                 <label class="category">{{$category}}</label>

@@ -25,4 +25,8 @@ class Category extends Model
     public static function genres() {
         return Category::all();
     }
+
+    public static function categoryNames() {
+        return Category::orderBy('name', 'asc')->pluck('name');
+    }
 }

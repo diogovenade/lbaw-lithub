@@ -115,7 +115,7 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
 }
 
 .centerMenu{
-    margin: auto;
+    margin: 1em auto;
     text-align: center;
 }
 

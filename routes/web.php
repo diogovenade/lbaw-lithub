@@ -171,8 +171,8 @@ Route::delete('/notifications/delete', [NotificationController::class, 'delete']
 
 // Category
 Route::controller(CategoryController::class)->group(function () {
-    Route::get('/addCategory', 'addFrom')->name('addCategoryForm');
-    Route::get('remCategory', 'remFrom')->name('remCategoryForm');
+    Route::get('/addCategory', 'addForm')->name('addCategoryForm');
+    Route::get('remCategory', 'remForm')->name('remCategoryForm');
     Route::post('/addCategoryAction', 'add')->name('addCategory');
     Route::post('/remCategoryAction', 'remove')->name('remCategory');
 
