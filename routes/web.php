@@ -15,6 +15,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\CategoryController;
 
 
 use App\Http\Controllers\AuthorController;
@@ -167,6 +168,15 @@ Route::controller(RecoverPasswordController::class)->group(function () {
 // Notifications
 Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
 Route::delete('/notifications/delete', [NotificationController::class, 'delete'])->name('notifications.delete');
+
+// Category
+Route::controller(CategoryController::class)->group(function () {
+    Route::get('/addCategory', 'addFrom')->name('addCategoryForm');
+    Route::get('remCategory', 'remFrom')->name('remCategoryForm');
+    Route::post('/addCategoryAction', 'add')->name('addCategory');
+    Route::post('/remCategoryAction', 'remove')->name('remCategory');
+
+});
 
 Route::get('/help', function () {
     return view('pages.help');

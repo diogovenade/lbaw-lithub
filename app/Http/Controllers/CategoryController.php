@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\DB;
 
 
 class CategoryController extends Controller
@@ -20,4 +21,45 @@ class CategoryController extends Controller
 
         return response()->json($genres);
     }
+
+    public function addFrom() {
+        $this->authorize('alter');
+        $existingCategories = Category::orderBy('name', 'asc')->pluck('name');
+        return view('admin.addCategory',compact('existingCategories'));
+    }
+
+    public function add(Request $request) {
+        $this->authorize('alter');
+
+        $request->validate([
+            'newCategory' => 'required|string|max:50'
+        ]);
+
+        $categoryName = trim($request->input('newCategory'));
+        $existingCategory = Category::whereRaw('LOWER(name) = ?', [strtolower($categoryName)])->first();
+    
+        if ($existingCategory) {
+            //Cancel if category exists
+            return redirect(route('addCategoryForm'))->with('error', 'Category already exists.');
+        }
+
+        try {
+            DB::beginTransaction();
+            $category = new Category();
+            $category->name = $categoryName;
+            $category->save();
+            DB::commit();
+            return redirect(route('Admin.Page'))->with('message', 'Category added successfully.');
+        } catch (e) {
+            \Log::alert(e->getMessage());
+            DB::rollback();
+            return redirect(route('addCategoryForm'))->with('error', 'Category already exists.');
+        }
+    }
+
+    public function removeFrom() {
+        $this->authorize('alter');
+        return view('pages.about');
+    }
+
 }

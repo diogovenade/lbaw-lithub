@@ -5,8 +5,8 @@
     <nav class="disp-flex-column">
         <button onclick="window.location.href='{{route('AddBookForm')}}';">Add Book</button>
         <button onclick="window.location.href='{{route('AddAuthorForm')}}';">Add Author</button>
-        <button>Add Category</button>
-        <button>Remove Category</button>
+        <button onclick="window.location.href='{{route('addCategoryForm')}}';">Add Category</button>
+        <button onclick="window.location.href='{{route('remCategoryForm')}}';">Remove Category</button>
     </nav>
     <section>
         <h3>Books:</h3>

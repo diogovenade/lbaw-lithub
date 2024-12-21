@@ -133,7 +133,6 @@ a.button:focus {
 }
 
 .alert {
-  margin-bottom: 15px;
   padding: 10px;
   border-radius: 5px;
   font-size: 14px;
@@ -876,4 +875,18 @@ input[type="number"]:focus, input[type="date"]:focus {
 
 .width-auto {
   width: auto;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2em;
+  column-gap: 2em;
+  justify-content: space-around;
+
+}
+
+.category{
+  width: 20%;
+  text-align: center;
 }
