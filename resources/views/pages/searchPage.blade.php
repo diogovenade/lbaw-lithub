@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('scripts')
+    <script src="{{ asset('js/sidebar.js') }}"></script>
+@endpush
+
 @section('content')
 <section class="sidebarPage fullHeight withHeader">
     @include('partials.sidebar')

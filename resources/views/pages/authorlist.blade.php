@@ -6,6 +6,10 @@
 <link href="{{ asset('css/author.css') }}" rel="stylesheet">
 @endpush
 
+@push('scripts')
+<script src="{{ asset('js/author.js') }}"></script>
+@endpush
+
 @section('content')
 <section id="author-list">
     <div class="header">
@@ -37,35 +41,4 @@
         @endforeach
     </div>
 </section>
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const alphabetLinks = document.querySelectorAll('.alphabet-link');
-        
-        alphabetLinks.forEach((link, index) => {
-            link.addEventListener('mouseenter', () => {
-                // Add hover effect to current and adjacent letters
-                if (alphabetLinks[index - 1]) {
-                    alphabetLinks[index - 1].classList.add('adjacent-hover');
-                }
-                if (alphabetLinks[index + 1]) {
-                    alphabetLinks[index + 1].classList.add('adjacent-hover');
-                }
-            });
-            
-            link.addEventListener('mouseleave', () => {
-                // Remove hover effect from adjacent letters
-                if (alphabetLinks[index - 1]) {
-                    alphabetLinks[index - 1].classList.remove('adjacent-hover');
-                }
-                if (alphabetLinks[index + 1]) {
-                    alphabetLinks[index + 1].classList.remove('adjacent-hover');
-                }
-            });
-        });
-    });
-</script>
-@endpush
-
 @endsection
