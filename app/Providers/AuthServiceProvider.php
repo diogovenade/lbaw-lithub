@@ -8,7 +8,7 @@ use App\Policies\SearchPolicy;
 use App\Policies\UserPolicy;
 use App\Policies\OrderPolicy;
 use App\Policies\CategoryPolicy;
-
+use App\Policies\AuthorPolicy;
 
 
 class AuthServiceProvider extends ServiceProvider
@@ -20,6 +20,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         Order::class => OrderPolicy::class,
+        Author::class => AuthorPolicy::class
     ];
 
     /**
@@ -32,6 +33,8 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('list', [OrderPolicy::class, 'list']);
         Gate::define('toggleAdmin',[UserPolicy::class,'toggleAdmin']);
         Gate::define('alter',[CategoryPolicy::class,'alter']);
+        Gate::define('addAuthor',[AuthorPolicy::class,'create']);
+        Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
 
 
     }

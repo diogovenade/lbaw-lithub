@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Author;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
-
 class AuthorPolicy
 {
     /**
@@ -29,13 +28,13 @@ class AuthorPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return $user->is_admin;
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function edit(User $user, Author $author): bool
+    public function edit(User $user): bool
     {
         return $user->is_admin;
     }
@@ -63,4 +62,5 @@ class AuthorPolicy
     {
         //
     }
+
 }

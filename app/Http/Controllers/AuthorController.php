@@ -6,11 +6,11 @@ use App\Http\Controllers\FileController;
 use App\Models\Author;
 use Illuminate\Http\Request;
 
+
 class AuthorController extends Controller
 {
     public function api_search(Request $request) {
         try {
-
         
         $authorName = $request->input('author');
         $selected = explode(",", $request->input('selected'));
@@ -30,7 +30,7 @@ class AuthorController extends Controller
 
     public function show($id)
     {
-        
+
         $author = Author::with('books')->findOrFail($id);
 
 
@@ -46,28 +46,32 @@ class AuthorController extends Controller
 
     public function addAuthor(Request $request){
         try{
+            $this->authorize('addAuthor');
+            $request->validate([
+                'file' => 'required|image|mimes:jpg,png,jpeg',
+                'name' => 'required|string|max:250|min:3',
+                'biography' => 'required|string|max:2000'
+            ]);
+            $author = Author::create([
+                'name' => e($request->name),
+                'biography' => e($request->biography)
+            ]);
+            DB::beginTransaction();
+            $author->save();
 
-        $request->validate([
-            'file' => 'required|image|mimes:jpg,png,jpeg',
-            'name' => 'required|string|max:250',
-            'biography' => 'required|string|max:2000'
-        ]);
-        $author = Author::create([
-            'name' => e($request->name),
-            'biography' => e($request->biography)
-        ]);
-        $author->save();
+            $request->merge([
+                'type' => 'author',
+                'id' => $author->id,
+            ]);
 
-        $request->merge([
-            'type' => 'author',
-            'id' => $author->id,
-        ]);
-
-        $fileController = new FileController();
-        $fileController->upload($request);
-        return redirect()->route('Admin.Page')->with('success', 'Author added successfully.');
+            $fileController = new FileController();
+            $fileController->upload($request);
+            DB::commit();
+            return redirect()->route('Admin.Page')->with('message', 'Author added successfully.');
 
         }catch (e){
+            DB::rollback();
+            \Log::error("Error Adding Author :message", ['message' => e->getMessage]);
             return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
         }
         return redirect()->route('Admin.Page')->with('error', 'An error occurred while adding the author.');
@@ -80,9 +84,8 @@ class AuthorController extends Controller
                 'name' => 'required|string|max:250',
                 'biography' => 'required|string|max:2000'
             ]);
-
             $author =  Author::findOrFail($request->author_id);
-            $this->authorize('edit',$author);
+            $this->authorize('editAuthor');
 
             DB::beginTransaction();
             $author->update([
@@ -102,10 +105,9 @@ class AuthorController extends Controller
                 $fileController->upload($request);
 
             }
-            return redirect()->to(session('Admin.Page'))->with('success', 'Author edited successfully!');
+            return redirect()->route('Admin.Page')->with('message', 'Author edited successfully!');
         } catch (e) {
             return redirect()->route('Admin.Page')->with('error', 'An error occurred while editing the author.');
         }
     }
-
 }
