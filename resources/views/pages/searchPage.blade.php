@@ -8,14 +8,12 @@
             @include('partials.searchNotFound', ['message' => 'No Results found for "' . $query . '"'])
         @else
         <div class="row mb-3">
-    <div class="col-md-6">
-        <h2 class="searchQuery mb-0">Results for: {{$query}}</h2>
-    </div>
-    <div class="col-md-6 d-flex justify-content-md-end">
-        <!-- Order By Dropdown -->
-        
-    </div>
-</div>
+            <div class="col-md-6">
+                <h2 class="searchQuery mb-0">Results for: {{$query}}</h2>
+            </div>
+            <div class="col-md-6 d-flex justify-content-md-end">
+            </div>
+        </div>
 
             @if ($type === 'Authors')
                 <section class="authorGrid">

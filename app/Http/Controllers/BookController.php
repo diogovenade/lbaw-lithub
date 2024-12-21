@@ -18,6 +18,14 @@ class BookController extends Controller
         $inWishlist = false;
         $isAdmin = Auth::check() && Auth::user()->is_admin;
         return view('pages.book', compact('book', 'avgRating', 'inWishlist','isAdmin'));
+
+        if (Auth::check() && !Auth::user()->is_admin) {
+            $userId = Auth::id();
+            $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $id)->exists();
+            return view('pages.book', compact('book', 'avgRating', 'inWishlist','isAdmin'));
+        } else {
+            return view('pages.book', compact('book', 'avgRating','isAdmin'));
+        }
     }
 
     public function editBook(Request $request)

@@ -150,10 +150,6 @@ class Book extends Model
     
         return $booksQuery->paginate(20);
     }
-    
-        
-
-    
 
     public static function adminSearchBook($query, $booksToInclude)
     {

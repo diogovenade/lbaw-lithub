@@ -21,7 +21,7 @@ class SearchController extends Controller
         // Convert genres input to an array
         $genresInput = $request->input('genres', []);
         $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
-
+    
         // Language Input
         $languagesInput = $request->input('languages', []);
         $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
@@ -33,8 +33,7 @@ class SearchController extends Controller
         // Date filters
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
-    
-    
+        
         if ($query === '') {
             return redirect('/');
         }
@@ -54,12 +53,13 @@ class SearchController extends Controller
                 'type' => 'Authors',
                 'query' => $query,
                 'orderBy' => $orderBy
+
             ]);
         } else {
             return redirect('/');
         }
     }
-    
+
     
     public function searchUsers(Request $request) {
         $query  = trim($request->input('query'));
