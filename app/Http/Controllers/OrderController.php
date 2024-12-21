@@ -5,6 +5,7 @@ use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Policies\OrderPolicy;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
