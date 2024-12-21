@@ -29,7 +29,10 @@ async function handleSearch(ordersToInclude = 'All', page=1) {
 
 async function writeOrders(orders) {
     orderResultsContainer.innerHTML = '';
-
+    if (!orders || orders.length === 0) {
+        orderResultsContainer.innerHTML = '<div class="centerMenu">No orders found.</div>';
+        return;
+    }
     orders.forEach(order =>{
         const orderCard = document.createElement('article');
         orderCard.classList.add('orderCard');
@@ -66,7 +69,7 @@ async function writeOrders(orders) {
         form.appendChild(button);
         changeOption.appendChild(form);
 
-        button.addEventListener('click', function(e){
+        button.addEventListener('click', async function(e){
             e.preventDefault();
 
             const formData = new FormData(form);
@@ -85,7 +88,12 @@ async function writeOrders(orders) {
                 body: JSON.stringify(requestData),
             })
             .then(response => {
-            const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
+                if (response.ok) {
+                    alert('Order updated successfully');
+                }else{
+                    alert('Could not update order');
+                }
+                const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
 
                 handleSearch(ordersToInclude); 
             });
@@ -108,12 +116,11 @@ async function fetchOrders(ordersToInclude, page) {
         data.append('ordersToInclude', ordersToInclude);
         data.append('page',page)
 
-        const OrderCsrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         try {
         const response = await fetch('/admin-order-search', {
             method: 'POST',
             headers: {
-                'X-CSRF-TOKEN': OrderCsrfToken,
+                'X-CSRF-TOKEN': ordercsrfToken,
             },
             body: data,
         });
