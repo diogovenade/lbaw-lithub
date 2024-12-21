@@ -17,8 +17,13 @@
                 @endauth
             @endif
             <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">
-                <div id="bookPriceWrapper" >
-                    <p class="bookCardInfo align-text-right">{{$book->price}}€</p>
+                <div id="bookPriceWrapper">
+                    @if ($book->discount && $book->discount->percentage > 0)
+                        <p class="bookCardInfo align-text-right" style="text-decoration: line-through;">{{ $book->price }}€</p>
+                        <p class="bookCardInfo align-text-right">{{ number_format($book->price * (1 - $book->discount->percentage / 100), 2) }}€</p>
+                    @else
+                        <p class="bookCardInfo align-text-right">{{ $book->price }}€</p>
+                    @endif
                 </div>
             </a>
         </div>
