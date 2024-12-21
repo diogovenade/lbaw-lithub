@@ -25,6 +25,15 @@ class AuthorController extends Controller
     public function show($id)
     {
         $author = Author::with('books')->findOrFail($id);
+
+
+        foreach ($author->books as $book) {
+            $book->avgRating = $book->reviews->avg('rating');
+
+            $path = 'images/covers/' . $book->isbn . '.jpg';
+            $book->cover = file_exists(public_path($path)) ? asset($path) : asset('images/covers/noBookCover.jpg');
+        }
+
         return view('pages.author', compact('author'));
     }
 

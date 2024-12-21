@@ -17,9 +17,11 @@ class BookController extends Controller
         $avgRating = $book->averageRating();
         $inWishlist = false;
         $isAdmin = Auth::check() && Auth::user()->is_admin;
-        return view('pages.book', compact('book', 'avgRating', 'inWishlist','isAdmin'));
+        
+        $path = 'images/covers/' . $book->isbn . '.jpg';
+        $book->cover = file_exists(public_path($path)) ? url($path) : url('images/covers/noBookCover.jpg');
 
-        if (Auth::check() && !Auth::user()->is_admin) {
+        if (!$isAdmin) {
             $userId = Auth::id();
             $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $id)->exists();
             return view('pages.book', compact('book', 'avgRating', 'inWishlist','isAdmin'));

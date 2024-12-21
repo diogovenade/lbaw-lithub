@@ -557,13 +557,25 @@ VALUES
 ('Brazil', '+55');
 
 -----------------------------------------
+-- Insert sample data for discount (5 entries)
+-----------------------------------------
+INSERT INTO discount (start_date, end_date, percentage)
+VALUES
+('2024-01-01', '2024-01-31', 10.00),  -- 10% discount in January 2024
+('2024-02-01', '2024-02-14', 15.00),  -- 15% discount for Valentine's Day
+('2024-03-01', '2024-03-31', 20.00),  -- 20% discount in March 2024
+('2024-04-01', '2024-04-30', 25.00),  -- 25% discount in April 2024
+('2024-05-01', '2024-05-15', 5.00),    -- 5% discount for early May 2024
+('2024-12-01', '2024-12-31', 70.00);    -- 5% discount for early May 2024
+
+-----------------------------------------
 -- Insert sample data for book (50 entries)
 -----------------------------------------
 INSERT INTO book (isbn, title, price, stock, pub_date, width, height, thickness, binding, language, publisher_id, discount_id, synopsis)
 VALUES 
-(9780451524935, '1984', 10.99, 100, '1949-06-08', 5.5, 8.0, 1.1, 'Hard cover', 'English', 1, NULL, 'A dystopian novel about a totalitarian regime that uses surveillance and propaganda to control its citizens.'),
-(9780747532743, 'Harry Potter and the Philosophers Stone', 15.99, 200, '1997-06-26', 6.0, 9.0, 1.5, 'Soft cover', 'English', 2, NULL, 'A young boy discovers he is a wizard and attends Hogwarts School of Witchcraft and Wizardry to uncover the mystery of his past.'),
-(9780061120084, 'To Kill a Mockingbird', 7.99, 50, '1960-07-11', 5.0, 8.0, 1.2, 'Hard cover', 'English', 3, NULL, 'A young girl learns about the complexities of racism and justice in the American South through her father, a lawyer defending an innocent black man.'),
+(9780451524935, '1984', 10.99, 100, '1949-06-08', 5.5, 8.0, 1.1, 'Hard cover', 'English', 1, 6, 'A dystopian novel about a totalitarian regime that uses surveillance and propaganda to control its citizens.'),
+(9780747532743, 'Harry Potter and the Philosophers Stone', 15.99, 200, '1997-06-26', 6.0, 9.0, 1.5, 'Soft cover', 'English', 2, 6, 'A young boy discovers he is a wizard and attends Hogwarts School of Witchcraft and Wizardry to uncover the mystery of his past.'),
+(9780061120084, 'To Kill a Mockingbird', 7.99, 50, '1960-07-11', 5.0, 8.0, 1.2, 'Hard cover', 'English', 3, 6, 'A young girl learns about the complexities of racism and justice in the American South through her father, a lawyer defending an innocent black man.'),
 (9780345339683, 'The Hobbit', 8.99, 75, '1937-09-21', 6.0, 9.0, 1.3, 'Soft cover', 'English', 4, NULL, 'Bilbo Baggins embarks on an adventure with dwarves to reclaim a treasure guarded by a dragon, discovering his courage along the way.'),
 (9781501173219, 'It', 11.99, 90, '1986-09-15', 6.0, 9.0, 2.0, 'Hard cover', 'English', 5, NULL, 'A group of misfit children confronts a shape-shifting entity that terrorizes their town, discovering friendship and courage in the process.'),
 (9780143128540, 'Pride and Prejudice', 6.99, 120, '1813-01-28', 5.5, 8.5, 1.0, 'Hard cover', 'English', 1, NULL, 'A young woman navigates societal expectations and love as she clashes with the proud Mr. Darcy in early 19th century England.'),
@@ -858,17 +870,6 @@ VALUES
 (2, 3, 14), -- User 3 has 2 copies of Book 14
 (1, 4, 15), -- User 4 has 1 copy of Book 15
 (3, 5, 16); -- User 5 has 3 copies of Book 16
-
------------------------------------------
--- Insert sample data for discount (5 entries)
------------------------------------------
-INSERT INTO discount (start_date, end_date, percentage)
-VALUES
-('2024-01-01', '2024-01-31', 10.00),  -- 10% discount in January 2024
-('2024-02-01', '2024-02-14', 15.00),  -- 15% discount for Valentine's Day
-('2024-03-01', '2024-03-31', 20.00),  -- 20% discount in March 2024
-('2024-04-01', '2024-04-30', 25.00),  -- 25% discount in April 2024
-('2024-05-01', '2024-05-15', 5.00);    -- 5% discount for early May 2024
 
 -----------------------------------------
 -- Insert sample data for wish_list (60 entries)

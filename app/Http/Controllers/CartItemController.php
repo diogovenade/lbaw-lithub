@@ -14,8 +14,20 @@ class CartItemController extends Controller
     public function view()
     {
         $cart = CartItem::where('user_id', Auth::id())->with('book')->get();
+
+        $total = 0;
+
+        
+        foreach ($cart as $item) {
+            $path = 'images/covers/' . $item->book->isbn . '.jpg';
+            $item->cover = file_exists(public_path($path)) ? url($path) : url('images/covers/noBookCover.jpg');
+    
+            $item->total = $item->book->price * $item->quantity;
+            $total += $item->total;
+        }
+
         $user = Auth::user();
-        return view('pages.cart', compact('cart', 'user'));
+        return view('pages.cart', compact('cart', 'user', 'total'));
     }
 
     public function add(Request $request)

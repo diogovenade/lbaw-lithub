@@ -1,13 +1,6 @@
 <div class="wishlist-item" data-context="wishlist">
     <a href="{{url('/books/' . $item->book->id )}}">
-        @php
-            $imagePath = public_path('images/covers/' . $item->book->isbn . '.jpg');
-        @endphp
-        @if (file_exists($imagePath))
-            <img src="{{ asset('images/covers/' . $item->book->isbn . '.jpg') }}" alt="{{ $item->book->title }}">
-        @else
-            <img src="{{ asset('noBookCover.jpg') }}" alt="No Cover">
-        @endif
+        <img src="{{ $item->book->cover }}">
     </a>
     <div class="wishlist-item-details">
         <p><strong><a href="{{url('/books/' . $item->book->id )}}">{{ $item->book->title }}</a></strong></p>
