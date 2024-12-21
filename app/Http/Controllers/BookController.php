@@ -46,6 +46,7 @@ class BookController extends Controller
             'binding' => 'required|string',
             'synopsis' => 'required|string',
             'stock'     => 'required|numeric|min:0',
+            'discount_percentage' => 'nullable|numeric|min:0|max:100',
             'price'     => 'required|numeric|min:0.01',
             'is_sold'   => 'nullable|boolean',
         ]);
@@ -85,6 +86,7 @@ class BookController extends Controller
             'thickness' => $request->thickness,
             'binding'   => e($request->binding),
             'synopsis'  => e($request->synopsis),
+            'discount_percentage' => $request->discount_percentage,
             'price'     => $request->price,
             'stock'     => $request->stock,
             'is_sold'   => $request->is_sold ?? false,

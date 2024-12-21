@@ -55,6 +55,9 @@
             <label>Price:</label>
             <input type="number" id="price" name="price" step="0.01" min="0.01" value="{{$book->price ?? null}}" required>
 
+            <label>Discount:</label>
+            <input type="number" id="discount_percentage" name="discount_percentage" step="5" min="0" max="100" value="{{$book->discount_percentage ?? null}}">
+            
             <label>Stock:</label>
             <input type="number" id="stock" name="stock" step="1" min="0" value="{{$book->stock ?? null}}" required>
 
