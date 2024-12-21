@@ -39,8 +39,8 @@ class LoginController extends Controller
 
             $user = Auth::user();
         
-            if ($user->is_blocked) {  // Adjust 'blocked' based on your schema
-                Auth::logout();  // Log out the user immediately
+            if ($user->is_blocked) {  
+                Auth::logout();
                 return back()->withErrors([
                     'email' => 'Your account has been blocked.',
                 ]);

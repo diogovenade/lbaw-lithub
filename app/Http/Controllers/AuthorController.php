@@ -9,7 +9,9 @@ use Illuminate\Http\Request;
 class AuthorController extends Controller
 {
     public function api_search(Request $request) {
+        try {
 
+        
         $authorName = $request->input('author');
         $selected = explode(",", $request->input('selected'));
         $authors = Author::where('name', 'ilike', '%' . $authorName . '%');
@@ -18,12 +20,17 @@ class AuthorController extends Controller
             $authors->orWhereIn('id',$selected);
         }
         $authors = $authors->get();
-
         return response()->json($authors);
+
+        } catch (e){
+            \Log::alert('Error found: :message', ['message' => $e->getMessage()]);
+            return response()->json([]);
+        }
     }
 
     public function show($id)
     {
+        
         $author = Author::with('books')->findOrFail($id);
 
 
