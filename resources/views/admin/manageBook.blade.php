@@ -1,4 +1,8 @@
 @extends('layouts.bookForm')
+
+@push('scripts')
+    <script src="{{ url('js/previewImage.js') }}" defer></script>
+@endpush
 @section('content')
 
     @section('top-left')
@@ -24,12 +28,20 @@
 
     @section('top-right')
         <label id="coverUpload" class="book-form-top-right">
-            @if (isset($book))
-                <input type="file" id="coverImg" name="cover" accept=".jpg, .png, .jpeg">
-                <label>If you don't want to change the image leave this field blank</label>
-            @else
-                <input type="file" id="coverImg" name="cover" accept=".jpg, .png, .jpeg">
-            @endif
+            
+            <section id="ImageFormWrapper" class="top-section margin-2">
+                <div>
+                    @if (isset($book))
+                        <p>If you wish to keep the picture please keep this blank</p>
+                    <img id="bookImage" src="{{$book->getCoverImage()}}" class="obj-fit-sd" height="500px" width="200px">
+                    @else
+                        <img id="bookImage" src="{{url('cover/noBookCover.jpg')}}" class="obj-fit-sd" height="500px" width="200px">
+
+                    @endif
+                    <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateBookImage(event)">
+                </div>
+            </section>
+
         </label>
 
     @endsection

@@ -39,12 +39,15 @@
     @endif
     @csrf
     <section id="ImageFormWrapper" class="top-section margin-2">
+        <h3>Author Image:</h3>
         @if (isset($author))
             <p>If you wish to keep the picture please keep this blank</p>
-        <img id="authorImage" src="{{$author->getProfileImage()}}" class="obj-fit-sd" height="200px" width="900px">
-    @endif
-    <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateImage(event)">
-</section>
+            <img id="authorImage" src="{{$author->getProfileImage()}}" class="obj-fit-sd" height="200px" width="700px">
+        @else
+        <img id="authorImage" src="{{url('author/default-author.png')}}" class="obj-fit-sd" height="200px" width="700px">
+        @endif
+    <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateAuthorImage(event)">
+    </section>
 
 <section id="authorFormName">
     <h3>Name:</h3>
