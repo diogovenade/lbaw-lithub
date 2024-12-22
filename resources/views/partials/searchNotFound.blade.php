@@ -1,3 +1,3 @@
-<section class="alert text-emphasis">
+<section class="centerMenu text-emphasis">
     <h3>{{$message}}</h3>
 </section>

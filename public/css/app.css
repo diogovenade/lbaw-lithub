@@ -195,6 +195,10 @@ a.button:focus {
   text-align: center;
 }
 
+.alert > * {
+  margin: auto;
+}
+
 .alert-success {
   background-color: #d4edda;
   color: #155724;

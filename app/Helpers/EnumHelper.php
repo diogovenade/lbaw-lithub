@@ -4,7 +4,7 @@ namespace App\Helpers;
 
 use Illuminate\Support\Facades\DB;
 
-
+//Helper to ger possible values that dont justify a Modal
 class EnumHelper
 {
     public static function getBinding()

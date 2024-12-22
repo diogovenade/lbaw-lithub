@@ -8,17 +8,19 @@
 <section class="sidebarPage withHeader">
     @include('partials.sidebar')
     <section class="searchGridWrapper full-width">
-        @if (($type === 'Authors' && $authors->isEmpty()) || ($type === 'Books' && $books->isEmpty()) )
-            @include('partials.searchNotFound', ['message' => 'No Results found for "' . $query . '"'])
+        @if (($type === 'Authors' && $authors->isEmpty()))
+            @include('partials.searchNotFound', ['message' => 'No Author found for "' . $query . '"'])
+        @elseif (($type === 'Books' && $books->isEmpty()))
+            @include('partials.searchNotFound', ['message' => 'No Book found for "' . $query . '"'])
         @else
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <h2 class="searchQuery mb-0">Results for: {{$query}}</h2>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h2 class="searchQuery mb-0">Results for: {{$query}}</h2>
+                </div>
+                <div class="col-md-6 d-flex justify-content-md-end">
+                </div>
             </div>
-            <div class="col-md-6 d-flex justify-content-md-end">
-            </div>
-        </div>
-
+        @endif
             @if ($type === 'Authors')
                 <section class="authorGrid">
                     @each('partials.authorCard', $authors, 'author')
@@ -30,7 +32,6 @@
                     {{$books->appends(['genres' => $selectedGenres ?? [], 'orderBy' => $orderBy])->links('pagination::bootstrap-4')}}
                 </section>
             @endif
-        @endif
     </section>
 </section>
 @endsection

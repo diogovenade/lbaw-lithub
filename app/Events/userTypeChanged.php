@@ -10,7 +10,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 use App\Models\User;
-
+//Responsible for when a user is blocked/banned or promoted to admin
 class userTypeChanged
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;

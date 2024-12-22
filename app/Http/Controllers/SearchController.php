@@ -47,7 +47,7 @@ class SearchController extends Controller
                 ]);
             } elseif ($type === 'Authors') {
                 $authors = Author::searchAuthors($query);
-
+                $authors = $authors->paginate(10);
                 return view('pages.searchPage', [
                     'authors' => $authors,
                     'type' => 'Authors',
