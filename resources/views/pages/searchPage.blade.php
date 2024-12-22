@@ -20,18 +20,22 @@
                 <div class="col-md-6 d-flex justify-content-md-end">
                 </div>
             </div>
+            <div class="col-md-6 d-flex justify-content-md-end">
+            </div>
+        </div>
+
+        @if ($type === 'Authors')
+            <section class="authorGrid">
+                @each('partials.authorCard', $authors, 'author')
+                {{$authors->appends(request()->query())->links('pagination::bootstrap-4')}}
+            </section>
+        @elseif ($type === 'Books')
+            <section class="bookGrid">
+                @each('partials.bookCard', $books, 'book')
+                {{$books->appends(request()->query())->links('pagination::bootstrap-4')}}
+            </section>
         @endif
-            @if ($type === 'Authors')
-                <section class="authorGrid">
-                    @each('partials.authorCard', $authors, 'author')
-                    {{$authors->links('pagination::bootstrap-4')}}
-                </section>
-            @elseif ($type === 'Books')
-                <section class="bookGrid">
-                    @each('partials.bookCard', $books, 'book')
-                    {{$books->appends(['genres' => $selectedGenres ?? [], 'orderBy' => $orderBy])->links('pagination::bootstrap-4')}}
-                </section>
-            @endif
+        @endif
     </section>
 </section>
 @endsection

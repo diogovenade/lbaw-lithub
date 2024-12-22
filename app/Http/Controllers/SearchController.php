@@ -15,11 +15,8 @@ use Illuminate\Support\Facades\Auth;
 class SearchController extends Controller
 {
     public function search(Request $request) {
-        try{
+        try {
             $query = trim($request->input('q'));
-            if ($query === '') {
-                return redirect('/');
-            }
             $type = $request->input('searchType');
             $orderBy = $request->input('orderBy', '');
             
@@ -34,11 +31,10 @@ class SearchController extends Controller
         
             $startDate = $request->input('start_date');
             $endDate = $request->input('end_date');
-
-            
+    
             if ($type === 'Books') {
                 $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
-
+    
                 return view('pages.searchPage', [
                     'books' => $books,
                     'type' => 'Books',
@@ -57,7 +53,7 @@ class SearchController extends Controller
             } else {
                 return redirect('/');
             }
-        }catch(e){
+        } catch (\Exception $e) {
             return redirect('/');
         }
     }

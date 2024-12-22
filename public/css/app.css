@@ -357,7 +357,7 @@ input#adminSearchbar {
 }
 
   .bookGrid {
-    padding: 1em 0.5em 1em 2em;
+    padding: 1em 0.5em 1em 0.5em;
   }
 
   .searchGridWrapper .bookGrid {
@@ -593,8 +593,18 @@ footer a:hover {
   width: 15em;
 }
 
-.paginationNav{
+.paginationNav {
   width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  margin-bottom: 2em;
+}
+
+.pagination {
+  margin: 0;
+  padding: 0;
 }
 
 .border-box{
