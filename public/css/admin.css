@@ -44,7 +44,8 @@
 .adminSearch {
     display:grid;
     grid-template-columns: 10em auto 1fr;
-    width: 100%;
+    width: 90%;
+    grid-gap: 20px;
 }
 
 .adminSearchOption{
@@ -76,6 +77,10 @@
 
 .compact-book > p{
     margin: auto 1em;
+}
+
+.searchbarWraper {
+    width: 90%;
 }
 
 .searchbarWraper > *{
@@ -126,4 +131,61 @@
 
 .orderCard > div  {
     margin: auto;
+}
+
+@media (max-width: 1250px) {}
+
+@media (min-width: 901px) and (max-width: 1250px) {}
+
+@media (max-width: 900px) {
+    #manageBooksWrapper {
+        display: block;
+    }
+
+    .disp-flex-column {
+        flex-direction: row;
+    }
+
+    #manageBooksWrapper > nav > button {
+        padding: 0 15px;
+        width: 24%;
+    }
+
+
+    .adminSearch {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+
+    .adminSearchOption {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: row; 
+        justify-content: space-around; 
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 500px) {
+    #manageUsersWrapper .search-form .disp-flex-gap-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .userCard .disp-flex-gap-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .userCard .disp-flex-gap-2 button, .userCard .disp-flex-gap-2 input {
+        padding: 0 10px;
+        width: 100%;
+    }
 }

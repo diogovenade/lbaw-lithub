@@ -59,3 +59,10 @@
 .checkout-details {
     margin-top: 1em;
 }
+
+
+@media (max-width: 900px) {
+    .cart-item-quantity button {
+        padding: 0 15px;
+    }
+}

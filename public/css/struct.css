@@ -161,6 +161,7 @@ button.hidden {
 }
 
 .lateral-menu {
+    height: 100%;
     display: flex;
     flex-direction: column;
     width: 250px;
@@ -179,7 +180,6 @@ button.hidden {
 
 #apply-filters {
     position: absolute;
-    bottom: 0;
     left: 0;
     right: 0;
     background: #9a7b4f;
