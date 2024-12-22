@@ -131,7 +131,7 @@ async function fetchOrders(ordersToInclude, page) {
 }
 
 function handlePagination() {
-    document.querySelectorAll('.page-link').forEach(link => {
+    document.querySelectorAll('.pacge-link').forEach(link => {
         link.addEventListener('click', function(event) {
             event.preventDefault(); // Prevent default link click behavior
 

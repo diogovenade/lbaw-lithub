@@ -32,11 +32,11 @@ class FileController extends Controller
             return asset($type . '/' . self::$defaultPP);
 
         }else if ($type === 'author') {
-            return asset($type, '/', self::$defaultAuthotPP);
+            return asset($type. '/'. self::$defaultAuthotPP);
         }else if ($type === 'cover') {
-            return asset($type, '/', self::$defaultCover);
+            return asset($type . '/' . self::$defaultCover);
         }
-        return asset($type, '/', self::$defaultCover);
+        return asset($type . '/'. self::$defaultCover);
     }
     
     private static function getFileName (String $type, int $id) {
@@ -69,10 +69,10 @@ class FileController extends Controller
     
         // Validation: file exists
         $fileName = self::getFileName($type, $userId);
-        if ($fileName) {
+        if ($fileName !== null) {
             return asset($type . '/' . $fileName);
         }
-    
+        
         // Not found: returns default asset
         return self::defaultAsset($type);
     }

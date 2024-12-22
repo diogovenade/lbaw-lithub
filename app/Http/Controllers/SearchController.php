@@ -79,20 +79,23 @@ class SearchController extends Controller
 
     public function adminAuthorSearch(Request $request)
     {
-
         try{
+
             $this->authorize('adminSearch', SearchPolicy::class);
-            $request->validate([
-                'adminQuery' => 'required|string',
-            ]);
+
             $q = $request->input('adminQuery');
+            $page = $request->input('page');
+
             $authors = Author::searchAuthors($q);
-            \Log::alert($authors);
-            return response()->json($authors);
+            $authors = $authors->paginate(10,['*'],'page',$page);
+            return response()->json([
+                'authors' => $authors->items(),
+                'pagination' => (string) $authors->links('pagination::bootstrap-4')
+            ]);
             
         }catch(e){
             return response()->json([
-                'current_page' => -1,
+                'current_page' => 1,
                 'data' => [],
                 'error' => 'Cant open this page.'
             ]);
@@ -101,45 +104,38 @@ class SearchController extends Controller
 
     public function adminBookSearch(Request $request)
     {
-        try {
-            $this->authorize('adminSearch', SearchPolicy::class);
     
+    try {
+            $this->authorize('adminSearch', SearchPolicy::class);
+            $request->validate([
+                'booksToInclude' => 'required|string|in:Visible,All,Hidden,Discounted',
+                'page' => 'required|int|min:1',
+            ]);
+
             $q = $request->input('adminQuery');
             $booksToInclude = $request->input('booksToInclude');
-    
+            $page = $request->input('page');
+
             $books = Book::adminSearchBook($q, $booksToInclude);
+
+            $books = $books->paginate(10,['*'],'page',$page);
     
-            return response()->json($books);
+            return response()->json([
+                'books' => $books->items(),
+                'pagination' => (string) $books->links('pagination::bootstrap-4')
+
+            ]);
     
         } catch (\Exception $e) {
             \Log::error('Error in adminBookSearch: ' . $e->getMessage());
     
             return response()->json([
-                'current_page' => -1,
+                'current_page' => 1,
                 'data' => [],
-                'error' => 'Cant open this page.'
+                'error' => 'Cant open this page.',
+                'pagination' => [],
+                'books' => [],
             ]);        
-        }
-    }
-
-    public function adminBookList(Request $request)
-    {
-        try {
-            $this->authorize('adminSearch', SearchPolicy::class);
-    
-            $booksToInclude = $request->input('booksToInclude');
-            $books = Book::adminListBook($booksToInclude);
-    
-            return response()->json($books);
-    
-        } catch (\Exception $e) {
-            \Log::error('Error in adminBookList: ' . $e->getMessage());
-    
-            return response()->json([
-                'current_page' => -1,
-                'data' => [],
-                'error' => 'Cant open this page.'
-            ]);
         }
     }
 
@@ -165,10 +161,11 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             \Log::error('Error in SearchController adminOrderList: ' . $e->getMessage());
             return response()->json([
-                'current_page' => -1,
+                'current_page' => 1,
                 'data' => [],
                 'error' => 'Cant open this page.'
-            ]);        }
+            ]);        
+        }
     }
 
     public function AdminUserSearch(Request $request) {
@@ -199,7 +196,7 @@ class SearchController extends Controller
 
             \Log::alert(e->getMessage());
             return response()->json([
-                'current_page' => -1,
+                'current_page' => 1,
                 'data' => [],
                 'error' => 'Cant open this page.'
             ]);        }
