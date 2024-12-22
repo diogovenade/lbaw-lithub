@@ -1,6 +1,6 @@
 <article data-id="{{ $author->id }}" class="authorCard">
     <a href="{{ url('authors/' . $author->id) }}">
-            <img class="authorCardInfo" src="{{ $author->getProfileImage() }}">
+            <img alt="{{ $author->name }} picture" class="authorCardInfo" src="{{ $author->getProfileImage() }}">
     </a>
     <div class ="authorCardDetail">
         <a class="overflow-hidden" href="{{ url('authors/' . $author->id) }}">

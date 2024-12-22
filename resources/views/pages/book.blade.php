@@ -36,17 +36,17 @@
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">
-                <img src="{{ $book->getCoverImage() }}" width="250" height="400">
+                <img src="{{ $book->getCoverImage() }}" width="250" height="400" alt="{{$book->title}}">
 
         </div>
 
         <div class="top-right">
-            <h1>{{ $book->title }}</h1>
-            <h2>
+            <h2>{{ $book->title }}</h2>
+            <h3>
                 @foreach ($book->authors as $author)
                     <a href="{{ route('authors.show', $author->id) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
                 @endforeach
-            </h2>
+            </h3>
             <p>
                 <span class="star-rating">
                     @for ($i = 1; $i <= 5; $i++)
@@ -68,7 +68,7 @@
             @endif
             <div class="bookPageActions">
                 @if ($isAdmin)
-                    <a href="/editBook/{{str($book->id)}}"><button id="edit-book-button" data-book-id="{{ $book->id }}" >Edit Book</button></a>
+                <a href="{{ url('editBook/' . $book->id) }}" id="edit-book-button" class="button" data-book-id="{{ $book->id }}">Edit Book</a>
                 @else
 
                     <button id="add-to-cart-button" data-book-id="{{ $book->id }}" data-is-logged-in="{{ Auth::check() ? '1' : '0' }}">Add to cart</button>

@@ -5,7 +5,7 @@
 <section class="fullHeight">
     <div id="helpPageWrapper" class="fullHeight">
         <div id="imgContainer">
-            <img id="aboutIMG" class="autoMargin" src="{{url('aboutIMG.jpg')}}">
+            <img alt="Help Page Image" id="aboutIMG" class="autoMargin" src="{{url('aboutIMG.jpg')}}">
         </div>
         <section class="staticParagraph">
             <h2 class="txC-orange"><strong><ins>How do i order a book:<ins></strong></h2>

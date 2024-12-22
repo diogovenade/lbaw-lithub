@@ -59,7 +59,7 @@
                     <tr data-id="{{ $item->id }}">
                         <td>
                             <a class="cart-item" href="{{ route('book.show', ['id' => $item->book->id]) }}">
-                                <img src="{{ asset($item->cover) }}" style="width: 60px; height: auto;">
+                                <img alt="{{$item->book->title}} cover" src="{{ asset($item->cover) }}" style="width: 60px; height: auto;">
                             </a>
                         </td>
                         <td>

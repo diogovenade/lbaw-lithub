@@ -1,6 +1,6 @@
 <div class="wishlist-item" data-context="wishlist">
     <a href="{{url('/books/' . $item->book->id )}}">
-        <img src="{{ $item->book->getCoverImage()}}">
+        <img alt="{{$item->book->title}} cover" src="{{ $item->book->getCoverImage()}}">
     </a>
     <div class="wishlist-item-details">
         <p><strong><a href="{{url('/books/' . $item->book->id )}}">{{ $item->book->title }}</a></strong></p>

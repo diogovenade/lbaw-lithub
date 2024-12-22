@@ -33,9 +33,9 @@
                 <div>
                     @if (isset($book))
                         <p>If you wish to keep the picture please keep this blank</p>
-                    <img id="bookImage" src="{{$book->getCoverImage()}}" class="obj-fit-sd" width="200px">
+                    <img alt="Book Cover" id="bookImage" src="{{$book->getCoverImage()}}" class="obj-fit-sd" width="200px">
                     @else
-                        <img id="bookImage" src="{{url('cover/noBookCover.jpg')}}" class="obj-fit-sd" width="200px">
+                        <img id="bookImage" alt="Default Book Cover" src="{{url('cover/noBookCover.jpg')}}" class="obj-fit-sd" width="200px">
 
                     @endif
                     <input type="file" id="picture" name="file" accept=".jpg, .png, .jpeg" onchange="updateBookImage(event)">

@@ -1,6 +1,6 @@
 <article data-id="{{ $book->id }}" class="bookCard">
     <a href="{{url('books/' . $book->id)}}">
-        <img class="bookCardInfo" src="{{ $book->getCoverImage() }}">
+        <img alt="{{ $book->title }} cover" class="bookCardInfo" src="{{ $book->getCoverImage() }}">
     </a>
     <div class="bookInfo">
         <a class="overflow-hidden" href="{{url('books/' . $book->id)}}">

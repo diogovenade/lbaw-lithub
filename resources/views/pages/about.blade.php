@@ -5,7 +5,7 @@
 <section class="fullHeight">
     <div id="aboutPageWrapper" class="fullHeight">
         <div id="imgContainer">
-            <img id="aboutIMG" class="autoMargin" src="{{url('aboutIMG.jpg')}}">
+            <img alt="About Page Image" id="aboutIMG" class="autoMargin" src="{{url('aboutIMG.jpg')}}">
         </div>
         <section id="services" class="staticParagraph">
             <h2 class="txC-orange"><strong><ins>Services<ins></strong></h2>
