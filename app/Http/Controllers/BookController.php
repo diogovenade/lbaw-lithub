@@ -100,6 +100,16 @@ class BookController extends Controller
             $book->authors()->sync($request->authors);
             $book->categories()->sync($request->genres);
 
+            if (!$book->is_sold){
+                $response = $book->updateNotSold()->getData();;
+                if (!$response->success) {
+                    \Log::error('Failed to update Not Sold status: ', ['error' => $response->message]);
+                    DB::rollBack();
+                    return redirect()->route('EditBookForm', ['id' => $book->id])
+                    ->with('error', 'Failed to update Not Sold status: ' . $response->message);
+                }
+            }
+
             $request->merge([
                 'type' => 'cover',
                 'id' => $book->id,

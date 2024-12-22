@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
+use App\Models\Wishlist;
+use App\Models\CartItem;
+use Illuminate\Support\Facades\Auth;
+
 
 
 class Book extends Model
@@ -178,16 +182,32 @@ class Book extends Model
     }
 
     public static function adminListBook($booksToInclude)
-{
-    $query = Book::query();
-    if ($booksToInclude === 'Hidden') {
-        $query->where('is_sold', false);
-    } else if ($booksToInclude === 'Visible') {
-        $query->where('is_sold', true);
-    } else if ($booksToInclude === 'Discounted') {
-        $query->whereNotNull('discount_id');
+    {
+        $query = Book::query();
+        if ($booksToInclude === 'Hidden') {
+            $query->where('is_sold', false);
+        } else if ($booksToInclude === 'Visible') {
+            $query->where('is_sold', true);
+        } else if ($booksToInclude === 'Discounted') {
+            $query->whereNotNull('discount_id');
+        }
+
+        return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);
     }
 
-    return $query->orderBy('stock', 'asc')->orderby('title', 'asc')->paginate(20);
-}
+    public function updateNotSold()
+    {
+        try{
+            Wishlist::where('book_id',$this->id)
+            ->delete();
+
+            CartItem::where('book_id',$this->id)
+            ->delete();
+
+            return response()->json(['success' => true, 'message' => 'Wishlist item removed successfully']);
+        }catch(e){
+            return response()->json(['success' => false, 'message' => 'failed in removing from wishlist']);
+
+        }
+    }
 }
