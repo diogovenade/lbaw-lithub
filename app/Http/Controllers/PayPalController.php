@@ -16,21 +16,13 @@ class PayPalController extends Controller
 {
     public function createPayment(Request $request)
     {
-        $request->validate(
-            [
-                'address' => 'required|string|max:255',
-                'zip_code' => 'required|regex:/^\d{4}(-\d{3})?$/',
-                'phone' => 'required|regex:/^\+?[0-9]{10,15}$/',
-            ],
-            [
-                'address.required' => 'Please provide your shipping address to proceed.',
-                'address.regex' => 'The address must not be longer than 255 chracters.',
-                'zip_code.required' => 'A valid zip code is required for shipping purposes.',
-                'zip_code.regex' => 'The zip code format is invalid. Use 4 digits followed by - and 3 digits. Ex: "0000-123".',
-                'phone.required' => 'Your phone number is required for order confirmation and delivery updates.',
-                'phone.regex' => 'The phone number must be between 10 to 15 digits and can include a + at the start. Ex: "+351123456789".',
-            ]
-        );
+        $request->validate([
+            'address' => 'required|string|max:255',
+            'zip_code' => 'required|string|max:10',
+            'city' => 'required|string|max:100',
+            'country_code' => 'required|string|max:2',
+            'phone' => 'required|string|max:15',
+        ]);
 
         $paypal = new PayPalClient;
         $paypal->setApiCredentials(config('paypal'));
@@ -38,18 +30,18 @@ class PayPalController extends Controller
         $paypal->setAccessToken($token);
 
         $cartItems = CartItem::where('user_id', Auth::id())->with('book')->get();
-        $totalAmount = $cartItems->sum(function ($item) {
+        $totalAmount = round($cartItems->sum(function ($item) {
             $discountedPrice = $item->book->discount 
                 ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
                 : $item->book->price;
             return $discountedPrice * $item->quantity;
-        });
-
-        $totalAmount = round($totalAmount, 2);
+        }), 2);
 
         session([
             'address' => $request->address,
             'zip_code' => $request->zip_code,
+            'city' => $request->city,
+            'country_code' => $request->country_code,
             'phone' => $request->phone,
         ]);
 
@@ -60,12 +52,21 @@ class PayPalController extends Controller
                     "amount" => [
                         "currency_code" => "USD",
                         "value" => $totalAmount
+                    ],
+                    "shipping" => [
+                        "address" => [
+                            "address_line_1" => $request->address,
+                            "postal_code" => $request->zip_code,
+                            "admin_area_2" => $request->city,
+                            "country_code" => $request->country_code
+                        ]
                     ]
                 ]
             ],
             "application_context" => [
                 "cancel_url" => route('cart.paypal.cancel'),
-                "return_url" => route('cart.paypal.success')
+                "return_url" => route('cart.paypal.success'),
+                "shipping_preference" => "SET_PROVIDED_ADDRESS"
             ]
         ]);
 

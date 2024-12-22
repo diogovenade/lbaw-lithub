@@ -95,13 +95,19 @@
                 <input type="hidden" name="total_amount" value="{{ $total }}">
                 <div class="checkout-details mb-3">
                     <label for="address">Shipping Address:</label>
-                    <input type="text" id="address" name="address" class="form-control" value="{{ $user->address }}" required>
+                    <input type="text" id="address" name="address" class="form-control" value="{{ old('address', $user->address) }}" required>
 
                     <label for="zip_code" class="mt-3">Zip Code:</label>
-                    <input type="text" id="zip_code" name="zip_code" class="form-control" required>
+                    <input type="text" id="zip_code" name="zip_code" class="form-control" value="{{ old('zip_code') }}" required>
+
+                    <label for="city" class="mt-3">City:</label>
+                    <input type="text" id="city" name="city" class="form-control" value="{{ old('city') }}" required>
+
+                    <label for="country_code" class="mt-3">Country Code:</label>
+                    <input type="text" id="country_code" name="country_code" class="form-control" value="{{ old('country_code', 'PT') }}" required>
 
                     <label for="phone" class="mt-3">Phone Number:</label>
-                    <input type="text" id="phone" name="phone" class="form-control" required>
+                    <input type="text" id="phone" name="phone" class="form-control" value="{{ old('phone') }}" required>
                 </div>
                 <button type="submit" class="btn btn-primary">Proceed to Payment</button>
             </form>
