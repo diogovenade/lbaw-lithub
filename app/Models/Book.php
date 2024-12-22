@@ -174,7 +174,7 @@ class Book extends Model
 
     public static function adminSearchBook($query, $booksToInclude)
     {
-        $query = trim($query); 
+        $query = trim($query);
 
         $books = Book::query();
     
@@ -189,6 +189,8 @@ class Book extends Model
             $books->where('is_sold', false);
         } else if ($booksToInclude === 'Visible') {
             $books->where('is_sold', true);
+        } else if ($booksToInclude === 'Discounted'){
+            $books->whereRaw('discount_id IS NOT NULL');
         }
         return $books;
     }

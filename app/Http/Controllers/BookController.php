@@ -199,7 +199,7 @@ class BookController extends Controller
                                 ->first();
 
             if ($existingBook) {
-                return redirect()->route('EditBookForm',['id' => $request->book_id])
+                return redirect()->route('AddBookForm')
                     ->with('error', 'A book with the same ISBN already exists.');
             }
 

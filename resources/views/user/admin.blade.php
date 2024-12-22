@@ -15,6 +15,13 @@
             <p>{{ session('success') }}</p>
         </div>
     @endif
+
+    {{-- Display Success Message --}}
+    @if (session('error'))
+        <div class="alert alert-error">
+            <p>{{ session('error') }}</p>
+        </div>
+    @endif
     
 {{-- Display Validation Errors --}}
     @if ($errors->any())

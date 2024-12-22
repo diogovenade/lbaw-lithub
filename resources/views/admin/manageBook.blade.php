@@ -5,6 +5,12 @@
 @endpush
 @section('content')
 
+@if(session('error'))
+<div class="alert alert-error">
+    {{ session('error') }}
+</div>
+@endif
+
     @section('top-left')
         @if (isset($book))
             <input type="hidden" name="book_id" value="{{$book->id}}">
