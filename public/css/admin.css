@@ -110,7 +110,7 @@
     flex-direction: column;
 }
 #authorFormBiography h3{
-    margin-left: 4em;
+    margin-left: 2em;
 }
 
 #authorFormBiography textarea{
@@ -133,7 +133,11 @@
     margin: auto;
 }
 
-@media (max-width: 1250px) {}
+@media (max-width: 1250px) {
+    .leftSpaced.disp-flex-gap-2 {
+        margin: auto;
+    }
+}
 
 @media (min-width: 901px) and (max-width: 1250px) {}
 
@@ -167,6 +171,10 @@
         width: 100%;
     }
 
+    .orderCard > div {
+        padding: 0 5px;
+    }
+
 }
 
 @media (max-width: 500px) {
@@ -188,4 +196,16 @@
         padding: 0 10px;
         width: 100%;
     }
+
+    #authorForm {
+        display: block;
+    }
+}
+
+#authorFormName {
+    margin: 2em;
+}
+
+#authorFormName input {
+    width: 90%;
 }
