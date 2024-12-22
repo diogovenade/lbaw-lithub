@@ -170,15 +170,23 @@ class Book extends Model
 
     public static function adminSearchBook($query, $booksToInclude)
     {
-        $books = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
-            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)])
-            ->orderByRaw("stock ASC");
-        if ($booksToInclude === 'Hidden') {
-            $books->where('is_sold',false);
-        }else if ($booksToInclude === 'Visible'){
-            $books->where('is_sold',true);
+        $query = trim($query); 
+
+        $books = Book::query();
+    
+        if (!empty($query)) {
+            $books->whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
+                  ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query]);
         }
-        return $books->paginate(15);
+    
+        $books->orderByRaw("stock ASC");
+    
+        if ($booksToInclude === 'Hidden') {
+            $books->where('is_sold', false);
+        } else if ($booksToInclude === 'Visible') {
+            $books->where('is_sold', true);
+        }
+        return $books;
     }
 
     public static function adminListBook($booksToInclude)

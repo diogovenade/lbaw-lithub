@@ -74,7 +74,8 @@ class User extends Authenticatable
     }
 
     public static function searchUsers($query, $usersToInclude, $currentUserId)
-    {   
+    {
+
         $res = User::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)])
             ->where('id', '<>', $currentUserId)
             ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [trim($query)]);
@@ -85,7 +86,7 @@ class User extends Authenticatable
             $res = $res->where('is_blocked', false);
         }
 
-        return $res->paginate(15);
+        return $res;
     }
 
     public function notifications()

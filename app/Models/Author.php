@@ -38,10 +38,15 @@ class Author extends Model
      */
     public static function searchAuthors($query)
     {
+
         $query = trim($query);
-        return self::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
-            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query])
-            ->paginate(20);
+        $authors = Author::query();
+        if (!empty($query)) {
+            $authors->whereRaw("tsvector @@ plainto_tsquery('english', ?)", [$query])
+            ->orderByRaw("ts_rank(tsvector, plainto_tsquery('english', ?)) DESC", [$query]);
+        }
+        $authors->orderByRaw("name ASC");
+        return $authors;
     }
 
     public function getProfileImage()

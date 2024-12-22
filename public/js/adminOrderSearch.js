@@ -4,18 +4,18 @@ const orderResultsContainer = document.getElementById('adminOrderSearchResults')
 const orderPaginationContainer = document.getElementById('orderPaginationContainer');
 const ordercsrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-handleSearch();
+handleOrderSearch();
 
 
 Orderform.addEventListener('submit', function(e){
     e.preventDefault();
     const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
 
-    handleSearch(ordersToInclude)
+    handleOrderSearch(ordersToInclude)
     
 });
 
-async function handleSearch(ordersToInclude = 'All', page=1) {
+async function handleOrderSearch(ordersToInclude = 'All', page=1) {
     fetchOrders(ordersToInclude, page)
     .then(orders => {
         writeOrders(orders.orders);
@@ -95,7 +95,7 @@ async function writeOrders(orders) {
                 }
                 const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
 
-                handleSearch(ordersToInclude); 
+                handleOrderSearch(ordersToInclude); 
             });
 
         });
@@ -131,16 +131,16 @@ async function fetchOrders(ordersToInclude, page) {
 }
 
 function handlePagination() {
-    document.querySelectorAll('.page-link').forEach(link => {
+    document.querySelectorAll('#orderPaginationContainer .page-link').forEach(link => {
         link.addEventListener('click', function(event) {
             event.preventDefault(); // Prevent default link click behavior
 
-            const ordersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
+            const usersToInclude = document.querySelector('input[name="ordersToInclude"]:checked').value
 
             if (this.textContent !== '...')
             {
             const page = new URL(this.href).searchParams.get("page"); // Get the page number from the data-page attribute
-            handleSearch(ordersToInclude, page); // Call function to fetch orders for the selected page
+            handleOrderSearch(usersToInclude, page); // Call function to fetch orders for the selected page
             }
         });
     });

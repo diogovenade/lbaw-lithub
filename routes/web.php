@@ -87,8 +87,7 @@ Route::controller(SearchController::class)->group(function () {
     Route::get('/search', 'search')->name('search');
     Route::post('/admin-book-search','adminBookSearch')->name('admin.Book.Search');
     Route::post('/admin-author-search','adminAuthorSearch')->name('admin.Author.Search');
-    Route::get('/userSearch','AdminUserSearch')->name('admin.search.authors');
-    Route::post('/admin-book-list','adminBookList')->name('admin.Book.List');
+    Route::post('/userSearch','AdminUserSearch')->name('admin.search.authors');
     Route::post('/admin-order-search','adminOrderSearch')->name('admin.Order.Search');
 });
 

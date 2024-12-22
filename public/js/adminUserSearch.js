@@ -1,178 +1,156 @@
-    const form = document.getElementById('adminUserSearchForm');
-    const searchBar = document.getElementById('adminUserSearchbar');
-    const userResultsContainer = document.getElementById('adminUserSearchResults');
-    let usersToInclude = document.querySelector('input[name="usersToInclude"]:checked').value;
-    const paginationContainer = document.getElementById('userPaginationContainer');
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    async function fetchUsers(page=1) {
-        try {
+const form = document.getElementById('adminUserSearchForm');
+const searchBar = document.getElementById('adminUserSearchbar');
+const userResultsContainer = document.getElementById('adminUserSearchResults');
+const paginationContainer = document.getElementById('userPaginationContainer');
+const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-            const query = new URLSearchParams({
-                page,
-                query: searchBar.value,
-                usersToInclude: usersToInclude
-            }).toString();
-            const response = await fetch(`/userSearch?${query}`, {
-              method:'GET' ,
-            });
-            const data = await response.json();
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const usersToInclude = document.querySelector('input[name="usersToInclude"]:checked').value;
 
-            if (data.data.length) {
-              userResultsContainer.innerHTML = '';
-          
-              data.data.forEach(user => {
-                  const userCard = document.createElement('article');
-                  userCard.setAttribute('data-id', user.id);
-                  userCard.classList.add('userCard');
-          
-                  const userInfo = document.createElement('div');
-                  userInfo.classList.add('userInfo');
-          
-                  const userName = document.createElement('p');
-                  userName.textContent = user.name;
-          
-                  const userEmail = document.createElement('p');
-                  userEmail.textContent = user.email;
-          
-                  userInfo.appendChild(userName);
-                  userInfo.appendChild(userEmail);
-          
-                  // Create the action buttons container
-                  const actionSection = document.createElement('section');
-                  actionSection.classList.add('disp-flex-gap-2');
-          
-                  // Active Orders Button
-                  const activeOrdersLink = document.createElement('a');
-                  activeOrdersLink.href = `/active-orders/${user.id}`;
-                  const activeOrdersButton = document.createElement('button');
-                  activeOrdersButton.textContent = 'Active Orders';
-                  activeOrdersLink.appendChild(activeOrdersButton);
-          
-                  // Block User Form
-                  const blockUserForm = document.createElement('form');
-                  blockUserForm.method = 'POST';
-                  blockUserForm.action = 'toggleBlockUser';
-                  blockUserForm.classList.add('block-user-form');
-          
-                  const userIdInput = document.createElement('input');
-                  userIdInput.type = 'hidden';
-                  userIdInput.name = 'user_id';
-                  userIdInput.value = user.id;
-                  const blockUserButton = document.createElement('button');
-                  blockUserButton.type = 'button';
-                  blockUserButton.classList.add('block-user-btn');
-                  if (user.is_blocked){
-                    blockUserButton.textContent = 'Unblock User';
-                  }else{
-                    blockUserButton.textContent = 'Block User';
-                  }
-          
-                  blockUserForm.appendChild(userIdInput);
-                  blockUserForm.appendChild(blockUserButton);
-          
+  handleUserSearch(usersToInclude)
+  
+});
 
-                  // Promote User Form
-                  const promoteUserForm = document.createElement('form');
-                  promoteUserForm.method = 'POST';
-                  promoteUserForm.action = 'togglePromoteUser';
-                  promoteUserForm.classList.add('promote-user-form');
-          
-                  const promoteUserButton = document.createElement('button');
-                  promoteUserButton.type = 'button';
-                  promoteUserButton.classList.add('promote-user-btn');
-                  if (user.is_admin){
-                    promoteUserButton.textContent = 'Remove Admin';
-                  }else{
-                    promoteUserButton.textContent = 'Promote to Admin';
-                  }
-          
-                  promoteUserForm.appendChild(userIdInput.cloneNode());
-                  promoteUserForm.appendChild(promoteUserButton);
+async function handleUserSearch(UsersToInclude = 'Normal', page=1) {
+  fetchUsers(UsersToInclude, page)
+    .then(users => {
+      writeUsers(users.users);
+      orderPaginationContainer.innerHTML = users.pagination;
+
+      handleUserPagination();
+    })
+    .catch(error => {
+      console.error('Error handling orders:', error);
+    });
+}
 
 
-                  // Ban User Button
-                  const banUserForm = document.createElement('form');
-                  banUserForm.method = 'POST';
-                  banUserForm.action = 'banUser';
-                  banUserForm.classList.add('ban-user-form');
+async function fetchUsers(usersToInclude, page=1) {
+  try {
+    const data = new FormData();
+        data.append('usersToInclude', usersToInclude);
+        data.append('page',page)
+        data.append('query',searchBar.value)
+    const response = await fetch(`/userSearch`, {
+          method:'POST',
+          headers: {
+            'X-CSRF-Token': ordercsrfToken
+          },
+          body: data,
+    });
+    return await response.json();
+  }catch (e){
+    console.error('Error fetching users results:', error);
+  }
+}
 
-                  const banUserButton = document.createElement('button');
-                  banUserButton.type = 'button';
-                  banUserButton.classList.add('ban-user-btn');
-                  banUserButton.textContent = 'Ban User';
-                  banUserForm.appendChild(userIdInput.cloneNode());
-                  banUserForm.appendChild(banUserButton);
+async function writeUsers(users) {
+  userResultsContainer.innerHTML = '';
+  if (!users || users.length === 0) {
+    const noUserMessage = document.createElement('p');
+    noUserMessage.textContent = `No user found for: ${searchBar.value}.`;
+    userResultsContainer.appendChild(noUserMessage);
+    return;
+  }
           
-                  // Append all actions to the action section
-                  actionSection.appendChild(activeOrdersLink);
-                  actionSection.appendChild(blockUserForm);
-                  actionSection.appendChild(promoteUserForm);
-                  actionSection.appendChild(banUserForm);
-          
-                  // Assemble the user card
-                  userCard.appendChild(userInfo);
-                  userCard.appendChild(actionSection);
-          
-                  userResultsContainer.appendChild(userCard);
-              });
-            } else {
-                // No users found
-                userResultsContainer.innerHTML = '';
-                const noUserMessage = document.createElement('p');
-                noUserMessage.textContent = 'No user found.';
-                userResultsContainer.appendChild(noUserMessage);
-            }
-        handleBlock();
-        handlePromote();
-        handleBan();
-        if (data.pagination && data.pagination.last_page !== 1) {
-          const { current_page, last_page } = data.pagination;
-        
-          // Helper function to generate pagination buttons
-          const createPageLink = (page, text = null) => `
-            <a href="?page=${page}" class="${page === current_page ? 'active' : ''}">
-              ${text || page}
-            </a>`;
-        
-          let paginationHTML = '';
-        
-          // Always include the first page
-          if (current_page > 3) {
-            paginationHTML += createPageLink(1);
-            if (current_page > 4) paginationHTML += `<span class="ellipsis">...</span>`;
-          }
-        
-          // Add current, previous, and next page links
-          for (let page = Math.max(1, current_page - 2); page <= Math.min(last_page, current_page + 2); page++) {
-            paginationHTML += createPageLink(page);
-          }
-        
-          // Always include the last page
-          if (current_page < last_page - 2) {
-            if (current_page < last_page - 3) paginationHTML += `<span class="ellipsis">...</span>`;
-            paginationHTML += createPageLink(last_page);
-          }
-        
-          // Set the HTML for the pagination container
-          paginationContainer.innerHTML = paginationHTML;
-        
-          // Add click event listeners to pagination links
-          paginationContainer.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function (e) {
-              e.preventDefault();
-              const url = new URL(this.href, window.location.origin); // Resolve relative URLs
-              const newPage = parseInt(url.searchParams.get('page'), 10);
-              fetchUsers(newPage);
-            });
-          });
-        } else {
-          paginationContainer.innerHTML = ''; // Clear the pagination if no data
-        }
-        
-          } catch (e) {
-            console.error('Error fetching user:', e);
-          }
+  users.forEach(user => {
+    const userCard = document.createElement('article');
+    userCard.setAttribute('data-id', user.id);
+    userCard.classList.add('userCard');
+    const userInfo = document.createElement('div');
+    userInfo.classList.add('userInfo');
+    const userName = document.createElement('p');
+    userName.textContent = user.name;
+    const userEmail = document.createElement('p');
+    userEmail.textContent = user.email;
+    userInfo.appendChild(userName);
+    userInfo.appendChild(userEmail);
+    // Create the action buttons container
+    const actionSection = document.createElement('section');
+    actionSection.classList.add('disp-flex-gap-2');
+    // Active Orders Button
+    const activeOrdersLink = document.createElement('a');
+    activeOrdersLink.href = `/active-orders/${user.id}`;
+    const activeOrdersButton = document.createElement('button');
+    activeOrdersButton.textContent = 'Active Orders';
+    activeOrdersLink.appendChild(activeOrdersButton);
+    // Block User Form
+    const blockUserForm = document.createElement('form');
+    blockUserForm.method = 'POST';
+    blockUserForm.action = 'toggleBlockUser';
+    blockUserForm.classList.add('block-user-form');
+    const userIdInput = document.createElement('input');
+    userIdInput.type = 'hidden';
+    userIdInput.name = 'user_id';
+    userIdInput.value = user.id;
+    const blockUserButton = document.createElement('button');
+    blockUserButton.type = 'button';
+    blockUserButton.classList.add('block-user-btn');
+    if (user.is_blocked){
+      blockUserButton.textContent = 'Unblock User';
+    }else{
+      blockUserButton.textContent = 'Block User';
     }
+    blockUserForm.appendChild(userIdInput);
+    blockUserForm.appendChild(blockUserButton);
+    // Promote User Form
+    const promoteUserForm = document.createElement('form');
+    promoteUserForm.method = 'POST';
+    promoteUserForm.action = 'togglePromoteUser';
+    promoteUserForm.classList.add('promote-user-form');
+    const promoteUserButton = document.createElement('button');
+    promoteUserButton.type = 'button';
+    promoteUserButton.classList.add('promote-user-btn');
+    if (user.is_admin){
+      promoteUserButton.textContent = 'Remove Admin';
+    }else{
+      promoteUserButton.textContent = 'Promote to Admin';
+    }
+    promoteUserForm.appendChild(userIdInput.cloneNode());
+    promoteUserForm.appendChild(promoteUserButton)
+    // Ban User Button
+    const banUserForm = document.createElement('form');
+    banUserForm.method = 'POST';
+    banUserForm.action = 'banUser';
+    banUserForm.classList.add('ban-user-form')
+    const banUserButton = document.createElement('button');
+    banUserButton.type = 'button';
+    banUserButton.classList.add('ban-user-btn');
+    banUserButton.textContent = 'Ban User';
+    banUserForm.appendChild(userIdInput.cloneNode());
+    banUserForm.appendChild(banUserButton);
+    // Append all actions to the action section
+    actionSection.appendChild(activeOrdersLink);
+    actionSection.appendChild(blockUserForm);
+    actionSection.appendChild(promoteUserForm);
+    actionSection.appendChild(banUserForm);
+    // Assemble the user card
+    userCard.appendChild(userInfo);
+    userCard.appendChild(actionSection);
+    userResultsContainer.appendChild(userCard);
+    });
+
+    handleBlock();
+    handlePromote();
+    handleBan();
+  }
+
+function handleUserPagination(){
+  document.querySelectorAll('#orderPaginationContainer .pacge-link').forEach(link => {
+      link.addEventListener('click', function(event) {
+          event.preventDefault(); // Prevent default link click behavior
+
+          const usersToInclude = document.querySelector('input[name="usersToInclude"]:checked').value;
+
+          if (this.textContent !== '...')
+          {
+            const page = new URL(this.href).searchParams.get("page"); // Get the page number from the data-page attribute
+            handleUserSearch(usersToInclude, page); // Call function to fetch orders for the selected page
+          }
+      });
+  });
+  }
 
     function handleBlock(){
       const blockButtons = document.querySelectorAll('.block-user-btn');
@@ -256,11 +234,3 @@
         });
     });
     }
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-    
-        usersToInclude = document.querySelector('input[name="usersToInclude"]:checked').value;
-    
-        fetchUsers(1);
-    });

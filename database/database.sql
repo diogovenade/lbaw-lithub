@@ -567,7 +567,7 @@ VALUES
 ('Hachette Book Group');
 
 -----------------------------------------
--- Insert sample data for author (20 entries)
+-- Insert sample data for author
 -----------------------------------------
 INSERT INTO author (name, biography, picture)
 VALUES 
@@ -590,7 +590,13 @@ VALUES
 ('H.G. Wells', 'Pioneer of science fiction with works like The War of the Worlds.', '17.jpg'),
 ('Mary Shelley', 'Author of Frankenstein, one of the earliest sci-fi novels.', '18.jpg'),
 ('Arthur Conan Doyle', 'Creator of Sherlock Holmes.', '19.jpg'),
-('J.D. Salinger', 'Author of The Catcher in the Rye.', '20.jpg');
+('J.D. Salinger', 'Author of The Catcher in the Rye.', '20.jpg'),
+('Ray Bradbury', 'Known for Fahrenheit 451.', '21.jpg'),
+('Yann Martel', 'Known for Life of Pi.', '22.jpg'),
+('Aldous Huxley', 'Known for Brave New World', '23.jpg'),
+('Nicholas Sparks', 'Best-selling romance author.', '24.jpg'),
+('Frank Herbert', 'Known for Dune, now adapted to the big screen.', '25.jpg');
+
 
 -----------------------------------------
 -- Insert sample data for country (10 entries)
@@ -613,12 +619,12 @@ VALUES
 -----------------------------------------
 INSERT INTO discount (start_date, end_date, percentage)
 VALUES
-('2024-01-01', '2024-01-31', 10.00),  -- 10% discount in January 2024
-('2024-02-01', '2024-02-14', 15.00),  -- 15% discount for Valentine's Day
-('2024-03-01', '2024-03-31', 20.00),  -- 20% discount in March 2024
-('2024-04-01', '2024-04-30', 25.00),  -- 25% discount in April 2024
-('2024-05-01', '2024-05-15', 5.00),    -- 5% discount for early May 2024
-('2024-12-01', '2024-12-31', 70.00);    -- 5% discount for early May 2024
+('2024-01-01', '2025-01-31', 10),
+('2024-02-01', '2025-02-14', 15),
+('2024-03-01', '2025-03-31', 20),
+('2024-04-01', '2025-04-30', 25),
+('2024-05-01', '2025-05-15', 5),
+('2024-12-01', '2025-12-31', 40);
 
 -----------------------------------------
 -- Insert sample data for book (50 entries)
@@ -674,11 +680,11 @@ VALUES
 (9780062851653, 'Circe', 14.99, 150, '2018-04-10', 6.0, 9.0, 1.5, 'Hard cover', 'English', 2, NULL, 'Circe, a powerful witch from Greek mythology, tells her story of love, exile, and the transformation of her own identity.','9780062851653.jpg'),
 (9781524748244, 'The Seven Husbands of Evelyn Hugo', 12.99, 120, '2017-06-13', 5.5, 8.5, 1.4, 'Hard cover', 'English', 3, NULL, 'An aging Hollywood star tells the story of her life, including her seven marriages, to a young journalist who uncovers shocking truths.','9781524748244.jpg'),
 (9781400079955, 'The Light We Lost', 9.99, 90, '2017-04-04', 5.6, 8.4, 1.3, 'Soft cover', 'English', 4, NULL, 'Two lovers, separated by time and circumstance, reflect on their passionate relationship and the paths their lives took after they parted ways.','9781400079955.jpg'),
-(9780735210066, 'The Silent Patient', 13.99, 100, '2019-02-05', 5.7, 8.5, 1.6, 'Hard cover', 'English', 5, NULL, 'A psychotherapist tries to uncover why his patient, a famous painter, shot her husband and then stopped speaking entirely, unraveling a dark secret.','9780735210066.jpg'),
-(9780747538493, 'Harry Potter and the Chamber of Secrets', 15.99, 180, '1998-07-02', 6.0, 9.0, 1.5, 'Soft cover', 'English', 1, NULL, 'Harry Potter returns to Hogwarts and faces new challenges as he investigates the mystery behind the attacks on students at the school.','9780747538493.jpg'),
-(9780747542155, 'Harry Potter and the Prisoner of Azkaban', 16.99, 170, '1999-07-08', 6.1, 9.2, 1.7, 'Hard cover', 'English', 1, NULL, 'Harry uncovers the truth about his past and a fugitive who has escaped from the wizarding prison, Azkaban.','9780747542155.jpg'),
-(9780747551003, 'Harry Potter and the Order of the Phoenix', 17.99, 160, '2003-06-21', 6.3, 9.5, 2.1, 'Hard cover', 'English', 1, NULL, 'Harry returns to Hogwarts and discovers a secret society aimed at fighting the Dark Lord, while dealing with the Ministry of Magic’s increasing interference.','9780747551003.jpg'),
-(9780747581086, 'Harry Potter and the Half-Blood Prince', 18.99, 150, '2005-07-16', 6.4, 9.3, 2.0, 'Hard cover', 'English', 1, NULL, 'Harry learns about the secrets of Lord Voldemort’s past and his quest to find and destroy the Dark Lord’s Horcruxes.','9780747581086.jpg');
+(9780735210066, 'The Silent Patient', 13.99, 100, '2019-02-05', 5.7, 8.5, 1.6, 'Hard cover', 'English', 5, NULL, 'A psychotherapist tries to uncover why his patient, a famous painter, shot her husband and then stopped speaking entirely, unraveling a dark secret.',NULL),
+(9780747538493, 'Harry Potter and the Chamber of Secrets', 15.99, 180, '1998-07-02', 6.0, 9.0, 1.5, 'Soft cover', 'English', 1, NULL, 'Harry Potter returns to Hogwarts and faces new challenges as he investigates the mystery behind the attacks on students at the school.',NULL),
+(9780747542155, 'Harry Potter and the Prisoner of Azkaban', 16.99, 170, '1999-07-08', 6.1, 9.2, 1.7, 'Hard cover', 'English', 1, NULL, 'Harry uncovers the truth about his past and a fugitive who has escaped from the wizarding prison, Azkaban.',NULL),
+(9780747551003, 'Harry Potter and the Order of the Phoenix', 17.99, 160, '2003-06-21', 6.3, 9.5, 2.1, 'Hard cover', 'English', 1, NULL, 'Harry returns to Hogwarts and discovers a secret society aimed at fighting the Dark Lord, while dealing with the Ministry of Magic’s increasing interference.',NULL),
+(9780747581086, 'Harry Potter and the Half-Blood Prince', 18.99, 150, '2005-07-16', 6.4, 9.3, 2.0, 'Hard cover', 'English', 1, NULL, 'Harry learns about the secrets of Lord Voldemort’s past and his quest to find and destroy the Dark Lord’s Horcruxes.',NULL);
 
 
 -----------------------------------------
@@ -787,7 +793,7 @@ VALUES
 (1, 12.99, 4, 21);
 
 -----------------------------------------
--- Insert sample data for review (20 entries)
+-- Insert sample data for review
 -----------------------------------------
 INSERT INTO review (comment, date, rating, book_id, user_id)
 VALUES 
@@ -813,94 +819,68 @@ VALUES
 ('A brilliant work, worth every page.', '2023-11-09 16:18:00+00', 5, 20, 20);
 
 -----------------------------------------
--- Insert sample data for authorship (50 entries)
+-- Insert sample data for authorship
 -----------------------------------------
 INSERT INTO authorship (book_id, author_id)
 VALUES
-(1, 1),
-(1, 2),
-(2, 1),
-(2, 3),
-(3, 4),
-(3, 2),
+(1, 3),
+(2, 2),
+(3, 7),
 (4, 5),
-(4, 1),
-(5, 3),
 (5, 6),
-(6, 7),
-(6, 2),
-(7, 8),
-(7, 4),
-(8, 9),
-(8, 5),
-(9, 10),
-(9, 6),
-(10, 1),
-(10, 11),
-(11, 12),
-(11, 7),
-(12, 2),
-(12, 13),
-(13, 14),
-(13, 3),
-(14, 1),
-(14, 15),
-(15, 16),
-(15, 17),
-(16, 18),
-(16, 19),
+(6, 9),
+(7, 20),
+(8, 2),
+(9, 13),
+(10, 21),
+(11, 2),
+(12, 22),
+(13, 23),
+(14, 3),
+(15, 24),
+(16, 25),
 (17, 20),
-(17, 1),
-(18, 2),
 (18, 10),
-(19, 20),
-(19, 3),
-(20, 20),
+(19, 5),
 (20, 2),
-(21, 20),
 (21, 5),
-(22, 4),
 (22, 6),
 (23, 17),
 (23, 16),
-(24, 16),
-(24, 15),
-(25, 3),
-(25, 1),
-(26, 1),
-(26, 3),
-(27, 3),
+(24, 13),
+(25, 7),
+(26, 5),
+(27, 5),
 (27, 12),
 (28, 6),
-(28, 7),
-(29, 8),
-(29, 2),
+(29, 3),
 (30, 7),
-(30, 8),
 (31, 9),
 (31, 1),
 (32, 4),
-(32, 3),
 (33, 4),
-(33, 6),
 (34, 4),
-(34, 7),
 (35, 5),
-(35, 1),
 (36, 2),
-(36, 6),
 (37, 17),
-(37, 3),
 (38, 18),
-(38, 19),
 (39, 10),
-(39, 1),
 (40, 2),
-(40, 1),
-(41, 2),
-(41, 3),
-(42, 3),
-(42, 4);
+(41, 25),
+(42, 4),
+(43, 1),
+(44, 7),
+(45, 1),
+(46, 5),
+(47, 10),
+(48, 4),
+(49, 5),
+(50, 15),
+(51, 2),
+(52, 2),
+(53, 2),
+(54, 2);
+
 
 
 -----------------------------------------
