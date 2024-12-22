@@ -10,6 +10,7 @@ use App\Policies\OrderPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\AuthorPolicy;
 use App\Policies\FilePolicy;
+use App\Policies\BookPolicy;
 use App\Policies\CartItemPolicy;
 
 
@@ -41,8 +42,7 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
         Gate::define('showCartItem',[CartItemPolicy::class,'showCartItem']);
         Gate::define('uploadImage',[FilePolicy::class,'upload']);
-
-
+        Gate::define('editBook',[BookPolicy::class,'editBook']);
 
 
     }

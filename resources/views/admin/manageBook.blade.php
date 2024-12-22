@@ -1,20 +1,5 @@
 @extends('layouts.bookForm')
 @section('content')
-{{-- Display Success Message --}}
-    @if (session('success'))
-        <div class="alert alert-success">
-            <p>{{ session('success') }}</p>
-        </div>
-    @endif
-    
-{{-- Display Validation Errors --}}
-    @if ($errors->any())
-        <div class="alert alert-error">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
 
     @section('top-left')
         @if (isset($book))
@@ -85,7 +70,7 @@
                 <input type="checkbox" id="is_sold" name="is_sold" value="1" {{(isset($book) && $book->is_sold) || (!isset($book))  ? 'checked' : ''}}>
             </div>
             <button type="submit">@if (isset($book)) Edit Book @else Add Book @endif</button>
-            <button type="button" onclick="window.location.href='{{ url()->previous() }}';" class="btn btn-secondary">Cancel</button>
+            <button type="button" onclick="window.location.href='{{ route('Admin.Page') }}';" class="btn btn-secondary">Cancel</button>
         </section>
     @endsection
 

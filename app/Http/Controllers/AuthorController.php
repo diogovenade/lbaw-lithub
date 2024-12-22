@@ -119,9 +119,9 @@ class AuthorController extends Controller
             ]);
 
             DB::commit();
+            $fileController = new FileController();
 
             if ($request->hasFile('file')) {
-                $fileController = new FileController();
                 $request->merge([
                     'type' => 'author',
                     'id' => $author->id

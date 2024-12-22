@@ -1,11 +1,36 @@
 @extends('layouts.app')
 
-@section('content')
-<script src="{{ url('js/liveSearch.js') }}" defer></script>
+@push('scripts')
+    <script src="{{ url('js/liveSearch.js') }}" defer></script>
+@endpush
 
 @push('styles')
 <link href="{{ url('css/book.css') }}" rel="stylesheet">    
 @endpush
+
+@section('content')
+
+{{-- Display Success Message --}}
+@if (session('success'))
+<div class="alert alert-success">
+    <p>{{ session('success') }}</p>
+</div>
+@endif
+
+{{-- Display Validation Errors --}}
+@if ($errors->any())
+<div class="alert alert-error">
+    @foreach ($errors->all() as $error)
+        <p>{{ $error }}</p>
+    @endforeach
+</div>
+@endif
+
+@if (session('error'))
+<div class="alert alert-error">
+{{ session('error') }}
+</div>
+@endif
 <section>
 
     @if (isset($book))

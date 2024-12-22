@@ -85,7 +85,7 @@ class FileController extends Controller
                 'id' => 'required|int|min:0',
             ]);
 
-            $file = $request->file('file');
+            $file = $request->file;
             $type = $request->type;
             $id = $request->id;
             $this->authorize('uploadImage',[$type,$id]);
@@ -110,8 +110,8 @@ class FileController extends Controller
                 $author->save();
                 return redirect()->back()->with('image_success', 'Profile picture updated successfully.');
             }else if ($type === 'cover') {
-                $user = Book::find($id);
-                $user->cover = $fileName;
+                $book = Book::find($id);
+                $book->cover = $fileName;
                 $book->save();
             }
             return redirect()->back();

@@ -10,7 +10,7 @@ class BookPolicy
     /**
      * Create a new policy instance.
      */
-    public function editBook(User $user, Book $book): bool
+    public function editBook(User $user): bool
     {
         return $user->is_admin;
     }

@@ -17,9 +17,6 @@ class FilePolicy
     }
 
     public function upload(User $user, String $type, $id) {
-        \Log::debug($user);
-        \Log::debug($type);
-        \Log::debug($id);
 
         if ($type === 'cover'){
             return $user->is_admin;
