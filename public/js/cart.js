@@ -13,22 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const action = this.classList.contains('quantity-increment') ? 'increment' : 'decrement';
 
-            if (action === 'increment') {
-                quantity++;
-            } else if (action === 'decrement' && quantity > 1) {
-                quantity--;
-            }
-
-            // Update the UI for the quantity
-            quantityElement.textContent = quantity;
-
-            // Calculate the new total for this item
-            const itemTotal = (price * quantity).toFixed(2);
-            priceElement.textContent = `$${itemTotal}`;
-
-            // Recalculate the total price immediately on the frontend
-            updateTotal(); // Update the total after changing this item's price
-
+            
             // Send the updated quantity to the server
             fetch(`/cart/update/${cartItemId}`, {
                 method: 'POST',
@@ -42,6 +27,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(data => {
                     if (data.success) {
                         updateCartCount(); // Update the cart count in the header
+                        if (action === 'increment') {
+                            quantity++;
+                        } else if (action === 'decrement' && quantity > 1) {
+                            quantity--;
+                        }
+            
+                        // Update the UI for the quantity
+                        quantityElement.textContent = quantity;
+            
+                        // Calculate the new total for this item
+                        const itemTotal = (price * quantity).toFixed(2);
+                        priceElement.textContent = `$${itemTotal}`;
+            
+                        // Recalculate the total price immediately on the frontend
+                        updateTotal(); // Update the total after changing this item's price
+            
                     } else {
                         alert(data.message || 'Failed to update quantity');
                     }

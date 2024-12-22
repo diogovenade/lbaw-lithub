@@ -13,6 +13,7 @@ class CartItemController extends Controller
 {
     public function view()
     {
+
         $currentUser = Auth::user();
         if (!isset($currentUser)) {
             return redirect('/')->with('error','Not Logged In');
@@ -42,6 +43,10 @@ class CartItemController extends Controller
 
     public function add(Request $request)
     {
+        $request->validate([
+            'book_id' => 'required|exists:book,id',
+        ]);
+        $this->authorize('manageCartItem');
         $book = Book::findOrFail($request->book_id);
     
         if ($book->stock <= 0) {
@@ -49,7 +54,7 @@ class CartItemController extends Controller
         }
     
         $cartItem = CartItem::where('user_id', Auth::id())
-                            ->where('book_id', $request->book_id)
+                            ->where('book_id', $book->id)
                             ->first();
     
         if ($cartItem) {
@@ -67,34 +72,50 @@ class CartItemController extends Controller
 
     public function update(Request $request, $id)
     {
-        $cartItem = CartItem::findOrFail($id);
-        $book = $cartItem->book;
+        try {
+            $request->validate([
+                'quantity' => 'required|min:0',
+            ]);
+            $this->authorize('manageCartItem');
+            $cartItem = CartItem::findOrFail($id);
+            $book = $cartItem->book;
 
-        if ($request->quantity > $book->stock) {
-            return response()->json(['success' => false, 'message' => 'Insufficient stock']);
+            if ($request->quantity > $book->stock) {
+                return response()->json(['success' => false, 'message' => 'Insufficient stock']);
+            }
+
+            $cartItem->update(['quantity' => $request->quantity]);
+
+            return response()->json(['success' => true]);
+        }catch (e) {
+            return response()->json(['success' => false, 'message' => 'Error in updating cart']);
         }
-
-        $cartItem->update(['quantity' => $request->quantity]);
-
-        return response()->json(['success' => true]);
     }
 
     public function remove($id)
     {
-        $cartItem = CartItem::findOrFail($id);
-        $cartItem->delete();
-
-        return response()->json(['success' => true]);
+        try {
+            $this->authorize('manageCartItem');
+            $cartItem = CartItem::findOrFail($id);
+            $cartItem->delete();
+    
+            return response()->json(['success' => true]);
+        }catch (e) {
+            return response()->json(['success' => false]);
+        }
+        
     }
 
     public function cartItemCount()
     {   
-    $count = CartItem::where('user_id', Auth::id())->sum('quantity');
-    return response()->json(['count' => $count]);
+        $this->authorize('manageCartItem');
+        $count = CartItem::where('user_id', Auth::id())->sum('quantity');
+        return response()->json(['count' => $count]);
     }
 
     public function showPaymentForm(Request $request)
     {
+        $this->authorize('manageCartItem');
         $request->validate([
             'address' => 'required|string',
             'zip_code' => 'required|string',
@@ -112,71 +133,73 @@ class CartItemController extends Controller
 
     public function checkout(Request $request)
     {
-        $request->validate([
-            'payment_type' => 'required|string|in:Transfer,Card,MBWay',
-            'iban' => 'nullable|string|required_if:payment_type,Transfer',
-            'account_id' => 'nullable|string|required_if:payment_type,Transfer',
-            'swift' => 'nullable|string|required_if:payment_type,Transfer',
-            'card_number' => 'nullable|string|required_if:payment_type,Card',
-            'phone' => 'nullable|string|required_if:payment_type,MBWay',
-        ]);
-    
-        DB::transaction(function () use ($request) {
-            $userId = Auth::id();
-            $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
-    
-            if ($cartItems->isEmpty()) {
-                throw new \Exception('Your cart is empty.');
-            }
-    
-            $totalAmount = 0;
-            foreach ($cartItems as $item) {
-                if ($item->book->stock < $item->quantity) {
-                    throw new \Exception('Insufficient stock for book: ' . $item->book->title);
-                }
-                $discountedPrice = $item->book->discount 
-                    ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
-                    : $item->book->price;
-                $totalAmount += $discountedPrice * $item->quantity;
-            }
-    
-            $payment = Payment::create([
-                'payment_type' => $request->payment_type,
-                'iban' => $request->iban,
-                'account_id' => $request->account_id,
-                'swift' => $request->swift,
-                'card_number' => $request->card_number,
-                'phone' => $request->phone,
+        try{
+            $request->validate([
+                'payment_type' => 'required|string|in:Transfer,Card,MBWay',
+                'iban' => 'nullable|string|required_if:payment_type,Transfer',
+                'account_id' => 'nullable|string|required_if:payment_type,Transfer',
+                'swift' => 'nullable|string|required_if:payment_type,Transfer',
+                'card_number' => 'nullable|string|required_if:payment_type,Card',
+                'phone' => 'nullable|string|required_if:payment_type,MBWay',
             ]);
-    
-            $order = Order::create([
-                'status' => 'Pending',
-                'created_at' => now(),
-                'address' => $request->address,
-                'zip_code' => $request->zip_code,
-                'phone' => $request->phone,
-                'amount' => $totalAmount,
-                'user_id' => $userId,
-                'payment_id' => $payment->id,
-            ]);
-    
-            foreach ($cartItems as $item) {
-                $discountedPrice = $item->book->discount 
-                    ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
-                    : $item->book->price;
-    
-                $order->orderBooks()->create([
-                    'book_id' => $item->book->id,
-                    'quantity' => $item->quantity,
-                    'book_price' => $discountedPrice,
-                ]);
-    
-                $item->book->decrement('stock', $item->quantity);
-                $item->delete();
-            }
-        });
-    
-        return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
+            
+                DB::transaction(function () use ($request) {
+                    $userId = Auth::id();
+                    $cartItems = CartItem::where('user_id', $userId)->with('book')->get();
+            
+                    if ($cartItems->isEmpty()) {
+                        throw new \Exception('Your cart is empty.');
+                    }
+            
+                    $totalAmount = 0;
+                    foreach ($cartItems as $item) {
+                        if ($item->book->stock < $item->quantity) {
+                            throw new \Exception('Insufficient stock for book: ' . $item->book->title);
+                        }
+                        $discountedPrice = $item->book->discount 
+                            ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                            : $item->book->price;
+                        $totalAmount += $discountedPrice * $item->quantity;
+                    }
+            
+                    $payment = Payment::create([
+                        'payment_type' => $request->payment_type,
+                        'iban' => $request->iban,
+                        'account_id' => $request->account_id,
+                        'swift' => $request->swift,
+                        'card_number' => $request->card_number,
+                        'phone' => $request->phone,
+                    ]);
+            
+                    $order = Order::create([
+                        'status' => 'Pending',
+                        'created_at' => now(),
+                        'address' => $request->address,
+                        'zip_code' => $request->zip_code,
+                        'phone' => $request->phone,
+                        'amount' => $totalAmount,
+                        'user_id' => $userId,
+                        'payment_id' => $payment->id,
+                    ]);
+            
+                    foreach ($cartItems as $item) {
+                        $discountedPrice = $item->book->discount 
+                            ? $item->book->price * (1 - $item->book->discount->percentage / 100) 
+                            : $item->book->price;
+            
+                        $order->orderBooks()->create([
+                            'book_id' => $item->book->id,
+                            'quantity' => $item->quantity,
+                            'book_price' => $discountedPrice,
+                        ]);
+            
+                        $item->book->decrement('stock', $item->quantity);
+                        $item->delete();
+                    }
+                });            
+                return redirect()->route('cart.view')->with('success', 'Order placed successfully!');
+        }catch (e) {
+            return redirect()->route('cart.view')->with('error', 'Error Pacing Order!');
+        }
     }
-    
 }

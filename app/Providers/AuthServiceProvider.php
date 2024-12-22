@@ -40,7 +40,8 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('alter',[CategoryPolicy::class,'alter']);
         Gate::define('addAuthor',[AuthorPolicy::class,'create']);
         Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
-        Gate::define('showCartItem',[CartItemPolicy::class,'showCartItem']);
+        Gate::define('showCartItem',[CartItemPolicy::class,'show']);
+        Gate::define('manageCartItem',[CartItemPolicy::class,'manage']);
         Gate::define('uploadImage',[FilePolicy::class,'upload']);
         Gate::define('editBook',[BookPolicy::class,'editBook']);
 

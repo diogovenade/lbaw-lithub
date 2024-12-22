@@ -14,7 +14,11 @@ class CartItemPolicy
         //
     }
 
-    public function showCartItem(User $user){
+    public function show(User $user){
         return !$user->is_admin;
+    }
+
+    public function manage(User $user){
+        return isset($user);
     }
 }
