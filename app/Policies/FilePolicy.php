@@ -22,8 +22,8 @@ class FilePolicy
             return $user->is_admin;
         }else if( $type === 'author'){
             return $user->is_admin;
-        }else if ( $type === 'profle'){
-            return $id === $user->id;
+        }else if ( $type === 'profile'){
+            return (int) $id === $user->id;
         }
         
         return false;

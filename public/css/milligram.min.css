@@ -124,7 +124,7 @@ img {
     max-width: 100%;
 }
 
-.bookCard{
+.bookCard, .authorCard{
     padding: 0.5em;
     overflow: hidden;
 }

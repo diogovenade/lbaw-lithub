@@ -152,10 +152,6 @@ aside::-webkit-scrollbar, .wrapperBookGrid::-webkit-scrollbar{
     width: 100%;
 }
 
-.withHeader > *{
-    height: calc(100vh - 5.5em);
-}
-
 .hidden {
     display: none;
 }

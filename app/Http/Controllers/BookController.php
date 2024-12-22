@@ -106,7 +106,6 @@ class BookController extends Controller
                 'file' => $request->cover
             ]);
             $fileController = new FileController();
-            \Log::debug("removed :message",['messsage'=>$request->all()]);
             if (isset($request->cover) && isset($book->cover))
             {
                 $fileController->remove($request);
@@ -146,8 +145,7 @@ class BookController extends Controller
     {
         try{
             $request->validate([
-                'book_id' => 'required|exists:book,id',
-                'cover' => 'required|image|mimes:jpg,jpeg,png|',
+                'cover' => 'nullable|image|mimes:jpg,jpeg,png',
                 'title' => 'required|string|max:250',
                 'authors' => 'required|array|min:1',
                 'isbn' => 'required|regex:/^\d{13}$/',
@@ -162,6 +160,9 @@ class BookController extends Controller
                 'synopsis' => 'required|string',
                 'stock'     => 'required|numeric|min:0',
                 'price'     => 'required|numeric|min:0.01',
+                'is_sold'   => 'nullable|boolean',
+                'discount_percentage' => 'nullable|numeric|min:0|max:100',
+                'discount_end_date' => 'nullable|date|after_or_equal:today',
             ], [
                 'cover.required' => 'Please upload a cover image.',
                 'cover.image' => 'The cover must be an image file.',
@@ -205,26 +206,45 @@ class BookController extends Controller
                 'synopsis'  => e($request->synopsis),
                 'price'     => $request->price,
                 'stock'     => $request->stock,
+                'is_sold'   => $request->is_sold,
             ]);
             $book->publisher_id = $request->editor;
             $book->save();
             $book->authors()->attach($request->authors);
             $book->categories()->attach($request->genres);
 
-            //TODO add check isbn already exists.
-            $coverFile = $request->file('cover');
-            $coverFile->move(public_path().'/images/covers/',$request->isbn.'.jpg');
-            
+            if ($request->filled('discount_percentage') && $request->filled('discount_end_date')) {
+        
+                $discount = $book->discount()->updateOrCreate([], [
+                    'percentage' => $request->discount_percentage,
+                    'end_date' => $request->discount_end_date,
+                    'start_date' => now(),
+                ]);
+                $book->discount()->associate($discount);
+
+            }
+
+            $request->merge([
+                'type' => 'cover',
+                'id' => $book->id,
+                'file' => $request->cover
+            ]);
+            $fileController = new FileController();
+            if (isset($request->cover))
+            {
+                $fileController->upload($request);
+            }
+
             DB::commit();
 
-            return redirect()->to(session('previous_url'))->with('success', 'Book added successfully!');
+            return redirect()->route('Admin.Page')->with('success', 'Book added successfully!');
 
             
-            } catch (\Exception $e) {
-                    DB::rollBack();
-                    \Log::error('Error adding book: ', ['message' => $e->getMessage()]);
-                    return redirect()->route('mainpage')
-                        ->with('error', 'An error occurred while adding the book.');
-                };
-        }
+        }catch (\Exception $e) {
+                DB::rollBack();
+                \Log::error('Error adding book: ', ['message' => $e->getMessage()]);
+                return redirect()->route('Admin.Page')
+                    ->with('error', 'An error occurred while adding the book.');
+        };
+    }
 }

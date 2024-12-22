@@ -5,7 +5,7 @@
 @endpush
 
 @section('content')
-<section class="sidebarPage fullHeight withHeader">
+<section class="sidebarPage withHeader">
     @include('partials.sidebar')
     <section class="searchGridWrapper full-width">
         @if (($type === 'Authors' && $authors->isEmpty()) || ($type === 'Books' && $books->isEmpty()) )
