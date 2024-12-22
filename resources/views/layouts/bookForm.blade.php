@@ -26,7 +26,6 @@
 </div>
 @endif
 
-@endif
 <section>
 
     @if (isset($book))
