@@ -122,7 +122,7 @@ class SearchController extends Controller
     
             return response()->json([
                 'books' => $books->items(),
-                'pagination' => (string) $books->links('pagination::bootstrap-4')
+                'pagination' => (string) $books->links('pagination::bootstrap-4'),
 
             ]);
     
@@ -170,6 +170,7 @@ class SearchController extends Controller
 
     public function AdminUserSearch(Request $request) {
         try {
+            $this->authorize('adminSearch',SearchPolicy::class);
             $request->validate([
                 'query' => 'nullable|string|max:255',
                 'usersToInclude' => 'required|string|in:Normal,All,Blocked',  // Acceptable values: Normal, All, Blocked
@@ -178,18 +179,13 @@ class SearchController extends Controller
 
             $query = trim($request->input('query'));
             $usersToInclude = $request->input('usersToInclude');
+            $page = $request->input('page');
             $users = User::searchUsers($query, $usersToInclude,Auth::id());
+            $users = $users->paginate(10,['*'],'page',$page);
 
             return response()->json([
-                'data' => $users->items(),  // Users data for the current page
-                'pagination' => [
-                    'total' => $users->total(), 
-                    'per_page' => $users->perPage(), 
-                    'current_page' => $users->currentPage(), 
-                    'last_page' => $users->lastPage(), 
-                    'next_page_url' => $users->nextPageUrl(), 
-                    'prev_page_url' => $users->previousPageUrl(),
-                ]
+                'users' => $users->items(), 
+                'pagination' => (string) $users->links('pagination::bootstrap-4'),
             ]);
 
         }catch(e){
@@ -198,8 +194,11 @@ class SearchController extends Controller
             return response()->json([
                 'current_page' => 1,
                 'data' => [],
-                'error' => 'Cant open this page.'
-            ]);        }
+                'error' => 'Cant open this page.',
+                'pagination' => [],
+                'users' => [],
+            ]);       
+        }
     }
 
 }
