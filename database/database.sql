@@ -567,7 +567,7 @@ VALUES
 ('Hachette Book Group');
 
 -----------------------------------------
--- Insert sample data for author (20 entries)
+-- Insert sample data for author
 -----------------------------------------
 INSERT INTO author (name, biography, picture)
 VALUES 
@@ -590,7 +590,13 @@ VALUES
 ('H.G. Wells', 'Pioneer of science fiction with works like The War of the Worlds.', '17.jpg'),
 ('Mary Shelley', 'Author of Frankenstein, one of the earliest sci-fi novels.', '18.jpg'),
 ('Arthur Conan Doyle', 'Creator of Sherlock Holmes.', '19.jpg'),
-('J.D. Salinger', 'Author of The Catcher in the Rye.', '20.jpg');
+('J.D. Salinger', 'Author of The Catcher in the Rye.', '20.jpg'),
+('Ray Bradbury', 'Known for Fahrenheit 451.', '21.jpg'),
+('Yann Martel', 'Known for Life of Pi.', '22.jpg'),
+('Aldous Huxley', 'Known for Brave New World', '23.jpg'),
+('Nicholas Sparks', 'Best-selling romance author.', '24.jpg'),
+('Frank Herbert', 'Known for Dune, now adapted to the big screen.', '25.jpg');
+
 
 -----------------------------------------
 -- Insert sample data for country (10 entries)
@@ -613,12 +619,12 @@ VALUES
 -----------------------------------------
 INSERT INTO discount (start_date, end_date, percentage)
 VALUES
-('2024-01-01', '2024-01-31', 10.00),  -- 10% discount in January 2024
-('2024-02-01', '2024-02-14', 15.00),  -- 15% discount for Valentine's Day
-('2024-03-01', '2024-03-31', 20.00),  -- 20% discount in March 2024
-('2024-04-01', '2024-04-30', 25.00),  -- 25% discount in April 2024
-('2024-05-01', '2024-05-15', 5.00),    -- 5% discount for early May 2024
-('2024-12-01', '2024-12-31', 70.00);    -- 5% discount for early May 2024
+('2024-01-01', '2025-01-31', 10),
+('2024-02-01', '2025-02-14', 15),
+('2024-03-01', '2025-03-31', 20),
+('2024-04-01', '2025-04-30', 25),
+('2024-05-01', '2025-05-15', 5),
+('2024-12-01', '2025-12-31', 40);
 
 -----------------------------------------
 -- Insert sample data for book (50 entries)
@@ -787,7 +793,7 @@ VALUES
 (1, 12.99, 4, 21);
 
 -----------------------------------------
--- Insert sample data for review (20 entries)
+-- Insert sample data for review
 -----------------------------------------
 INSERT INTO review (comment, date, rating, book_id, user_id)
 VALUES 
@@ -813,94 +819,68 @@ VALUES
 ('A brilliant work, worth every page.', '2023-11-09 16:18:00+00', 5, 20, 20);
 
 -----------------------------------------
--- Insert sample data for authorship (50 entries)
+-- Insert sample data for authorship
 -----------------------------------------
 INSERT INTO authorship (book_id, author_id)
 VALUES
-(1, 1),
-(1, 2),
-(2, 1),
-(2, 3),
-(3, 4),
-(3, 2),
+(1, 3),
+(2, 2),
+(3, 7),
 (4, 5),
-(4, 1),
-(5, 3),
 (5, 6),
-(6, 7),
-(6, 2),
-(7, 8),
-(7, 4),
-(8, 9),
-(8, 5),
-(9, 10),
-(9, 6),
-(10, 1),
-(10, 11),
-(11, 12),
-(11, 7),
-(12, 2),
-(12, 13),
-(13, 14),
-(13, 3),
-(14, 1),
-(14, 15),
-(15, 16),
-(15, 17),
-(16, 18),
-(16, 19),
+(6, 9),
+(7, 20),
+(8, 2),
+(9, 13),
+(10, 21),
+(11, 2),
+(12, 22),
+(13, 23),
+(14, 3),
+(15, 24),
+(16, 25),
 (17, 20),
-(17, 1),
-(18, 2),
 (18, 10),
-(19, 20),
-(19, 3),
-(20, 20),
+(19, 5),
 (20, 2),
-(21, 20),
 (21, 5),
-(22, 4),
 (22, 6),
 (23, 17),
 (23, 16),
-(24, 16),
-(24, 15),
-(25, 3),
-(25, 1),
-(26, 1),
-(26, 3),
-(27, 3),
+(24, 13),
+(25, 7),
+(26, 5),
+(27, 5),
 (27, 12),
 (28, 6),
-(28, 7),
-(29, 8),
-(29, 2),
+(29, 3),
 (30, 7),
-(30, 8),
 (31, 9),
 (31, 1),
 (32, 4),
-(32, 3),
 (33, 4),
-(33, 6),
 (34, 4),
-(34, 7),
 (35, 5),
-(35, 1),
 (36, 2),
-(36, 6),
 (37, 17),
-(37, 3),
 (38, 18),
-(38, 19),
 (39, 10),
-(39, 1),
 (40, 2),
-(40, 1),
-(41, 2),
-(41, 3),
-(42, 3),
-(42, 4);
+(41, 25),
+(42, 4),
+(43, 1),
+(44, 7),
+(45, 1),
+(46, 5),
+(47, 10),
+(48, 4),
+(49, 5),
+(50, 15),
+(51, 2),
+(52, 2),
+(53, 2),
+(54, 2);
+
 
 
 -----------------------------------------

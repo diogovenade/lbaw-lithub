@@ -47,7 +47,7 @@ class LoginController extends Controller
             }
             $request->session()->regenerate();
             session(['user_id' => $user->id]);
-            return redirect()->intended('/')->with('success', 'You are logged in successfully!');
+            return redirect()->intended('/')->with('success', 'You are logged in!');
         }
  
         return back()->withErrors([
