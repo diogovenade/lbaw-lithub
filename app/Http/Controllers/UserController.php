@@ -24,86 +24,88 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
-            abort(403, 'Unauthorized action.');
-        }
+        try {
+            $this->authorize('showUser',$user);
 
-        $purchaseHistory = $user->orders()->with('orderBooks.book')->get();
-        return view('user.profile', ['user' => $user, 'purchaseHistory' => $purchaseHistory]);
+            $purchaseHistory = $user->orders()->with('orderBooks.book')->get();
+            return view('user.profile', ['user' => $user, 'purchaseHistory' => $purchaseHistory]);
+        }catch (e){
+            return redirect()->route('/')->with(['error'=>'Cant access that profile']);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Int $id)
     {
-        $user = User::findOrFail($id);
+        try{
+            $user = User::findOrFail($id);
 
-        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
-            abort(403, 'Unauthorized action.');
-        }
-
-        $request->validate(
-            [
-                'name' => 'required|string|max:255',
-                'email' => 'required|string|email|max:255',
-                'address' => 'nullable|string|max:255',
-                'new_password' => 'nullable|string|min:8|confirmed',
-                'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            ],
-            [
-                'name.required' => 'Please enter your full name.',
-                'email.required' => 'Your email address is required.',
-                'email.email' => 'Please provide a valid email address.',
-                'new_password.min' => 'The new password must be at least 8 characters long.',
-                'new_password.confirmed' => 'The new password and confirmation password do not match.',
-                'profile_picture.image' => 'The uploaded file must be an image.',
-                'profile_picture.mimes' => 'Only JPEG, PNG, JPG, and GIF formats are allowed for the profile picture.',
-                'profile_picture.max' => 'The profile picture must not exceed 2MB.',
-            ]
-        );
-
-        if ($request->has('remove_profile_picture')) {
-            if ($user->profile_picture && Storage::disk('public')->exists('images/' . $user->profile_picture)) {
-                Storage::disk('public')->delete('images/' . $user->profile_picture);
+            $request->validate(
+                [
+                    'name' => 'required|string|max:255',
+                    'email' => 'required|string|email|max:255',
+                    'address' => 'nullable|string|max:255',
+                    'new_password' => 'nullable|string|min:8|confirmed',
+                    'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                ],
+                [
+                    'name.required' => 'Please enter your full name.',
+                    'email.required' => 'Your email address is required.',
+                    'email.email' => 'Please provide a valid email address.',
+                    'new_password.min' => 'The new password must be at least 8 characters long.',
+                    'new_password.confirmed' => 'The new password and confirmation password do not match.',
+                    'profile_picture.image' => 'The uploaded file must be an image.',
+                    'profile_picture.mimes' => 'Only JPEG, PNG, JPG, and GIF formats are allowed for the profile picture.',
+                    'profile_picture.max' => 'The profile picture must not exceed 2MB.',
+                ]
+            );
+            $this->authorize('updateProfile',$id);
+            if ($request->has('remove_profile_picture')) {
+                if ($user->profile_picture && Storage::disk('public')->exists('images/' . $user->profile_picture)) {
+                    Storage::disk('public')->delete('images/' . $user->profile_picture);
+                }
+                $user->profile_picture = null;
+            } elseif ($request->hasFile('profile_picture')) {
+                $file = $request->file('profile_picture');
+                $filename = 'profile_' . $user->id . '.' . $file->getClientOriginalExtension();
+                $path = $file->storeAs('images/', $filename, 'public');
+                $user->profile_picture = $filename;
             }
-            $user->profile_picture = null;
-        } elseif ($request->hasFile('profile_picture')) {
-            $file = $request->file('profile_picture');
-            $filename = 'profile_' . $user->id . '.' . $file->getClientOriginalExtension();
-            $path = $file->storeAs('images/', $filename, 'public');
-            $user->profile_picture = $filename;
+
+            
+
+            $user->name = $request->input('name');
+            $user->email = $request->input('email');
+            $user->address = $request->input('address');
+
+            if ($request->filled('new_password')) {
+                $user->password = bcrypt($request->input('new_password'));
+            }
+
+            $user->save();
+
+            return redirect()->route('user.profile', $user->id)->with('success', 'Profile updated successfully.');
+        }catch (e){
+            \Log::alert("Error in updating user info :info",['info'=>e->getMessage()]);
+            if (!isset($user->id)){
+                return redirect()->route('/')->with('error','Could not update user information.');
+            }
+            return redirect()->route('user.profile', $user->id)->with('error','Could not update user information.');
         }
-
-        
-
-        $user->name = $request->input('name');
-        $user->email = $request->input('email');
-        $user->address = $request->input('address');
-
-        if ($request->filled('new_password')) {
-            $user->password = bcrypt($request->input('new_password'));
-        }
-
-        $user->save();
-
-        return redirect()->route('user.profile', $user->id)->with('success', 'Profile updated successfully.');
     }
 
     public function showAdmin()
     {
-        $this->authorize('showAdmin',Auth::user());
-        if (!Auth::check())
-        {
-            return redirect('/login');
-        }
-        else
-        {
-            if (!Auth::user()->is_admin)
-            {
-                return redirect('/');
-            }
+        try{
+            $this->authorize('showAdmin',Auth::user());
             return view('user.admin');   
+        }catch(e){
+            if (Auth::user()){
+                return redirect('/login')->with('error','You need to login to access that page.');;
+            }
+            abort(403);
         }
     }
 
@@ -135,31 +137,39 @@ class UserController extends Controller
 
     public function deleteUser(Request $request, $id)
     {
-        $user = User::findOrFail($id);
+        try {
+            DB::beginTransaction();
+            $this->authorize('deleteUser',$id);
+            $user = User::findOrFail($id);
+        
+            $user->reviews()->update(['user_id' => null]);
 
-        if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
-            abort(403, 'Unauthorized action.');
-        }
-    
-        $user->reviews()->update(['user_id' => null]);
+            $user->orders()->whereNotIn('status', ['Delivered', 'Cancelled'])->update([
+                'status' => 'Cancelled',
+                'user_id' => null
+            ]);
 
-        $user->orders()->whereNotIn('status', ['Delivered', 'Cancelled'])->update([
-            'status' => 'Cancelled',
-            'user_id' => null
-        ]);
-    
-
-        $user->delete();
-    
-        if (Auth::user()->is_admin) {
-            return redirect()->back()->with('success', 'User has been deleted.');
-        } else {
-            return redirect('/')->with('success', 'Your account has been deleted.');
+            $user->delete();
+            DB::commit();
+            if (Auth::user()->is_admin) {
+                return redirect()->back()->with('success', 'User has been deleted.');
+            } else {
+                return redirect('/')->with('success', 'Your account has been deleted.');
+            }
+        }catch(e) {
+            DB::rollback();
+            if (Auth::id() !== $user->id && !Auth::user()->is_admin) {
+                abort(403);
+            }
+            return redirect()->route('mainpage')->with('error', 'Could not delete account.');
+        
         }
     }
 
     public function toggleBlock(Request $request) {
         try {
+            DB::beginTransaction();
+
             $request->validate([
                 'user_id' => 'required|exists:users,id',
                 ]);
@@ -167,11 +177,13 @@ class UserController extends Controller
             $user = User::find($request->user_id);
             $user->is_blocked = !$user->is_blocked;
             $user->save();
+            DB::commit();
             return redirect()->route('Admin.Page')->with('success', 'User toggled block successfully');
         } catch(e) {
+            DB::rollback();
             \Log::error("Error blocking user:");
             \Log::error(e->getMessage());
-            return redirect()->route('Admin.Page')->with('failure', 'Error blocking or unblocking user');
+            return redirect()->route('Admin.Page')->with('error', 'Error blocking or unblocking user');
         }
     }
 
@@ -181,7 +193,7 @@ class UserController extends Controller
             $request->validate([
                 'user_id' => 'required|exists:users,id',
                 ]);
-            $this->authorize('banUser',Auth::user(), $request->user_id);
+            $this->authorize('deleteUser', $request->user_id);
             $user = User::find($request->user_id);
             $filecontroller = new FileController;
             $request2 = new Request();
@@ -200,7 +212,7 @@ class UserController extends Controller
             DB::rollback();
             \Log::error("Error banning user:");
             \Log::error(e->getMessage());
-            return redirect()->route('Admin.Page')->with('failure', 'Error baning or unblocking user');
+            return redirect()->route('Admin.Page')->with('error', 'Error baning or unblocking user');
         }
     }
 
@@ -210,6 +222,7 @@ class UserController extends Controller
                 'user_id' => 'required|exists:users,id',
                 ]);
             $this->authorize('toggleAdmin', $request->user_id);
+            DB::beginTransaction();
             $user = User::find($request->user_id);
             $user->is_admin = !$user->is_admin;
             $user->save();
@@ -217,9 +230,11 @@ class UserController extends Controller
             if (!$user->is_admin){
                 $message = "{$user->name} is no longer admin";
             }
+            DB::commit();
             return redirect()->route('Admin.Page')->with('success', $message);
         } catch (e) {
-            return redirect()->route('Admin.Page')->with('failure', 'Error toggling admin status');
+            DB::rollback();
+            return redirect()->route('Admin.Page')->with('error', 'Error toggling admin status');
         }
     }
 }

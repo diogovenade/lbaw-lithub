@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Review;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ReviewController extends Controller
 {
@@ -51,6 +52,7 @@ class ReviewController extends Controller
     public function update(Request $request, Review $review)
     {
         try{
+            DB::beginTransaction();
             $request->validate([
                 'comment' => 'nullable|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',
@@ -59,11 +61,15 @@ class ReviewController extends Controller
                 'comment.max' => 'The comment cannot exceed 1000 characters.',
                 'rating.required' => 'Please provide a rating for the book.',
             ]);
-
+            $review->comment = $request->comment;
+            $review->rating = $request->rating;
+            $review->update();
+            DB::commit();
             $this->authorize('updateReview',$review);                
             return redirect()->back()->with('success', 'Review updated successfully!');
 
         }catch(e){
+            DB::rollback();
             return redirect()->back()->with('error', 'Could not update this review.');
         }
     }

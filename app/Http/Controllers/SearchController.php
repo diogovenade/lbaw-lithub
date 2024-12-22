@@ -15,66 +15,88 @@ use Illuminate\Support\Facades\Auth;
 class SearchController extends Controller
 {
     public function search(Request $request) {
-        $query = trim($request->input('q'));
-        $type = $request->input('searchType');
-        $orderBy = $request->input('orderBy', '');
+        try{
+            $query = trim($request->input('q'));
+            if ($query === '') {
+                return redirect('/');
+            }
+            $type = $request->input('searchType');
+            $orderBy = $request->input('orderBy', '');
+            
+            $genresInput = $request->input('genres', []);
+            $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
         
-        $genresInput = $request->input('genres', []);
-        $genres = is_string($genresInput) ? explode(',', $genresInput) : $genresInput;
-    
-        $languagesInput = $request->input('languages', []);
-        $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
+            $languagesInput = $request->input('languages', []);
+            $languages = is_string($languagesInput) ? explode(',', $languagesInput) : $languagesInput;
+            
+            $minPrice = $request->input('min_price');
+            $maxPrice = $request->input('max_price');
         
-        $minPrice = $request->input('min_price');
-        $maxPrice = $request->input('max_price');
-    
-        $startDate = $request->input('start_date');
-        $endDate = $request->input('end_date');
-        
-        if ($query === '') {
-            return redirect('/');
-        }
-        
-        if ($type === 'Books') {
-            $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
+            $startDate = $request->input('start_date');
+            $endDate = $request->input('end_date');
 
-            return view('pages.searchPage', [
-                'books' => $books,
-                'type' => 'Books',
-                'query' => $query,
-                'orderBy' => $orderBy
-            ]);
-        } elseif ($type === 'Authors') {
-            $authors = Author::searchAuthors($query);
+            
+            if ($type === 'Books') {
+                $books = Book::searchBooks($query, $orderBy, $genres, $languages, $minPrice, $maxPrice, $startDate, $endDate);
 
-            return view('pages.searchPage', [
-                'authors' => $authors,
-                'type' => 'Authors',
-                'query' => $query,
-                'orderBy' => $orderBy
-            ]);
-        } else {
+                return view('pages.searchPage', [
+                    'books' => $books,
+                    'type' => 'Books',
+                    'query' => $query,
+                    'orderBy' => $orderBy
+                ]);
+            } elseif ($type === 'Authors') {
+                $authors = Author::searchAuthors($query);
+
+                return view('pages.searchPage', [
+                    'authors' => $authors,
+                    'type' => 'Authors',
+                    'query' => $query,
+                    'orderBy' => $orderBy
+                ]);
+            } else {
+                return redirect('/');
+            }
+        }catch(e){
             return redirect('/');
         }
     }
 
     
     public function searchUsers(Request $request) {
-        $query  = trim($request->input('query'));
-        if (!Auth::check() || !Auth::user()->is_admin)
-        {
-            return redirect('/');
+        try{
+            $this->authorize('adminSearch');
+            $request->validate([
+                'query' => 'required|string',
+            ]);
+            $query  = trim($request->input('query'));
+            $users = User::searchUsers($query);
+            return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
+        }catch(e){
+            return redirect()->back()->with('error', 'Cant open this page.');
         }
-        $users = User::searchUsers($query);
-        return view('pages.searchUsersPage', ['users' => $users,'query'=>$query]);
     }
 
     public function adminAuthorSearch(Request $request)
     {
-        $this->authorize('adminSearch', SearchPolicy::class);
-        $q = $request->input('adminQuery');
-        $authors = Author::searchAuthors($q);
-        return response()->json($authors);
+
+        try{
+            $this->authorize('adminSearch', SearchPolicy::class);
+            $request->validate([
+                'adminQuery' => 'required|string',
+            ]);
+            $q = $request->input('adminQuery');
+            $authors = Author::searchAuthors($q);
+            \Log::alert($authors);
+            return response()->json($authors);
+            
+        }catch(e){
+            return response()->json([
+                'current_page' => -1,
+                'data' => [],
+                'error' => 'Cant open this page.'
+            ]);
+        }
     }
 
     public function adminBookSearch(Request $request)
@@ -92,7 +114,11 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             \Log::error('Error in adminBookSearch: ' . $e->getMessage());
     
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'current_page' => -1,
+                'data' => [],
+                'error' => 'Cant open this page.'
+            ]);        
         }
     }
 
@@ -109,7 +135,11 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             \Log::error('Error in adminBookList: ' . $e->getMessage());
     
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'current_page' => -1,
+                'data' => [],
+                'error' => 'Cant open this page.'
+            ]);
         }
     }
 
@@ -134,8 +164,11 @@ class SearchController extends Controller
     
         } catch (\Exception $e) {
             \Log::error('Error in SearchController adminOrderList: ' . $e->getMessage());
-            return response()->json(['error' => 'Something went wrong'], 500);
-        }
+            return response()->json([
+                'current_page' => -1,
+                'data' => [],
+                'error' => 'Cant open this page.'
+            ]);        }
     }
 
     public function AdminUserSearch(Request $request) {
@@ -165,8 +198,11 @@ class SearchController extends Controller
         }catch(e){
 
             \Log::alert(e->getMessage());
-            return response()->json([]);
-        }
+            return response()->json([
+                'current_page' => -1,
+                'data' => [],
+                'error' => 'Cant open this page.'
+            ]);        }
     }
 
 }

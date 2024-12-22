@@ -9,6 +9,11 @@ use App\Models\Book;
 
 class UserPolicy
 {
+    public function show(User $curruser,User $user): bool
+    {
+        return $user->id === $curruser->id;
+    }
+
 
     public function showAdmin(User $user): bool
     {
@@ -55,6 +60,14 @@ class UserPolicy
     public function toggleAdmin(User $admin, Int $id): bool{
         $user = User::find($id);
         return $admin->is_admin && isset($user) && $admin->id !== $id;
+    }
+
+    public function updateProfile(User $user, Int $id): bool{
+        return $id === $user->id;
+    }
+
+    public function delete(User $user, Int $id) {
+        return $user->is_admin || $id === $user->id;
     }
 
 }

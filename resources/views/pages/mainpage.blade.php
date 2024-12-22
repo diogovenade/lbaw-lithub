@@ -17,7 +17,11 @@
             @endforeach
         </div>
     @endif
-
+    @if(session('error'))
+        <div class="alert alert-error">
+            {{ session('error') }}
+        </div>
+    @endif
 <section class="mainPage withHeader">
     
     <div class="wrapperBookGrid">

@@ -35,11 +35,14 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerPolicies();
-        Gate::define('adminSearch', [SearchPolicy::class, 'showAdmin']);
+        Gate::define('adminSearch', [SearchPolicy::class, 'adminSearch']);
         Gate::define('list', [OrderPolicy::class, 'list']);
         Gate::define('adminOrderSearch', [OrderPolicy::class, 'showAdmin']);
         Gate::define('CancelOrder', [OrderPolicy::class, 'cancel']);
         Gate::define('toggleAdmin',[UserPolicy::class,'toggleAdmin']);
+        Gate::define('showUser',[UserPolicy::class,'show']);
+        Gate::define('updateProfile',[UserPolicy::class,'updateProfile']);
+        Gate::define('deleteUser',[UserPolicy::class,'delete']);
         Gate::define('alter',[CategoryPolicy::class,'alter']);
         Gate::define('addAuthor',[AuthorPolicy::class,'create']);
         Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
@@ -50,6 +53,7 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('storeReview',[ReviewPolicy::class,'store']);
         Gate::define('removeReview',[ReviewPolicy::class,'delete']);
         Gate::define('updateReview',[ReviewPolicy::class,'update']);
+
 
 
 
