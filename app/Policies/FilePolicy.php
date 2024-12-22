@@ -16,7 +16,7 @@ class FilePolicy
         //
     }
 
-    public function upload(User $user, String $type, $id) {
+    public function upload(User $user, String $type, Int $id) {
 
         if ($type === 'cover'){
             return $user->is_admin;
@@ -25,7 +25,18 @@ class FilePolicy
         }else if ( $type === 'profile'){
             return (int) $id === $user->id;
         }
-        
+        return false;
+    }
+
+    public function remove(User $user, String $type, Int $id) {
+
+        if ($type === 'cover'){
+            return $user->is_admin;
+        }else if( $type === 'author'){
+            return $user->is_admin;
+        }else if ( $type === 'profile'){
+            return ((int) $id === $user->id) ||  ($user->is_admin);
+        }
         return false;
     }
 }

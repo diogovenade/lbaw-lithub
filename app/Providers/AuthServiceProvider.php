@@ -28,7 +28,8 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         Order::class => OrderPolicy::class,
-        Author::class => AuthorPolicy::class
+        Author::class => AuthorPolicy::class,
+        User::class => UserPolicy::class,
     ];
 
     /**
@@ -42,15 +43,17 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('adminOrderSearch', [OrderPolicy::class, 'showAdmin']);
         Gate::define('CancelOrder', [OrderPolicy::class, 'cancel']);
         Gate::define('toggleAdmin',[UserPolicy::class,'toggleAdmin']);
+        Gate::define('blockUser',[UserPolicy::class,'toggleBlock']);
+        Gate::define('deleteUser',[UserPolicy::class,'banUser']);
         Gate::define('showUser',[UserPolicy::class,'show']);
         Gate::define('updateProfile',[UserPolicy::class,'updateProfile']);
-        Gate::define('deleteUser',[UserPolicy::class,'delete']);
         Gate::define('alter',[CategoryPolicy::class,'alter']);
         Gate::define('addAuthor',[AuthorPolicy::class,'create']);
         Gate::define('editAuthor',[AuthorPolicy::class,'edit']);
         Gate::define('showCartItem',[CartItemPolicy::class,'show']);
         Gate::define('manageCartItem',[CartItemPolicy::class,'manage']);
         Gate::define('uploadImage',[FilePolicy::class,'upload']);
+        Gate::define('removeImage',[FilePolicy::class,'remove']);
         Gate::define('editBook',[BookPolicy::class,'editBook']);
         Gate::define('storeReview',[ReviewPolicy::class,'store']);
         Gate::define('removeReview',[ReviewPolicy::class,'delete']);

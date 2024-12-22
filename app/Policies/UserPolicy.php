@@ -54,7 +54,11 @@ class UserPolicy
 
     public function banUser(User $admin, $id): bool{
         $user = User::find($id);
-        return $admin->is_admin && isset($user) && $admin->id !== $id;
+
+        if ($user === null) {
+            return false;  // User doesn't exist
+        }
+        return $admin->is_admin || $admin->id === $id;
     }
 
     public function toggleAdmin(User $admin, Int $id): bool{
@@ -64,10 +68,6 @@ class UserPolicy
 
     public function updateProfile(User $user, Int $id): bool{
         return $id === $user->id;
-    }
-
-    public function delete(User $user, Int $id) {
-        return $user->is_admin || $id === $user->id;
     }
 
 }

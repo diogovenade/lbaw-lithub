@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\EnumHelper;
 use Illuminate\Support\Facades\DB;
-
+use App\Events\userTypeChanged;
 
 
 class UserController extends Controller
@@ -150,7 +150,9 @@ class UserController extends Controller
             ]);
 
             $user->delete();
+
             DB::commit();
+
             if (Auth::user()->is_admin) {
                 return redirect()->back()->with('success', 'User has been deleted.');
             } else {
@@ -173,16 +175,18 @@ class UserController extends Controller
             $request->validate([
                 'user_id' => 'required|exists:users,id',
                 ]);
-            $this->authorize('blockUser',Auth::user(), $request->id);
+            $this->authorize('blockUser',Auth::user(), $request->user_id);
             $user = User::find($request->user_id);
             $user->is_blocked = !$user->is_blocked;
             $user->save();
             DB::commit();
+
+            event(new userTypeChanged($user));
             return redirect()->route('Admin.Page')->with('success', 'User toggled block successfully');
         } catch(e) {
             DB::rollback();
             \Log::error("Error blocking user:");
-            \Log::error(e->getMessage());
+            \Log::error($e->getMessage());
             return redirect()->route('Admin.Page')->with('error', 'Error blocking or unblocking user');
         }
     }
@@ -190,28 +194,34 @@ class UserController extends Controller
     public function ban(Request $request) {
         try {
             DB::beginTransaction();
+
             $request->validate([
                 'user_id' => 'required|exists:users,id',
                 ]);
-            $this->authorize('deleteUser', $request->user_id);
             $user = User::find($request->user_id);
+
             $filecontroller = new FileController;
+
             $request2 = new Request();
             $request2->merge([
                 'type' => 'profile',
                 'id' => $request->user_id,
             ]);
-            $filecontroller->remove($request2);
-            $this->deleteUser($request,$request->user_id);
-            
 
+            $filecontroller->remove($request2);
+            \Log::debug("QQQQQQQQQQQQQQQQQQQQQQQQQQQQ");
+
+            $this->deleteUser($request,$request->user_id);
+            \Log::debug("PPPPPPPPPPPPPPPPPPPPP");
+
+            event(new userTypeChanged($user));
             DB::commit();
             return redirect()->route('Admin.Page')->with('success', 'User banned block successfully');
 
         } catch (e) {
             DB::rollback();
             \Log::error("Error banning user:");
-            \Log::error(e->getMessage());
+            \Log::error($e->getMessage());
             return redirect()->route('Admin.Page')->with('error', 'Error baning or unblocking user');
         }
     }
@@ -230,6 +240,7 @@ class UserController extends Controller
             if (!$user->is_admin){
                 $message = "{$user->name} is no longer admin";
             }
+            event(new userTypeChanged($user));
             DB::commit();
             return redirect()->route('Admin.Page')->with('success', $message);
         } catch (e) {

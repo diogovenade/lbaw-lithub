@@ -130,7 +130,9 @@ class FileController extends Controller
             ]);
             $id = $request->id;
             $type = $request->type;
-            $this->authorize('uploadImage',[$type,$id]);
+
+            $this->authorize('removeImage',[$type,$id]);
+
             if ($type === 'profile') {
                 $user = User::find($id);
                 if ($user->profile_picture && Storage::disk(self::$diskName)->exists($type . '/' . $user->profile_picture)) {
@@ -152,10 +154,9 @@ class FileController extends Controller
                     Storage::disk(self::$diskName)->delete($type . '/' . $book->cover);
                 }
             }
-        
             return redirect()->back()->with('message','image removed successfully');
         } catch (e){
-            \Log::error("Error removing file :message", ['message' => e->getMessage()]);
+            \Log::error("Error removing file :message", ['message' => $e->getMessage()]);
             return redirect()->back()->with('image_error','error removing image');
         }
     }
