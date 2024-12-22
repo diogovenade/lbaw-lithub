@@ -352,6 +352,12 @@ input#adminSearchbar {
     align-items: center;
 }
 
+#aboutIMG {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 #guestHeader a, #userHeader a {
   margin: 0 1em;
 }
