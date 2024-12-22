@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const genresSelect = document.getElementById('genresSelect');
     let selectedGenresIds = [];
 
-    // Make AJAX request
+    // Make AJAX request for authors
     function searchAuthors(authorName) {
         selectedAuthorsIds  = getSelectedAuthors();
         let selectedString = selectedAuthorsIds.join(',');
@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Make AJAX request for genres
     function searchGenres(genre) {
         selectedGenresIds  = getSelectedGenres();
         let selectedString = selectedGenresIds.join(',');

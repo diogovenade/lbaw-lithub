@@ -38,6 +38,7 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerPolicies();
+        //For a given authorize() get this controller abd call function X 
         Gate::define('adminSearch', [SearchPolicy::class, 'adminSearch']);
         Gate::define('list', [OrderPolicy::class, 'list']);
         Gate::define('adminOrderSearch', [OrderPolicy::class, 'showAdmin']);

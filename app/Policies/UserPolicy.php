@@ -47,11 +47,13 @@ class UserPolicy
         return Book::where('id', $id)->exists();
     }
 
+    //Only admin can give/take blocked status and never to themselves
     public function blockUser(User $admin, $id): bool{
         $user = User::find($id);
         return $admin->is_admin && isset($user) && $admin->id !== $id;
     }
 
+    //Only admin can erase others account but everyone can erase their own acconut
     public function banUser(User $admin, $id): bool{
         $user = User::find($id);
 
@@ -61,6 +63,7 @@ class UserPolicy
         return $admin->is_admin || $admin->id === $id;
     }
 
+    //Only admin can give/take admin status and never to themselves
     public function toggleAdmin(User $admin, Int $id): bool{
         $user = User::find($id);
         return $admin->is_admin && isset($user) && $admin->id !== $id;

@@ -61,11 +61,11 @@ class ReviewController extends Controller
                 'comment.max' => 'The comment cannot exceed 1000 characters.',
                 'rating.required' => 'Please provide a rating for the book.',
             ]);
+            $this->authorize('updateReview',$review);                
             $review->comment = $request->comment;
             $review->rating = $request->rating;
             $review->update();
             DB::commit();
-            $this->authorize('updateReview',$review);                
             return redirect()->back()->with('success', 'Review updated successfully!');
 
         }catch(e){

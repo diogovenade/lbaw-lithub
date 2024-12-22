@@ -7,7 +7,8 @@
     const BookcsrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     handleBookSearch();
-
+    
+    //Add form submition Event Listener
     bookForm.addEventListener('submit',function(e) {
         e.preventDefault();
 
@@ -47,7 +48,7 @@
         });
     }
 
-
+    //Get book search Results
     async function fetchBooks(query, booksToInclude, page=1){
         const data = new FormData();
         
@@ -67,6 +68,7 @@
             return response.json();
         }
 
+    //Get authors search Results
     async function fetchAuthors(query, page=1){
         if (query.length === 0){
             query = ' ';
@@ -85,7 +87,7 @@
             return response.json();
     }
 
-
+    //Writo the Authors to DOM
     function writeAuthors(authors) {
         bookResultsContainer.innerHTML = '';
         if (!authors || authors.length === 0) {
@@ -113,6 +115,8 @@
             bookResultsContainer.appendChild(link);
         });
     }
+
+    //Writo the Books to DOM
     function writeBooks(books) {
         bookResultsContainer.innerHTML = ''; 
         if (!books || books.length === 0) {
@@ -145,6 +149,7 @@
         });
     }
 
+    //Update Pagination Links
     function handleBookPagination() {
         document.querySelectorAll('#bookPaginationContainer .page-link').forEach(link => {
             link.addEventListener('click', function(event) {
@@ -160,6 +165,7 @@
         });
     }
 
+    //Update Pagination Links
     function handleAuthorPagination() {
         document.querySelectorAll('#bookPaginationContainer .page-link').forEach(link => {
             link.addEventListener('click', function(event) {
