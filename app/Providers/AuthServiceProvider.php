@@ -13,6 +13,8 @@ use App\Policies\FilePolicy;
 use App\Policies\BookPolicy;
 use App\Policies\ReviewPolicy;
 use App\Policies\CartItemPolicy;
+use App\Policies\WishListPolicy;
+
 
 
 
@@ -53,6 +55,10 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('storeReview',[ReviewPolicy::class,'store']);
         Gate::define('removeReview',[ReviewPolicy::class,'delete']);
         Gate::define('updateReview',[ReviewPolicy::class,'update']);
+        Gate::define('viewWishlist',[WishListPolicy::class,'view']);
+        Gate::define('manageWishList',[WishListPolicy::class,'add']);
+
+
 
 
 

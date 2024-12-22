@@ -87,7 +87,6 @@ function handleRemoveReview(){
 
             let confirmBan;
             confirmBan = confirm("Are you sure you want to delete this review?");
-            console.log(button)
             if (confirmBan) {
                 const removeReviewForm = button.closest('.remove-user-form');
                 removeReviewForm.submit();

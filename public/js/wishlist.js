@@ -6,10 +6,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const contextElement = this.closest('[data-context]');
             const context = contextElement ? contextElement.dataset.context : null;
 
-            console.log(context);
-            console.log(this.dataset.bookId);
-            console.log(action);
-
             fetch(`/wishlist/${action}/${bookId}`, {
                 method: 'POST',
                 headers: {
@@ -32,6 +28,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         this.querySelector('i').classList.remove('fa-regular');
                         this.querySelector('i').classList.add('fa-solid');
                     }
+                }else{
+                    alert("wishlist didn't respond")
                 }
             })
             .catch(error => console.error('Error:', error));

@@ -11,45 +11,58 @@ use Illuminate\Support\Facades\Auth;
 class WishlistController extends Controller
 {
     public function view() {
-        $user = Auth::user();
+        try{
+            $this->authorize('viewWishlist');
+            $user = Auth::user();
 
-        if (!$user) {
-            abort(403, 'Unauthorized action.');
+            $wishlist = Wishlist::where('user_id', Auth::id())->with('book')->get()->sortByDesc(function ($item) {
+                return $item->book->stock;
+            });
+
+            return view('pages.wishlist', compact('wishlist', 'user'));
+        } catch (e){
+            if ($user->is_admin) {
+                abort(403);
+            }
+            return redirect('/')->with('error','Cant open wish list');
         }
-
-        $wishlist = Wishlist::where('user_id', Auth::id())->with('book')->get()->sortByDesc(function ($item) {
-            return $item->book->stock;
-        });
-
-        return view('pages.wishlist', compact('wishlist', 'user'));
     }
 
     public function add($bookId) {
-        $userId = Auth::id();
-        $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $bookId)->first();
-        if (!$inWishlist) {
-            Wishlist::create([
-                'user_id' => $userId,
-                'book_id' => $bookId
-            ]);
+        try{
+            $this->authorize('manageWishList',$bookId);
+            $userId = Auth::id();
+            $inWishlist = Wishlist::where('user_id', $userId)->where('book_id', $bookId)->first();
+            if (!$inWishlist) {
+                Wishlist::create([
+                    'user_id' => $userId,
+                    'book_id' => $bookId
+                ]);
+            }
+            return response()->json(['success' => true]);
+        } catch(e){
+            return response()->json(['success' => false]);
         }
-
-        return response()->json(['success' => true]);
     }
 
     public function remove($bookId)
     {
-        $userId = Auth::id();
-        
-        $inWishlist = Wishlist::where('user_id', $userId)
-                            ->where('book_id', $bookId)
-                            ->first();
+        try{
+            $this->authorize('manageWishList',$bookId);
+            $userId = Auth::id();
+            
+            $inWishlist = Wishlist::where('user_id', $userId)
+                                ->where('book_id', $bookId)
+                                ->first();
 
-        if ($inWishlist) {
-            $inWishlist->delete();
+            if ($inWishlist) {
+                $inWishlist->delete();
+            }
+
+            return response()->json(['success' => true]);
+        } catch(e){
+            return response()->json(['success' => false]);
         }
-
-        return response()->json(['success' => true]);
     }
 
 }
