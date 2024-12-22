@@ -48,6 +48,9 @@ class CartItemController extends Controller
         ]);
         $this->authorize('manageCartItem');
         $book = Book::findOrFail($request->book_id);
+        if (!$book->is_sold){
+            return response()->json(['success' => false, 'message' => 'Book is no longer being sold']);
+        }
     
         if ($book->stock <= 0) {
             return response()->json(['success' => false, 'message' => 'Book must have stock greater than 0 to be added to cart']);

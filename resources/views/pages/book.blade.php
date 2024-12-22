@@ -27,6 +27,12 @@
         </div>
     @endif
 
+    @if (session('error'))
+    <div class="alert alert-error">
+        <p>{{ session('error') }}</p>
+    </div>
+@endif
+
 <article id="bookdetails">
     <div class="top-section">
         <div class="top-left">

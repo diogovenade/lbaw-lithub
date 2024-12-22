@@ -1,12 +1,24 @@
 @extends('layouts.app')
 
 @section('content')
+@if(session('error'))
+    <div class="alert alert-error">
+        {{ session('error') }}
+    </div>
+@endif
+@if (session('success'))
+<div class="alert alert-success">
+    <p>{{ session('success') }}</p>
+</div>
+@endif
+
+
 <div class="wrapperOrderGrid fullHeight">
+    <a class="button margin-2" href="{{ route('Admin.Page') }}">Return</a>
     @if ($orders->isEmpty())
         @include('partials.searchNotFound', ['message'=>$desiredUser->name . ' has no Active Orders'])
     @else
         <h3 class="align-text-center">Current Orders for: {{$desiredUser->name}} </h3>
-        <a class="button mrgLeft2" href="{{ route('Admin.Page') }}">Return</a>
         <section>
             @foreach ($orders as $order)
             <form method='POST' action="{{route('order.active.update')}}" class="margin-btm-7">

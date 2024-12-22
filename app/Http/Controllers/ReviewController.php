@@ -4,46 +4,53 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Review;
+use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends Controller
 {
     public function store(Request $request)
     {
-        $request->validate([
-            'book_id' => 'required|exists:book,id',
-            'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'nullable|string|max:1000',
-        ], [
-            'comment.string' => 'The comment must be a valid text string.',
-            'comment.max' => 'The comment cannot exceed 1000 characters.',
-        ]);
-
-        Review::create([
-            'book_id' => $request->book_id,
-            'user_id' => Auth::id(),
-            'rating' => $request->rating,
-            'comment' => $request->comment,
-            'date' => now(),
-        ]);
-
-        return redirect()->back()->with('success', 'Review submitted successfully!');
+        try{
+            $request->validate([
+                'book_id' => 'required|exists:book,id',
+                'rating' => 'required|integer|min:1|max:5',
+                'comment' => 'nullable|string|max:1000',
+            ], [
+                'comment.string' => 'The comment must be a valid text string.',
+                'comment.max' => 'The comment cannot exceed 1000 characters.',
+            ]);
+            $book = Book::find($request->book_id);
+            $this->authorize('storeReview',$book);
+            Review::create([
+                'book_id' => $request->book_id,
+                'user_id' => Auth::id(),
+                'rating' => $request->rating,
+                'comment' => $request->comment,
+                'date' => now(),
+            ]);
+            return redirect()->back()->with('success', 'Review submitted successfully!');
+        } catch(e){
+            return redirect()->back()->with('error', 'Could nor submin review');
+        }
     }
 
     public function delete(Review $review)
     {
-
-        if (Auth::id() === $review->user_id || Auth::user()->is_admin) {
-            $review->delete();
-            return redirect()->back()->with('success', 'Review deleted successfully!');
+        try {
+            $this->authorize('removeReview',$review);
+            if (Auth::id() === $review->user_id || Auth::user()->is_admin) {
+                $review->delete();
+                return redirect()->back()->with('success', 'Review deleted successfully!');
+            }
+        }catch (e){
+            return redirect()->back()->with('error', 'You are not authorized to delete this review.');
         }
-
-        return redirect()->back()->with('error', 'You are not authorized to delete this review.');
     }
 
     public function update(Request $request, Review $review)
     {
-        if (Auth::id() === $review->user_id) {
+        try{
             $request->validate([
                 'comment' => 'nullable|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',
@@ -53,9 +60,11 @@ class ReviewController extends Controller
                 'rating.required' => 'Please provide a rating for the book.',
             ]);
 
+            $this->authorize('updateReview',$review);                
             return redirect()->back()->with('success', 'Review updated successfully!');
-        }
 
-        return redirect()->back()->with('error', 'You are not authorized to update this review.');
+        }catch(e){
+            return redirect()->back()->with('error', 'Could not update this review.');
+        }
     }
 }

@@ -11,6 +11,7 @@ use App\Policies\CategoryPolicy;
 use App\Policies\AuthorPolicy;
 use App\Policies\FilePolicy;
 use App\Policies\BookPolicy;
+use App\Policies\ReviewPolicy;
 use App\Policies\CartItemPolicy;
 
 
@@ -34,8 +35,10 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerPolicies();
-        Gate::define('adminSearch', [SearchPolicy::class, 'adminSearch']);
+        Gate::define('adminSearch', [SearchPolicy::class, 'showAdmin']);
         Gate::define('list', [OrderPolicy::class, 'list']);
+        Gate::define('adminOrderSearch', [OrderPolicy::class, 'showAdmin']);
+        Gate::define('CancelOrder', [OrderPolicy::class, 'cancel']);
         Gate::define('toggleAdmin',[UserPolicy::class,'toggleAdmin']);
         Gate::define('alter',[CategoryPolicy::class,'alter']);
         Gate::define('addAuthor',[AuthorPolicy::class,'create']);
@@ -44,6 +47,11 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('manageCartItem',[CartItemPolicy::class,'manage']);
         Gate::define('uploadImage',[FilePolicy::class,'upload']);
         Gate::define('editBook',[BookPolicy::class,'editBook']);
+        Gate::define('storeReview',[ReviewPolicy::class,'store']);
+        Gate::define('removeReview',[ReviewPolicy::class,'delete']);
+        Gate::define('updateReview',[ReviewPolicy::class,'update']);
+
+
 
 
     }

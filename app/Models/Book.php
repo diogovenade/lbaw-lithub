@@ -107,7 +107,7 @@ class Book extends Model
         $startDate = null, 
         $endDate = null
     ) {
-        $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?)", [trim($query)]);
+        $booksQuery = Book::whereRaw("tsvector @@ plainto_tsquery('english', ?) and is_sold", [trim($query)]);
     
         // Check for the apply_filters flag
         $applyFilters = request()->input('apply_filters', false);

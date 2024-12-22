@@ -749,6 +749,10 @@ article.bookCard:hover {
   margin-left: 2em;
 }
 
+.margin-2{
+  margin: 2em;
+}
+
 .wishlist-heart.filled-heart .fa-heart {
   color: red;
 }

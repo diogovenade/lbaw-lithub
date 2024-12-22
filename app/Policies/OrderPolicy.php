@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Models\Order;
 
 
 class OrderPolicy
@@ -32,6 +33,11 @@ class OrderPolicy
     public function updateActive(User $user)
     {
         return $user->is_admin;
+    }
+
+    public function cancel(User $user, Order $order)
+    {
+        return $order->user->id === $user->id || $user->is_admin;
     }
 
 }

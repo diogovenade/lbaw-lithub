@@ -27,33 +27,35 @@ class OrderController extends Controller
     }
 
     public function cancel(Request $request, Order $order) {
-        if (Auth::id() !== $order->user_id) {
-            abort(403);
+        try {
+            $this->authorize('CancelOrder',$order);
+            if ($order->status !== 'Delivered' && $order->status !== 'Cancelled') {
+                DB::transaction(function () use ($order) {
+                    $order->updated_at = now();
+                    foreach ($order->orderBooks as $orderBook) {
+                        $orderBook->book->increment('stock', $orderBook->quantity);
+                    }
+
+                    $order->status = 'Cancelled';
+                    $order->save();
+                });
+
+                return redirect()->back()->with('success', 'Order has been cancelled.');
+            }
+        }catch (e){
+            \Log::error("Order could not be cancelled", ['message'=> e->getMessage()]);
+            return redirect()->back()->with('error', 'Order could not be cancelled.');
         }
-
-        if ($order->status !== 'Delivered' && $order->status !== 'Cancelled') {
-            DB::transaction(function () use ($order) {
-                foreach ($order->orderBooks as $orderBook) {
-                    $orderBook->book->increment('stock', $orderBook->quantity);
-                }
-
-                $order->status = 'Cancelled';
-                $order->save();
-            });
-
-            return redirect()->back()->with('success', 'Order has been cancelled.');
-        }
-
-        return redirect()->back()->with('error', 'Order cannot be cancelled.');
     }
 
     public function updateActive(Request $request) {
-        if (!Auth::user()->is_admin)
-        {
-            return redirect('/');
-        }
         try {
-        
+            $request->validate([
+                'orderStatus' => 'required|in:Pending,Shipped,Delivered,Cancelled',
+                'orderId' => 'required|exists:orders,id',
+
+            ]);
+            $this->authorize('adminOrderSearch');
             $newStatus = $request->orderStatus;
             $order = Order::findOrFail($request->orderId);
             if ($newStatus !== $order->status)
@@ -77,7 +79,7 @@ class OrderController extends Controller
             }
             else if ($newStatus === 'Cancelled')
             {
-                $order->updated_at = now();
+                $this->cancel($request,$order);
             }
             $order->save();
         
@@ -89,9 +91,10 @@ class OrderController extends Controller
                     'message' => 'Order status updated successfully',
                 ]);
             }
-            return redirect()->route('activeOrders.list',['id'=>$order->user->id])->with('success', 'Order status updated successfully');;
+            return redirect()->route('activeOrders.list',['id'=>$order->user])->with('success', 'Order status updated successfully');;
 
         } catch (\Exception $e) {
+            \Log::error("message" [$e->getMessage()]);
             DB::rollBack();
             if ($request->ajax()) {
                 return response()->json([
@@ -100,8 +103,8 @@ class OrderController extends Controller
                     'error' => $e->getMessage()
                 ], 500);
             }
-    
-            return redirect()->back()->with('error', 'An error occurred while updating the order status');
+            
+            return redirect()->route('activeOrders.list',['id'=>$order->user])->with('error', 'An error occurred while updating the order status');
         }
     }
 }

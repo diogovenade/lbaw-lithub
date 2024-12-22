@@ -16,7 +16,9 @@ class NotificationController extends Controller
     public function delete(Request $request)
     {
         $notification = Notification::find($request->id);
-        $notification->delete();
+        if (isset($notification)){
+            $notification->delete();
+        }
         return redirect()->back();
     }
 }
